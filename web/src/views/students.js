@@ -81,7 +81,7 @@ export async function mountStudents(el, { bare = false } = {}) {
         const s = await api.reviewSummary({ user: u.user })
         const alertEl = body.querySelector(`[data-alert="${CSS.escape(u.user)}"]`)
         if (alertEl && s && s.alert) {
-          alertEl.textContent = `错词本卡住：在周期 ${s.in_cycle} 词，近 14 日没有攻克`
+          alertEl.textContent = `错词本卡住：在周期 ${s.in_cycle} 词（逾期 ${s.overdue} 词），近 14 日没有推进或攻克`
         }
       } catch { /* 摘要失败不挡学生卡 */ }
     }

@@ -35,7 +35,7 @@ REVIEW_SCOPE = "wrongbook"
 CONQUER_MODE = "conquer"
 # 逾期 > 0 时，当天「首次见到」的新词上限。环境变量 RECITE_NEW_WORD_CAP 可覆盖。
 NEW_WORD_CAP = 20
-# 教师告警：在周期达到此数、且近 N 日没有错词周期攻克、但有背词会话
+# 教师告警：在周期达到此数、有逾期未清、近 N 日既无攻克也无节点推进、但有背词会话
 ALERT_IN_CYCLE = 50
 ALERT_QUIET_DAYS = 14
 # 学生卡「近 7 日攻克」窗口（含今天，北京日历）
@@ -411,12 +411,13 @@ class ReciteStore:
 
     def _update_reviews(self, conn: sqlite3.Connection, user: str,
                         details: list, is_review: bool) -> dict:
-        """艾宾浩斯周期状态机：答错 → 进/回炉周期；复习会话答对 → 推进
-        一个节点；过满六节点（D+1/2/4/7/15/30）→ 攻克入已攻克词本。
+        """艾宾浩斯周期状态机：答错 → 进/回炉周期；复习会话答对已到期词 →
+        推进一个节点；过满六节点（D+1/2/4/7/15/30）→ 攻克入已攻克词本。
 
         复习会话 = scope=wrongbook 或 mode=conquer。普通会话的答对不推进
-        节点（避免常规练习顺手清空错题周期）；任何会话的答错都会把该词
-        拉回 stage=0 重计。返回本组统计 {entered, advanced, conquered, due_now}。
+        节点（避免常规练习顺手清空错题周期）；未到 next_review 的词提前刷对
+        也不推进节点（防同日连刷速通）；任何会话的答错都会把该词拉回
+        stage=0 重计。返回本组统计 {entered, advanced, conquered, due_now}。
         """
         clean: dict[str, int] = {}
         for d in details or []:
@@ -463,6 +464,8 @@ class ReciteStore:
             elif row and not row["conquered_at"]:
                 if not is_review:
                     continue  # 普通会话答对不动周期
+                if row["next_review"] and row["next_review"] > today:
+                    continue  # 未到期提前刷不推进节点（防同日连刷速通）
                 stage = row["stage"] + 1
                 if stage >= len(EB_STAGES):
                     conn.execute(
@@ -849,8 +852,9 @@ class ReciteStore:
         conquer_pool：到期 ∪ 逾期 ∪ 在周期，不含新鲜词、不含已攻克。
         顺序：今天到期（错次多的在前）→ 逾期（更早的在前）→ 未到期。
         activity：最近的错词本/攻克会话，以及最近触碰的周期词。
-        alert：在周期 ≥ 50、近 14 日没有错词周期攻克（只看 conquered_at）、
-        且至少有一条背词会话。一遍背会不算把周期清掉。
+        alert：在周期 ≥ 50、有逾期未清、近 14 日既无错词周期攻克（conquered_at）
+        也无周期节点推进（stage > 0 的 last_review_at）、且至少有一条背词会话。
+        一遍背会或新答错进 stage=0 不算推进；全部未到期休眠（overdue=0）不告警。
         """
         user = (user or "").strip()[:60]
         today = _calendar_today()
@@ -887,6 +891,13 @@ class ReciteStore:
             1 for x in conquered
             if x.get("conquered_at")
             and _within_days(_cn_day_of(x["conquered_at"]), today, ALERT_QUIET_DAYS)
+        )
+        advanced_14 = sum(
+            1 for x in in_cycle
+            if (x.get("stage") or 0) > 0
+            and _within_days(
+                _cn_day_of(x.get("last_review_at") or ""), today, ALERT_QUIET_DAYS,
+            )
         )
         cap = effective_new_cap(len(overdue), new_word_base())
         # 未来 14 天（含今天）艾宾浩斯复习日程：今天汇总到期+逾期，其余日按 next_review 统计
@@ -936,7 +947,9 @@ class ReciteStore:
             "calendar_14d": calendar_14d,
             "alert": (
                 len(in_cycle) >= ALERT_IN_CYCLE
+                and len(overdue) > 0
                 and conquered_14 == 0
+                and advanced_14 == 0
                 and sessions_n > 0
             ),
         }

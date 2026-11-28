@@ -220,7 +220,7 @@ export async function mountPlan(el) {
       if (!s || !s.alert) { host.innerHTML = ''; return }
       host.innerHTML = `
         <div class="pw-alert">
-          错词本卡住：<b>${escapeHtml(who)}</b> 在周期 ${s.in_cycle} 词，近 14 日没有从错词周期攻克，背词还在继续。先安排攻克复习。
+          错词本卡住：<b>${escapeHtml(who)}</b> 在周期 ${s.in_cycle} 词（逾期 ${s.overdue} 词），近 14 日没有推进或攻克，背词还在继续。先安排攻克复习。
         </div>`
     }
 

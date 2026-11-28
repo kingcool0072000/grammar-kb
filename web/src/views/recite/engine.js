@@ -168,6 +168,7 @@ export function startSession(rootEl, { pool, size, mode, scope = '', onFinish })
       size,
       mode,
       scope,
+      onFinish,
     })
     if (onFinish) onFinish()
   }

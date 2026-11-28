@@ -453,6 +453,104 @@ def test_alert_thresholds(recite_env):
     assert s["alert"] is True
     assert s["conquered_n"]["d7"] >= 1  # blast 今天掌握，学生卡近 7 日仍看得见
 
+    # 近 14 日内有周期词节点推进（stage > 0 且 last_review_at 在窗口内）→ 不告警
+    con = sqlite3.connect(recite_env / "fce.db")
+    con.execute(
+        "UPDATE recite_review SET stage = 4, last_review_at = ? WHERE word = 'w000'",
+        (inside,),
+    )
+    con.commit()
+    con.close()
+    assert _summary(c, h)["alert"] is False
+
+    # 节点推进也滑出 14 日窗口，且今天新错进 stage=0 不算推进 → 恢复告警
+    con = sqlite3.connect(recite_env / "fce.db")
+    con.execute(
+        "UPDATE recite_review SET last_review_at = ? WHERE word = 'w000'",
+        (outside,),
+    )
+    con.execute(
+        "UPDATE recite_review SET stage = 0, last_review_at = ? WHERE word = 'w001'",
+        (today.isoformat(),),
+    )
+    con.commit()
+    con.close()
+    assert _summary(c, h)["alert"] is True
+
+    # 尾段长间隔休眠（全部未逾期：今天到期或未来到期）→ 不误报告警
+    con = sqlite3.connect(recite_env / "fce.db")
+    con.execute(
+        "UPDATE recite_review SET next_review = ?"
+        " WHERE user = 'malin' AND conquered_at IS NULL",
+        ((today + timedelta(days=15)).isoformat(),),
+    )
+    con.commit()
+    con.close()
+    s = _summary(c, h)
+    assert s["overdue"] == 0 and s["alert"] is False
+
+
+def test_review_requires_due_date_to_advance_stage(recite_env):
+    """防同日连刷速通：未到 next_review 提前刷对不推进 stage；答错仍回炉归零。"""
+    c = _client(recite_env)
+    h = _login(c, "malin", "123456")
+    today = today_cn()
+    tomorrow = (today + timedelta(days=1)).isoformat()
+
+    # 今天刚答错：stage=0，next_review=明天（未到期）
+    _submit(c, h, [{"word": "rush", "correct": False}])
+    # 同日立刻开攻克会话连刷：未到期，不推进节点
+    r0 = _submit(
+        c, h, [{"word": "rush", "correct": True}],
+        scope="wrongbook", mode="conquer",
+    )
+    assert r0.status_code == 200
+    assert r0.json()["data"]["review"]["advanced"] == 0
+    assert r0.json()["data"]["review"]["conquered"] == 0
+
+    con = sqlite3.connect(recite_env / "fce.db")
+    stage, nxt = con.execute(
+        "SELECT stage, next_review FROM recite_review"
+        " WHERE user = 'malin' AND word = 'rush'"
+    ).fetchone()
+    con.close()
+    assert (stage, nxt) == (0, tomorrow)
+
+    # 到期后复习答对：推进 1 节点（stage 0→1，next_review = today+2），同日再刷不再跳第二节点
+    _set_next(recite_env, "rush", today.isoformat())
+    r1 = _submit(
+        c, h, [{"word": "rush", "correct": True}],
+        scope="wrongbook", mode="conquer",
+    )
+    assert r1.json()["data"]["review"]["advanced"] == 1
+    r2 = _submit(
+        c, h, [{"word": "rush", "correct": True}],
+        scope="wrongbook", mode="conquer",
+    )
+    assert r2.json()["data"]["review"]["advanced"] == 0
+
+    con = sqlite3.connect(recite_env / "fce.db")
+    stage, nxt = con.execute(
+        "SELECT stage, next_review FROM recite_review"
+        " WHERE user = 'malin' AND word = 'rush'"
+    ).fetchone()
+    con.close()
+    assert (stage, nxt) == (1, (today + timedelta(days=2)).isoformat())
+
+    # 即使未到期，提前练习答错仍要把 stage 拉回 0 并累加错次
+    r_wrong = _submit(
+        c, h, [{"word": "rush", "correct": False}],
+        scope="wrongbook", mode="conquer",
+    )
+    assert r_wrong.json()["data"]["review"]["entered"] == 1
+    con = sqlite3.connect(recite_env / "fce.db")
+    stage, nxt, wc = con.execute(
+        "SELECT stage, next_review, wrong_count FROM recite_review"
+        " WHERE user = 'malin' AND word = 'rush'"
+    ).fetchone()
+    con.close()
+    assert (stage, nxt, wc) == (0, tomorrow, 2)
+
 
 def test_clear_progress_clears_backfill_marks(recite_env):
     """教师清空进度连带清回填水位。
