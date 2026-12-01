@@ -22,7 +22,10 @@ def register_league(app, ctx):
     ):
         """本周或历史周排行榜。学生只能看自己的小组榜；教师可指定学生。"""
         u = user if (request.state.role == "teacher" and user) else request.state.user
-        return _ok(league.board(plan, recite, u, week_start=week_start))
+        data = league.board(plan, recite, u, week_start=week_start)
+        if request.state.role != "teacher":
+            data = {k: v for k, v in data.items() if k != "daily_schedule"}
+        return _ok(data)
 
     @app.get("/league/history")
     def league_history(
@@ -73,6 +76,16 @@ def register_league(app, ctx):
         """教师预览本周在线周考 20 道题目（含答案与解析）。"""
         _require_teacher(request)
         return _ok(league.preview_exam(user or "malin", week_start=week_start))
+
+    @app.post("/league/schedule/regenerate")
+    def league_schedule_regen(request: "fastapi.Request", payload: Optional[dict] = None):
+        """教师重新随机生成本周 7 天虚拟同学预置轨迹。"""
+        _require_teacher(request)
+        p = payload if isinstance(payload, dict) else {}
+        u = str(p.get("user") or "malin")
+        ws = p.get("week_start")
+        league.regenerate_schedule(u, week_start=ws)
+        return _ok(league.board(plan, recite, u, week_start=ws))
 
     @app.get("/league/settings")
     def league_settings_get(request: "fastapi.Request"):

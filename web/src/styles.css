@@ -4178,3 +4178,13 @@ button.tt-task {
 @media (max-width: 640px) { .nfa-grid2 { grid-template-columns: 1fr; } }
 .nfa-qbox { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .nfa-qbox legend { font-size: 12.5px; font-weight: 700; color: var(--ink); padding: 0 4px; }
+
+.lg-sched-card { padding: 16px 18px; }
+.lg-sched-wrap { overflow-x: auto; }
+.lg-sched-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.lg-sched-tbl th, .lg-sched-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.lg-sched-tbl th { color: var(--ink-soft); font-weight: 700; background: var(--bg-soft); }
+.lg-sched-tbl td small { display: block; font-size: 11px; color: var(--ink-faint); }
+.lg-sched-tbl td.crunch small { color: #b45309; font-weight: 700; }
+.lg-sched-tbl td.slack small { color: #64748b; }
+.lg-sched-tbl td.ac b, .lg-sched-tbl td.ac small { color: #2e7d4f; font-weight: 700; }

@@ -87,6 +87,17 @@ def test_league_board_start_week_grades_and_equal_weight_scoring(league_env):
         assert r_cfg.status_code == 200
         assert r_cfg.json()["data"]["difficulty"] == "gentle"
 
+        # 学生不可见 7 天预置轨迹；教师可见，且 #1 周日作业必满分 600，支持重新随机生成
+        assert "daily_schedule" not in b_cur
+        bt = c.get("/league/board?week_start=2026-11-30&user=malin", headers=ht).json()["data"]
+        sched = bt["daily_schedule"]
+        assert len(sched) == 5
+        assert sched[0]["all_clear"] is True and sched[0]["cum_hw"][-1] == 600
+        assert len(sched[0]["daily_deltas"]) == 7
+        reg = c.post("/league/schedule/regenerate", headers=ht, json={"user": "malin", "week_start": "2026-11-30"})
+        assert reg.status_code == 200
+        assert reg.json()["data"]["daily_schedule"][0]["cum_hw"][-1] == 600
+
 
 def test_league_exam_teacher_preview_and_student_submit(league_env):
     """教师可随时预览 20 题在线周考；学生交卷锁分并回流错词。"""

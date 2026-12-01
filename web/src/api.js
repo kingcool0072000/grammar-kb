@@ -251,6 +251,11 @@ export const api = {
     }),
   leagueSettings: () => req('/league/settings'),
   leagueSettingsPut: (payload) => reqJson('/league/settings', 'PUT', payload),
+  leagueScheduleRegenerate: ({ user, weekStart } = {}) =>
+    reqJson('/league/schedule/regenerate', 'POST', {
+      ...(user ? { user } : {}),
+      ...(weekStart ? { week_start: weekStart } : {}),
+    }),
 
   // Non-Fiction FCE 精读短文
   nonfictionList: ({ user } = {}) =>

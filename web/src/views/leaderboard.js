@@ -134,8 +134,8 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     const me = board.me || {}
     const hw = board.homework || {}
     const ex = board.exam || {}
-    const tg = board.total_goal || {}
     const entries = board.entries || []
+    const dailySched = (role === 'teacher' && Array.isArray(board.daily_schedule)) ? board.daily_schedule : []
 
     const weekTabs = historyWeeks.length > 1
       ? `<div class="chip-row lg-week-tabs">${historyWeeks.map((w) => {
@@ -260,19 +260,34 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
         </section>
       </div>
 
-      ${(tg.dims || []).length ? `
-        <section class="card lg-goal-card">
+      ${dailySched.length ? `
+        <section class="card lg-sched-card">
           <div class="lg-goal-head">
-            <h3>冲刺总目标等权进度（截止 ${escapeHtml(String(tg.deadline || '2026-12-31'))}）</h3>
-            <b>综合 ${tg.percent}%</b>
+            <h3>本周 7 天预置作业推进表（教师专属 · 每日自动更新）</h3>
+            <button type="button" class="chip" id="lg-regen-sched">重新随机生成本周预置</button>
           </div>
-          <div class="lg-goal-dims">
-            ${tg.dims.map((d) => `
-              <div class="lg-gdim">
-                <span>${escapeHtml(d.name)}</span>
-                <div class="lg-mod-bar"><i style="width:${d.pct}%"></i></div>
-                <b>${d.pct}% <small>(${d.done}/${d.total})</small></b>
-              </div>`).join('')}
+          <p class="muted" style="font-size:12px;margin:0 0 10px">第一名（林子轩）每周日常作业必满分 600，第二名（陈诺）偶尔满分 600；其余同学含随机赶工/拖拉日，每天动态更新。</p>
+          <div class="lg-sched-wrap">
+            <table class="lg-sched-tbl">
+              <thead>
+                <tr>
+                  <th>同学</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日终值</th><th>周末周考</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dailySched.map((b) => `
+                  <tr>
+                    <td><b>${escapeHtml(b.name)}</b> <small class="muted">${escapeHtml(b.grade || '')}</small></td>
+                    ${(b.cum_hw || []).map((v, i) => {
+                      const dv = (b.daily_deltas || [])[i] || 0
+                      const tag = (b.daily_tags || [])[i] || ''
+                      const cls = tag === '赶工' ? 'crunch' : (tag === '拖拉' ? 'slack' : (tag === '全清' ? 'ac' : ''))
+                      return `<td class="${cls}"><b>${v}</b><small>+${dv}${tag && tag !== '常规' ? ` ${tag}` : ''}</small></td>`
+                    }).join('')}
+                    <td><b>${b.exam_score}分</b><small>（+${b.exam_score * 4}）</small></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
           </div>
         </section>` : ''}
     `
@@ -289,6 +304,18 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     if (revBtn) revBtn.addEventListener('click', openExam)
     const pvBtn = el.querySelector('#lg-exam-preview')
     if (pvBtn) pvBtn.addEventListener('click', openTeacherPreview)
+    const regenBtn = el.querySelector('#lg-regen-sched')
+    if (regenBtn) regenBtn.addEventListener('click', async () => {
+      regenBtn.disabled = true
+      try {
+        board = await api.leagueScheduleRegenerate({ user: targetUser, weekStart: board.week_start })
+        toast('已重新随机生成本周 7 天预置轨迹')
+        render()
+      } catch (e) {
+        regenBtn.disabled = false
+        alert('生成失败：' + e.message)
+      }
+    })
 
     const stuSel = el.querySelector('#lg-stu-sel')
     if (stuSel) stuSel.addEventListener('change', () => {
