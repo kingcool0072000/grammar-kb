@@ -499,7 +499,7 @@ class LeagueStore:
             acc = 0
             for d_i, dv in enumerate(deltas):
                 acc += dv
-                bonus_here = ALL_CLEAR_BONUS if (all_clear and d_i == all_clear_day) else 0
+                bonus_here = ALL_CLEAR_BONUS if (all_clear and all_clear_day >= 0 and d_i >= all_clear_day) else 0
                 cum_hw.append(acc + bonus_here)
                 if all_clear and d_i == all_clear_day:
                     tags.append("全清")
