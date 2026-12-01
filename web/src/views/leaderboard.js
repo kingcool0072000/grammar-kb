@@ -212,7 +212,7 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
                 <span class="lg-pos">${MEDALS[idx] || `#${idx + 1}`}</span>
                 <span class="lg-who">
                   <b>${escapeHtml(e.avatar || '')} ${escapeHtml(e.name)}</b>
-                  ${e.is_me ? '<em class="lg-me-tag">我</em>' : `<small class="muted">${escapeHtml(e.style || '')}</small>`}
+                  ${e.is_me ? '<em class="lg-me-tag">我</em>' : ''}
                   ${e.all_clear ? '<span class="lg-ac-tag" title="本周计划全部清零 +80 分">🏅全清</span>' : ''}
                 </span>
                 <span class="lg-split">
