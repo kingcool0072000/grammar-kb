@@ -11,6 +11,7 @@ import {
   videoUnitLine, nce2UnitLine,
   videoUnitVids, nce2UnitLessons,
   boostDetailsToggle, boostReady,
+  buildStandardFceWeekTasks,
 } from './planAdd.js'
 
 const DAY = ['一', '二', '三', '四', '五', '六', '日']
@@ -409,7 +410,10 @@ export async function openWeekEditor({
       <div class="plan-editor-mask"></div>
       <div class="plan-editor-body card pe-body pe-week">
         <h3>编辑本周 <i>· ${escapeHtml(weekLabel || ws)} · ${escapeHtml(student || '')}</i></h3>
-        <p class="pe-lead">左边是这周要做的事，点一项就能改或去掉。右边是学生周一到周日课表上会看到的样子。</p>
+        <div class="pe-lead-row">
+          <p class="pe-lead">左边是这周要做的事，点一项就能改或去掉。右边是学生周一到周日课表上会看到的样子。</p>
+          <button class="chip primary" id="pe-auto-fill" type="button" title="自动补齐：微练习 + 140 词 + 下 5 课 NCE2 + 2周1讲语法交替 + 下1个 FCE Part">⚡ 一键填 FCE 标准周计划</button>
+        </div>
         <div class="pe-layout">
           <div class="pe-main">
             <div class="pe-list">
@@ -626,6 +630,13 @@ export async function openWeekEditor({
     dlg.querySelector('.plan-editor-mask').addEventListener('click', close)
     dlg.querySelector('#pe-cancel').addEventListener('click', close)
     dlg.querySelector('#pe-save').addEventListener('click', save)
+    const autoBtn = dlg.querySelector('#pe-auto-fill')
+    if (autoBtn) autoBtn.addEventListener('click', () => {
+      tasks = buildStandardFceWeekTasks({ tasks, ed, recentWeeks, ws })
+      addOpen = false
+      openKey = null
+      paint()
+    })
     const addBtn = dlg.querySelector('#pe-add-open')
     if (addBtn) addBtn.addEventListener('click', () => {
       addOpen = true

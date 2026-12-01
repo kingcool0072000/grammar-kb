@@ -4,6 +4,7 @@ import { subTabBar, bindSubTabs } from '../tabs.js'
 import { openWeekEditor } from './planEditor.js'
 import { toast } from '../toast.js'
 import { mountVocabCalendar } from './recite/calendar.js'
+import { mountLeaguePanel } from './leaderboard.js'
 
 // 教师版 · 计划表：周历视图。本周大卡（今日任务）+ 月历式周网格往下排，
 // 学情分析并入为子 Tab（#/plan?tab=analytics / #/plan 切换）。
@@ -103,6 +104,7 @@ export async function mountPlan(el) {
       </div>
       ${'' /* 目标卡容器：周/总切换内容由 renderGoalCard 填充 */}
       <div id="review-alert"></div>
+      <div id="plan-league"></div>
       <div id="review-calendar"></div>
       <div id="goal-card"></div>
       <div id="rules-card"><p class="muted">规则加载中…</p></div>
@@ -111,6 +113,7 @@ export async function mountPlan(el) {
     renderGoalCard()
     renderReviewAlert(reviewPromise)
     renderRulesCard(rulesPromise)
+    mountLeaguePanel(body.querySelector('#plan-league'), { role: 'teacher', student: state.student })
     body.querySelector('#pw-cfg-goal').addEventListener('click', () => {
       sessionStorage.setItem('gkb-open-goal', state.student)
       const t = el.querySelector('[data-ptab="students"]')

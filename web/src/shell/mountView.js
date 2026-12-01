@@ -30,6 +30,14 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
   // 词汇表走 Promise（启动时后台预取，见 main.js bootstrap）：recite 页自行 await
   if (route === 'recite') return mountRecite(container, { vocabPromise: state.vocabPromise, role })
   if (route === 'timetable') return mountTimetable(container)
+  if (route === 'leaderboard') {
+    return import('../views/leaderboard.js').then(({ mountLeaderboard }) =>
+      mountLeaderboard(container, { role }))
+  }
+  if (route === 'nonfiction') {
+    return import('../views/nonfiction.js').then(({ mountNonfiction }) =>
+      mountNonfiction(container, { role }))
+  }
   if (route === 'conquered') return mountConquered(container, { role })
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>

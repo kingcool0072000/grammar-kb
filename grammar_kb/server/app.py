@@ -20,9 +20,11 @@ from .ctx import AppCtx
 from .http import _ok
 from .routes_analytics import register_analytics
 from .routes_atlas import register_atlas
+from .routes_league import register_league
 from .routes_library import register_library
 from .routes_micro import register_micro
 from .routes_nce2 import register_nce2
+from .routes_nonfiction import register_nonfiction
 from .routes_plan import register_plan
 from .routes_practice import register_practice
 from .routes_query import register_query
@@ -77,6 +79,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     from ..vocab_exam import VocabExamStore
     from ..vocab_paper import VocabPaperStore
     from ..micro import MicroStore
+    from ..league import LeagueStore
+    from ..nonfiction import NonFictionStore
 
     # exam 库路径在此先落定：显式传 None 时解析为环境变量/默认路径，
     # 避免下游 store 拿到 None 落错文件。fce 系 store 均内部解析默认（无此风险）。
@@ -112,6 +116,11 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     # grammar.db 作业卷、已学范围读 exam.db——路径口径与 PlanStore 相同
     micro = MicroStore(fce_db_path, exam_db_path=exam_db_path,
                        grammar_db_path=db_path)
+    # 周排行榜 + 周排位赛（fce.db 独立 league_* 表，不污染真实业务表）
+    league = LeagueStore(fce_db_path, grammar_db_path=db_path,
+                         exam_db_path=exam_db_path)
+    # Non-Fiction FCE 精读短文（静态题库 + fce.db nonfiction_attempts）
+    nonfiction = NonFictionStore(fce_db_path)
     # 泛读馆（整本书英文泛读）：路径解析沿 fce_query 模式
     # （GRAMMAR_KB_LIBRARY_DB/GRAMMAR_KB_LIBRARY_DIR → data/）
     library = LibraryStore()
@@ -252,6 +261,14 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         ("GET", "/boost/history"),  # ⭐ 提升档案（boost_log 流水，只读自己）
         # 生日祝福（学生只看自己的；日期在端点内按北京时间判断）
         ("GET", "/me/birthday"),
+        # 周排行榜与周排位赛（学生只看自己的小组榜并提交自己的排位赛）
+        ("GET", "/league/board"),
+        ("GET", "/league/history"),
+        ("POST", "/league/exam/start"),
+        ("POST", "/league/exam/submit"),
+        # Non-Fiction FCE 精读短文（学生阅读 + 答题提交）
+        ("GET", "/nonfiction/articles"),
+        ("POST", "/nonfiction/articles/"),
     )
 
     @app.middleware("http")
@@ -362,6 +379,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         nce2=nce2_study,
         plan=plan, homework_admin=homework_admin, vocab_exam=vocab_exam,
         vocab_paper=vocab_paper, micro=micro,
+        league=league, nonfiction=nonfiction,
         library=library, audio_dir=audio_dir,
     )
     # 注册顺序与拆分前 create_app 内的定义顺序一致（路径重叠时先注册者优先）
@@ -379,6 +397,10 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     register_analytics(app, ctx)
     # 微练习（学生每日 3 题 + 教师题库管理）
     register_micro(app, ctx)
+    # 周排行榜 + 周排位赛（学生小组榜 + 教师调控）
+    register_league(app, ctx)
+    # Non-Fiction FCE 精读短文
+    register_nonfiction(app, ctx)
 
     # ---- 静态前端（可选）：web/dist 构建产物由本进程直接服务 ----
     # 前端以 /api 调后端；开发期走 Vite 代理（剥前缀），部署期由下面

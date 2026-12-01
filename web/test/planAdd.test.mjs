@@ -4,6 +4,7 @@ import {
   PLAN_ADD_TYPES, boostDetailsToggle,
   boostReady, tasksForSave,
   defaultVocabLevel, vocabLevelWarning,
+  buildStandardFceWeekTasks,
 } from '../src/views/planAdd.js'
 import { vocabPaperShort } from '../src/fmt.js'
 
@@ -93,4 +94,37 @@ test('词汇目标选了孩子已背完的级别要报出来，别的级别不�
   // 不要求「本周新掌握」时不报
   assert.equal(vocabLevelWarning({ vocab_lv: 0, vocab_new: 0 }, VOCAB_WEEK), '')
   assert.equal(vocabLevelWarning({}, VOCAB_WEEK), '')
+})
+
+test('一键填 FCE 标准周计划：微练习 + 140词 + 顺延5课NCE2 + 2周1讲语法交替 + FCE', () => {
+  const ed = {
+    vocab_week: { base_all: 1600 },
+    goals: { lectures: [31, 32, 33], fce_parts: ['Test 1 · List P4', 'Test 1 · RUE P5'] },
+    done: { lectures: [30], hw_papers: [30], fce_parts: ['Test 1 · List P4'] },
+    nce2: Array.from({ length: 25 }, (_, i) => ({ id: i + 1 })),
+  }
+  // 上周刚学了第 31 讲 → 本周自动排第 31 讲作业卷；NCE2 顺延到 15-19 课
+  const t1 = buildStandardFceWeekTasks({
+    tasks: {},
+    ed,
+    recentWeeks: [
+      { week_start: '2026-11-23', tasks: { nce2_units: [{ lessons: [10, 11, 12, 13, 14] }] } },
+      { week_start: '2026-11-30', tasks: { lectures: [31] } },
+    ],
+    ws: '2026-12-07',
+  })
+  assert.equal(t1.micro, 1)
+  assert.equal(t1.vocab_new, 140)
+  assert.deepEqual(t1.nce2_units[0].lessons, [15, 16, 17, 18, 19])
+  assert.deepEqual(t1.hw_papers, [31])
+  assert.deepEqual(t1.fce, ['Test 1 · RUE P5'])
+
+  // 若上周没排新讲次（例如做作业卷）→ 本周自动顺延下一未完成讲次 31
+  const t2 = buildStandardFceWeekTasks({
+    tasks: {},
+    ed,
+    recentWeeks: [{ week_start: '2026-11-30', tasks: { hw_papers: [30] } }],
+    ws: '2026-12-07',
+  })
+  assert.deepEqual(t2.lectures, [31])
 })

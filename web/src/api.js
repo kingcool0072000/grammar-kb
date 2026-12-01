@@ -219,6 +219,43 @@ export const api = {
   planWeekTodo: () => req('/plan/week-todo'),
   planMyWeek: () => req('/plan/my-week'),
 
+  // 周排行榜 + 周排位赛
+  leagueBoard: ({ weekStart, user } = {}) =>
+    req('/league/board', {
+      searchParams: {
+        ...(weekStart ? { week_start: weekStart } : {}),
+        ...(user ? { user } : {}),
+      },
+    }),
+  leagueHistory: ({ user, weeks = 4 } = {}) =>
+    req('/league/history', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        weeks,
+      },
+    }),
+  leagueExamStart: (weekStart) =>
+    reqJson('/league/exam/start', 'POST', weekStart ? { week_start: weekStart } : {}),
+  leagueExamSubmit: ({ weekStart, answers, durationSec }) =>
+    reqJson('/league/exam/submit', 'POST', {
+      ...(weekStart ? { week_start: weekStart } : {}),
+      answers,
+      duration_sec: durationSec || 0,
+    }),
+  leagueSettings: () => req('/league/settings'),
+  leagueSettingsPut: (payload) => reqJson('/league/settings', 'PUT', payload),
+
+  // Non-Fiction FCE 精读短文
+  nonfictionList: ({ user } = {}) =>
+    req('/nonfiction/articles', { searchParams: user ? { user } : {} }),
+  nonfictionGet: (id, { user } = {}) =>
+    req(`/nonfiction/articles/${encodeURIComponent(id)}`, { searchParams: user ? { user } : {} }),
+  nonfictionSubmit: (id, { answers, durationSec }) =>
+    reqJson(`/nonfiction/articles/${encodeURIComponent(id)}/submit`, 'POST', {
+      answers,
+      duration_sec: durationSec || 0,
+    }),
+
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),
   hwPaper: (lecture) => req(`/homework-admin/paper/${lecture}`),

@@ -506,3 +506,76 @@ export const PLAN_ADD_TYPES = [
   { id: 'micro', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
   { id: 'focus_kp', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
+
+/**
+ * 按 FCE 标准周模板一键生成基础周计划（不覆盖已有项，只补齐缺项）：
+ * 1) 微练习：micro = 1
+ * 2) 词汇：本周新掌握 140 词（不限级别）
+ * 3) NCE2 听力跟读：顺延最近已排之后下 5 课（task_mode=shadow）
+ * 4) 语法（2 周 1 讲交替）：上一周排了新讲次 → 本周排该讲作业卷；否则顺延下一未完成讲次
+ * 5) FCE 真题：顺延总目标中下 1 个未完成 Part
+ */
+export function buildStandardFceWeekTasks({ tasks, ed, recentWeeks, ws } = {}) {
+  let next = copyTasks(tasks || {})
+  const goals = (ed && ed.goals) || {}
+  const done = (ed && ed.done) || {}
+  const vocabWeek = (ed && ed.vocab_week) || {}
+  const nce2All = ((ed && ed.nce2) || []).map((x) => Number(x.id)).filter(Number.isFinite).sort((a, b) => a - b)
+
+  // 1) 微练习
+  if (next.micro == null) next.micro = 1
+
+  // 2) 词汇：每周固定 140 新词
+  if (next.vocab_goal == null) {
+    next = applyVocabTarget(next, {
+      level: null, count: 140, base: Number(vocabWeek.base_all) || 0, words: 0,
+    })
+  }
+
+  // 3) NCE2 听力跟读：顺延最近排过的最大课号之后 5 课
+  if (!(next.nce2_units || []).length && nce2All.length) {
+    let maxUsed = 0
+    for (const rw of recentWeeks || []) {
+      if (rw && rw.week_start && ws && rw.week_start >= ws) continue
+      for (const n of nce2UnitLessons(rw?.tasks || {})) {
+        if (n > maxUsed) maxUsed = n
+      }
+    }
+    const picked = nce2All.filter((n) => n > maxUsed).slice(0, 5)
+    if (picked.length) next = appendNce2Unit(next, picked, undefined, 'shadow')
+  }
+
+  // 4) 语法（2 周 1 讲交替：上周新课 → 本周作业卷；否则顺延下一未完成讲次）
+  if (!(next.lectures || []).length && !(next.hw_papers || []).length) {
+    const prevWeeks = (recentWeeks || [])
+      .filter((rw) => rw && rw.week_start && (!ws || rw.week_start < ws))
+      .sort((a, b) => String(b.week_start).localeCompare(String(a.week_start)))
+    const prev = prevWeeks[0]
+    const prevLecs = (prev?.tasks?.lectures || []).map(Number).filter(Number.isFinite)
+    const doneLecs = new Set((done.lectures || []).map(Number))
+    const doneHws = new Set((done.hw_papers || []).map(Number))
+    if (prevLecs.length) {
+      const targetHw = prevLecs[prevLecs.length - 1]
+      if (!doneHws.has(targetHw)) {
+        next = appendPlanItem(next, { type: 'hw_paper', lecture: targetHw })
+      }
+    } else {
+      const goalLecs = (goals.lectures || []).map(Number).filter(Number.isFinite).sort((a, b) => a - b)
+      const nextLec = goalLecs.find((n) => !doneLecs.has(n))
+      if (nextLec != null) {
+        next = appendPlanItem(next, { type: 'lecture', lecture: nextLec })
+      }
+    }
+  }
+
+  // 5) FCE 真题：顺延总目标里下 1 个未完成 Part
+  if (!(next.fce || []).length) {
+    const doneFce = new Set(done.fce_parts || [])
+    const nextPart = (goals.fce_parts || []).find((p) => !doneFce.has(p))
+    if (nextPart) {
+      next = appendPlanItem(next, { type: 'fce', label: nextPart })
+    }
+  }
+
+  return next
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "nf-w1-01",
+    "week": 1,
+    "order": 1,
+    "topic": "Nature & Science",
+    "title": "How Trees Talk Underground",
+    "subtitle": "The hidden fungal network beneath every forest floor",
+    "body": "Walk through a quiet pine forest and it is easy to imagine that every tree is standing alone, competing fiercely with its neighbours for sunlight, rain and minerals. Yet beneath the fallen leaves lies one of nature's most surprising communication systems. For decades, forest ecologists have studied thin, thread-like fungi that attach themselves to tree roots. Rather than harming the trees, these fungi form a partnership: the trees supply sugars produced through photosynthesis, while the fungi deliver water and phosphorus that roots cannot easily reach on their own.\n\nWhat fascinated researchers even more was discovering that a single fungal network can connect dozens of trees across a hillside. Using carbon isotopes to trace nutrients, scientists found that older, taller 'mother trees' regularly send extra carbon through the fungal web to shaded seedlings struggling to survive in the dim understorey. When a tree is attacked by bark beetles, it can also release chemical warning signals along these underground threads. Neighbouring trees that receive the message begin producing defensive enzymes before the insects even arrive.\n\nPopular science writers have nicknamed this network the 'Wood Wide Web', although many biologists urge caution against taking the metaphor too literally. Trees do not think or feel empathy the way humans do, and the fungi themselves act in their own evolutionary self-interest, sometimes trading nutrients like shrewd brokers to whichever host pays the highest sugar price. Even so, the discovery has transformed modern forestry. Instead of clear-cutting an entire woodland, foresters increasingly leave mature hub trees standing so that the next generation of saplings can plug straight into an established underground support system.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What is the main point the writer makes in the second paragraph?",
+        "options": [
+          "A. Older trees block sunlight from reaching younger seedlings.",
+          "B. Underground fungi allow trees to share resources and chemical warnings.",
+          "C. Bark beetles are the biggest threat to pine forests worldwide.",
+          "D. Carbon isotopes can be used to cure diseased woodland roots."
+        ],
+        "answer": "B",
+        "explain": "第二段重点说明真菌网络将多棵树连在一起，老树借此向树苗输送碳营养，受虫害的树也会传递化学警报信号，故选 B（FCE 典型段落主旨同义替换）。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why do many biologists warn against taking the phrase 'Wood Wide Web' too literally?",
+        "options": [
+          "A. Most forest fungi actually damage the roots they attach to.",
+          "B. The network only works in dry climates where water is scarce.",
+          "C. Trees lack human intentions and fungi trade nutrients for their own benefit.",
+          "D. Foresters have proved that clear-cutting does not harm hub trees."
+        ],
+        "answer": "C",
+        "explain": "第三段明确指出：'Trees do not think or feel empathy the way humans do, and the fungi themselves act in their own evolutionary self-interest'，对应选项 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w1-02",
+    "week": 1,
+    "order": 2,
+    "topic": "Technology & Cities",
+    "title": "Why Old Streets Stay Cooler Than New Ones",
+    "subtitle": "Ancient urban architecture meets modern heatwaves",
+    "body": "As summer heatwaves grow longer across Europe and Asia, city planners are spending billions on reflective roofs and giant air-conditioning systems. Surprisingly, some of the most effective cooling techniques were perfected centuries before electricity existed. Walk into the historic centre of Seville in southern Spain or Yazd in central Iran on a forty-degree afternoon, and the air immediately feels several degrees fresher than in the glass-and-concrete suburbs outside.\n\nThe secret lies in how traditional builders treated shade and airflow as structural necessities rather than afterthoughts. Narrow, winding streets prevent the midday sun from striking stone walls directly, while tall buildings cast overlapping shadows that keep the pavement cool. Thick lime-plastered walls absorb heat slowly during the day and release it only after sunset. In Iran, engineers went even further by constructing tall 'windcatchers'—tower-like chimneys mounted on rooftops that trap faint breezes high above the street and funnel them down over indoor pools of water, creating natural evaporative cooling without a single watt of power.\n\nModern suburbs, by contrast, were designed primarily around wide tarmac roads for cars. Dark asphalt absorbs up to ninety percent of incoming solar radiation, turning parking lots into giant radiators that continue warming the neighbourhood long past midnight. Architects today are not suggesting that we abandon modern hospitals or high-speed trains to live in medieval alleys. Instead, a growing movement called 'passive cooling' blends old wisdom with new materials: planting dense tree canopies along pavements, narrowing traffic lanes, and orienting apartment windows to catch evening cross-breezes rather than blazing afternoon glare.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "According to the passage, how do traditional Iranian 'windcatchers' cool buildings?",
+        "options": [
+          "A. By pumping cold underground water through thick stone walls.",
+          "B. By directing high breezes downward across indoor water pools.",
+          "C. By reflecting ninety percent of sunlight off painted rooftops.",
+          "D. By using small solar-powered fans hidden inside chimneys."
+        ],
+        "answer": "B",
+        "explain": "第二段末句：windcatchers 捕捉屋顶高处微风并将其导入室内水池上方实现自然蒸发降温，对应 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What is the writer's attitude toward traditional architecture in the final paragraph?",
+        "options": [
+          "A. It should completely replace modern suburban housing and transport.",
+          "B. It is too expensive to adapt for twenty-first-century cities.",
+          "C. Its core principles should be combined sensibly with modern city design.",
+          "D. It only works well in desert regions like Iran and southern Spain."
+        ],
+        "answer": "C",
+        "explain": "最后一段指出建筑师并非要退回中世纪小巷，而是提倡 'blends old wisdom with new materials'，将传统降温智慧与现代设计结合，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w1-03",
+    "week": 1,
+    "order": 3,
+    "topic": "Psychology & Learning",
+    "title": "The Myth of the Photographic Memory",
+    "subtitle": "What world memory champions actually do differently",
+    "body": "Every year, competitors at the World Memory Championships memorise the exact order of a shuffled deck of fifty-two playing cards in under twenty seconds, or recall hundreds of random digits after glancing at them once. Watching them perform, audiences naturally assume these champions were born with extraordinary 'photographic' brains that store information like a camera. Yet when neuroscientists scanned the brains of top memory athletes, they found no structural difference at all compared with ordinary volunteers.\n\nThe real gap turns out to be strategy rather than hardware. Nearly every memory champion relies on an ancient technique called the 'method of loci', often known as the memory palace. Instead of repeating dull lists of numbers or words over and over, they convert abstract information into vivid, absurd mental images and place them along a familiar physical route—such as the rooms in their childhood home. Human brains evolved to remember spatial layouts and unusual visual scenes effortlessly; we rarely forget where the kitchen sink is, even if we forget a shopping list ten minutes after reading it.\n\nEven more encouraging for students is what happened when researchers taught ordinary people with average test scores to practise the memory palace for just thirty minutes a day over six weeks. By the end of the trial, their recall scores more than doubled, and brain scans revealed new patterns of connectivity that closely resembled those of professional champions. Memory, it seems, is far less like a fixed gift handed out at birth and much more like a physical skill that responds predictably to deliberate training.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What did brain scans of world memory champions reveal?",
+        "options": [
+          "A. Their brains were physically identical in structure to ordinary people's.",
+          "B. They had larger visual areas than average volunteers from birth.",
+          "C. They used less energy when reading shopping lists and playing cards.",
+          "D. Their spatial memory weakened when they stopped competing."
+        ],
+        "answer": "A",
+        "explain": "第一段末句：'they found no structural difference at all compared with ordinary volunteers'，即大脑结构并无先天差异，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why does the memory palace technique work so effectively according to the writer?",
+        "options": [
+          "A. It relies on repeating lists quickly until they become automatic.",
+          "B. It takes advantage of the brain's natural strength with places and striking images.",
+          "C. It requires at least six months of daily training to rewire the brain.",
+          "D. It separates words from visual scenes so the brain is not distracted."
+        ],
+        "answer": "B",
+        "explain": "第二段指出人类大脑天生擅长记住空间布局和奇特画面（spatial layouts and unusual visual scenes），记忆宫殿正是利用了这一优势，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w2-01",
+    "week": 2,
+    "order": 1,
+    "topic": "Space & Exploration",
+    "title": "Cleaning Up the Sky Above Us",
+    "subtitle": "Why tiny specks of paint threaten satellites in orbit",
+    "body": "When we gaze up at a clear night sky, space looks empty and limitless. Around Earth, however, the region known as low Earth orbit has become a surprisingly crowded motorway. Since the launch of Sputnik in 1957, nations and private companies have sent thousands of satellites aloft for weather forecasting, navigation and global internet coverage. Alongside working spacecraft, more than thirty thousand tracked pieces of junk—spent rocket stages, broken solar panels and dead satellites—now circle the planet at speeds exceeding twenty-seven thousand kilometres per hour.\n\nAt that velocity, even a tiny flake of frozen paint or a lost bolt carries enough kinetic energy to punch straight through a satellite's outer shell or shatter an astronaut's visor. Scientists worry most about a chain reaction known as Kessler syndrome: if one collision creates thousands of new fragments, those fragments could trigger further crashes until key orbital lanes become unusable for decades. Already, the International Space Station has had to fire its thrusters dozens of times simply to dodge approaching debris.\n\nSolving the problem requires both prevention and active removal. New regulations require satellite operators to reserve enough fuel to guide retired craft down into Earth's atmosphere, where they burn up harmlessly within five years instead of drifting for centuries. Meanwhile, engineers in Japan and Europe are testing robotic 'tow-truck' satellites equipped with magnetic grapples, harpoons and giant nets to capture dead rockets. Cleaning orbit will never be cheap, yet leaving the sky littered could eventually cost modern society far more by knocking out the GPS and climate sensors we rely on every day.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What is 'Kessler syndrome' as described in the second paragraph?",
+        "options": [
+          "A. A rule forcing companies to burn up old satellites within five years.",
+          "B. A self-multiplying chain of orbital crashes caused by space debris.",
+          "C. A method used by the Space Station to dodge approaching rockets.",
+          "D. A type of damage caused solely by frozen paint hitting solar panels."
+        ],
+        "answer": "B",
+        "explain": "第二段定义 Kessler syndrome 为碰撞产生碎片进而引发更多碰撞的连锁反应（chain reaction），与 B 完全对应。"
+      },
+      {
+        "id": "q2",
+        "stem": "What conclusion does the writer reach in the final paragraph?",
+        "options": [
+          "A. Active debris removal is too expensive to justify for now.",
+          "B. Robotic satellites are less reliable than burning craft in the atmosphere.",
+          "C. Ignoring space junk risks far greater economic and daily disruption than cleaning it.",
+          "D. Private companies should stop launching navigation satellites immediately."
+        ],
+        "answer": "C",
+        "explain": "末句对比清理成本与放任不管的代价：'leaving the sky littered could eventually cost modern society far more'，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w2-02",
+    "week": 2,
+    "order": 2,
+    "topic": "Marine Biology",
+    "title": "The Octopus: A Mind Distributed in Eight Arms",
+    "subtitle": "How a short-lived sea creature solves puzzles like a mammal",
+    "body": "Intelligence on Earth is usually associated with long-lived, social animals with large backbones—primates, dolphins and crows. The common octopus breaks almost every one of those rules. It lives alone, rarely survives past two years, and is more closely related to a garden snail than to a dog. Yet in aquariums around the world, octopuses have earned a reputation as Houdinis: unscrewing sealed glass jars from the inside, dismantling water filters out of boredom, and squirting jets of water at overhead bulbs to switch off bright lights they dislike.\n\nWhat makes the octopus even stranger to neuroscientists is how its nervous system is wired. Roughly two-thirds of its five hundred million neurons are not located in its central brain at all, but distributed down the length of its eight flexible arms. Each arm can taste, touch and solve small motor tasks almost independently—exploring a narrow rock crevice or prying open a clam while the central brain focuses on watching for sharks. Rather than issuing step-by-step instructions to every muscle, the central brain appears to send broad commands such as 'reach toward that shell', leaving the local arm circuits to work out the fine movements.\n\nStudying octopuses therefore offers biologists a rare glimpse of 'convergent evolution': complex problem-solving that evolved along a completely separate branch of the animal tree more than five hundred million years ago. For robotics engineers, too, the octopus is an irresistible blueprint. Soft, boneless robot arms inspired by tentacles are already being developed for delicate medical surgery and deep-sea rescue missions where rigid metal joints would easily snap or cause injury.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why does the writer mention that an octopus is closely related to a garden snail?",
+        "options": [
+          "A. To explain why octopuses can only live for about two years.",
+          "B. To emphasise how unexpected its high intelligence is.",
+          "C. To show that snails are also capable of unscrewing glass jars.",
+          "D. To argue that aquariums are unsuitable habitats for sea creatures."
+        ],
+        "answer": "B",
+        "explain": "第一段对比常规高智商脊椎动物，指出章鱼独居、短命且与蜗牛近亲，却能拧瓶盖、拆滤芯，用来突出其高智商出人意料，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "How does an octopus's central brain mainly control its eight arms?",
+        "options": [
+          "A. By sending general goals while letting each arm handle fine movements.",
+          "B. By directing every single muscle movement one step at a time.",
+          "C. By shutting down seven arms whenever one arm opens a shell.",
+          "D. By storing all five hundred million neurons inside its head."
+        ],
+        "answer": "A",
+        "explain": "第二段末句：'send broad commands... leaving the local arm circuits to work out the fine movements'，与 A 精准同义替换。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w2-03",
+    "week": 2,
+    "order": 3,
+    "topic": "History & Food",
+    "title": "How a Bitter Bean Changed World Trade",
+    "subtitle": "The unexpected journey of chocolate from currency to snack",
+    "body": "Today, a bar of milk chocolate costs less than a bus ticket and sits beside every supermarket checkout. For most of its four-thousand-year history, however, cacao was neither sweet nor cheap. Ancient civilisations in Central America, including the Maya and the Aztecs, roasted and ground cacao beans into a frothy, bitter drink flavoured with chilli peppers and vanilla. Because cacao trees grow only within a narrow tropical band near the equator, the beans were so prized in the Aztec Empire that merchants literally used them as money: records from the sixteenth century show that a ripe avocado cost three beans, while a live turkey fetched two hundred.\n\nWhen Spanish explorers carried cacao across the Atlantic in the 1500s, European drinkers found the traditional spicy recipe too harsh and began adding cane sugar and cinnamon. Even then, chocolate remained an expensive luxury drink reserved for royal courts and wealthy coffeehouses for nearly three centuries. Two nineteenth-century inventions finally turned it into the solid snack we recognise today. In 1828, a Dutch chemist invented a hydraulic press that squeezed out much of the heavy cocoa butter, leaving a fine powder that mixed easily with water. Two decades later, a British firm discovered how to recombine cocoa powder, sugar and melted cocoa butter into a smooth paste that hardened in moulds.\n\nOnce Swiss manufacturers added dried milk powder in the 1870s, global demand exploded. Yet the modern chocolate industry still carries an uncomfortable echo of its past: while multinational brands earn billions from finished bars, most of the world's cacao is still harvested by hand on small family farms in West Africa, where growers receive only a tiny fraction of the retail price.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What made solid chocolate bars possible in the nineteenth century?",
+        "options": [
+          "A. Adding chilli peppers and vanilla to the Aztec recipe.",
+          "B. Growing cacao trees in cooler European climates.",
+          "C. Separating cocoa butter with a press and later recombining it into a mouldable paste.",
+          "D. Replacing cane sugar with cheaper dried milk powder in 1828."
+        ],
+        "answer": "C",
+        "explain": "第二段列出两项 19 世纪发明：1828 年荷兰液压榨油机分离可可脂，随后英国厂商将可可粉、糖和可可脂重新混合入模成型，故选 C。"
+      },
+      {
+        "id": "q2",
+        "stem": "What concern does the writer raise at the end of the passage?",
+        "options": [
+          "A. Modern consumers eat far more sugar than royal courts once did.",
+          "B. Small cacao farmers earn very little compared with major chocolate brands.",
+          "C. West African farms are running out of suitable tropical soil.",
+          "D. Handmade chocolate is disappearing from European supermarkets."
+        ],
+        "answer": "B",
+        "explain": "最后一句指出跨国品牌获利数十亿，而西非小农只拿到零售价的极小比例（a tiny fraction），选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w3-01",
+    "week": 3,
+    "order": 1,
+    "topic": "Technology & Work",
+    "title": "Why Translators Still Matter in the Age of AI",
+    "subtitle": "Where instant translation succeeds and where it quietly stumbles",
+    "body": "Point a smartphone camera at a street sign in Tokyo or paste a German user manual into a browser, and within half a second you have a remarkably readable English translation. Over the past decade, neural machine translation has improved so dramatically that many travellers wonder whether learning foreign languages—or hiring human translators—will soon become obsolete. For straightforward factual texts such as flight updates, weather alerts and hotel menus, automated tools are already fast, cheap and usually accurate enough.\n\nTrouble begins the moment language stops being purely literal. Humour, wordplay, cultural references and subtle shifts in tone depend heavily on context that rarely appears inside the sentence itself. A single Japanese phrase can signal warmth, polite distance or quiet anger depending on the age and relationship of the speakers. Similarly, an advertising slogan that sounds clever in English may sound rude or nonsensical if translated word for word into Spanish. When translating a novel, a human translator makes hundreds of creative judgements—deciding whether to preserve a foreign rhythm or make the prose flow naturally for local readers.\n\nRather than eliminating the profession, artificial intelligence is reshaping what translators actually spend their day doing. Routine technical documents are increasingly drafted by software and then checked by human specialists—a workflow called 'post-editing'—to catch subtle errors that could prove dangerous in legal contracts or medical prescriptions. Meanwhile, demand has risen for skilled communicators who can bridge cultural gaps in diplomacy, cinema and international business. Machines are brilliant at predicting the most probable next word, yet truly persuasive communication still requires someone who understands why a human being chose those words in the first place.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "According to the second paragraph, why does automated translation often struggle with novels or slogans?",
+        "options": [
+          "A. Neural software cannot process Japanese or Spanish grammar rules.",
+          "B. Meaning often depends on hidden cultural context, tone and creative judgement.",
+          "C. Human translators refuse to share their literary dictionaries with tech firms.",
+          "D. Advertising slogans are usually too long to fit inside a single sentence."
+        ],
+        "answer": "B",
+        "explain": "第二段核心说明幽默、文化背景、语气和创作判断依赖句外语境（context that rarely appears inside the sentence itself），选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What does 'post-editing' in the third paragraph refer to?",
+        "options": [
+          "A. Rewriting a novel after it has been published in another country.",
+          "B. Having human experts review and fix machine-generated drafts.",
+          "C. Using smartphone cameras to edit signs in foreign cities.",
+          "D. Replacing legal contracts with shorter weather-style updates."
+        ],
+        "answer": "B",
+        "explain": "第三段破折号明确解释 post-editing 是软件先起草、再由人类专家核校纠错的工作流，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w3-02",
+    "week": 3,
+    "order": 2,
+    "topic": "Health & Sleep",
+    "title": "Why Teenagers Are Not Just Being Lazy in the Morning",
+    "subtitle": "The biology of the teenage body clock",
+    "body": "Ask almost any parent of a secondary-school student about weekday mornings and you will hear the same complaint: teenagers stay awake past midnight staring at screens and then refuse to climb out of bed when the alarm rings at six-thirty. While late-night smartphone use certainly makes the problem worse, sleep researchers have proved that blaming pure laziness misses a major biological shift that begins around puberty.\n\nEvery human brain contains a master internal clock that releases melatonin—a hormone signalling that it is time to sleep—when darkness falls. In younger children and adults, melatonin levels usually climb around nine or ten in the evening. During adolescence, however, this hormonal release is naturally delayed by roughly two hours. Asking a fourteen-year-old to fall asleep at nine-thirty is biologically similar to asking an adult to go to bed at seven-thirty in the evening. Equally, forcing them to sit through a mathematics test at eight in the morning catches their brains at the equivalent of an adult's five a.m.\n\nWhen several school districts in the United States and the United Kingdom experimented with pushing the first bell back by just fifty minutes, the results surprised even sceptical headteachers. Rather than staying up fifty minutes later as critics had feared, students actually gained an average of thirty-four extra minutes of sleep per night. Attendance improved, morning lateness dropped sharply, and exam grades in core subjects ticked upward. Changing school timetables is logistically tricky because of bus routes and parents' work schedules, yet the evidence suggests that working with teenage biology produces far better learning than fighting against it.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why does the writer compare a teenager's 8:00 a.m. maths test to an adult's 5:00 a.m.?",
+        "options": [
+          "A. To show that teenagers need three hours less sleep than adults.",
+          "B. To illustrate how a delayed biological clock makes early mornings genuinely hard for teens.",
+          "C. To prove that maths should always be taught in the afternoon.",
+          "D. To suggest that adults wake up earlier than necessary for work."
+        ],
+        "answer": "B",
+        "explain": "第二段用褪黑素推迟约两小时的生理机制，通过类比成人凌晨 5 点来说明早起对青少年的生理困难，而非偷懒，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What happened when some schools started classes fifty minutes later?",
+        "options": [
+          "A. Students stayed up fifty minutes later so total sleep did not change.",
+          "B. Bus routes collapsed and most districts abandoned the experiment.",
+          "C. Students slept longer on average and showed better attendance and grades.",
+          "D. Smartphone use after midnight disappeared completely."
+        ],
+        "answer": "C",
+        "explain": "第三段明确提到学生每晚平均多睡 34 分钟，出勤率提高、迟到减少且核心学科成绩上升，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w3-03",
+    "week": 3,
+    "order": 3,
+    "topic": "Archaeology",
+    "title": "Lost Cities Revealed by Laser Beams",
+    "subtitle": "How LiDAR is rewriting the history of Central America",
+    "body": "For over a century, archaeologists searching for ancient Maya settlements faced an exhausting obstacle: the dense tropical rainforest of Guatemala and Mexico. Thick tree canopies hid stone ruins from aerial photographs, while on the ground a researcher could walk within ten metres of a collapsed pyramid without noticing it beneath vines and soil. Because surveying even a few square kilometres by hand took years, historians long assumed that Maya cities were small, isolated ceremonial centres surrounded by empty jungle.\n\nOver the past decade, a laser-scanning technology called LiDAR—short for Light Detection and Ranging—has shattered that picture. Mounted underneath a small aircraft, a LiDAR instrument fires hundreds of thousands of harmless laser pulses toward the forest floor every second. While most beams bounce off leaves, a small percentage slip through tiny gaps between branches and hit the ground below. By measuring the exact fraction of a second each pulse takes to return, computers can digitally strip away every tree and produce a razor-sharp three-dimensional map of the bare earth.\n\nWhen teams scanned two thousand square kilometres of northern Guatemala in 2018, they uncovered more than sixty thousand previously unknown structures: paved causeways linking distant towns, terraced farms, irrigation canals and defensive walls. Far from being sparse settlements, the classic Maya lowlands supported millions of inhabitants in an interconnected urban network comparable in scale to ancient Greece or China. LiDAR does not replace traditional excavation—archaeologists still have to trek into the jungle to dig and date artefacts—but it tells them precisely where to look, turning decades of guesswork into focused discovery.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How does LiDAR create a map of ruins hidden under thick forest?",
+        "options": [
+          "A. By burning away vines and leaves with powerful aircraft lasers.",
+          "B. By timing laser pulses that pass through tiny gaps to the ground and removing trees digitally.",
+          "C. By sending underground sound waves from researchers walking through the jungle.",
+          "D. By taking colour photographs during the dry season when trees lose their leaves."
+        ],
+        "answer": "B",
+        "explain": "第二段说明少量激光脉冲穿过树叶缝隙打到地面，计算机通过返回时间数字剥离树木生成地形图，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "How did the 2018 Guatemala scan change historians' view of the Maya civilisation?",
+        "options": [
+          "A. It proved Maya cities were much larger and more connected than previously thought.",
+          "B. It showed that the Maya abandoned farming in favour of defensive walls.",
+          "C. It revealed that traditional digging in the jungle is no longer needed.",
+          "D. It confirmed that most Maya structures were isolated ceremonial pyramids."
+        ],
+        "answer": "A",
+        "explain": "第三段指出扫描发现 6 万多处未知建筑、道路与灌溉系统，推翻了原先孤立小聚落的假设，证明其是庞大互联的城市网络，选 A。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w4-01",
+    "week": 4,
+    "order": 1,
+    "topic": "Environment & Design",
+    "title": "The Second Life of Worn-Out Wind Turbine Blades",
+    "subtitle": "Solving a giant recycling puzzle in clean energy",
+    "body": "Wind power is one of the cleanest ways to generate electricity, yet as the first generation of giant turbines reaches the end of its twenty-five-year lifespan, engineers have run into an awkward material problem. While roughly eighty-five percent of a turbine—its steel tower, copper wiring and concrete base—can be recycled fairly easily, the enormous blades are a different story. Measuring up to eighty metres long, they are made from fibreglass bonded with tough epoxy resin so they can survive hurricane-force winds without snapping.\n\nUnfortunately, the very strength that makes blades reliable in a storm makes them painfully difficult to break down afterwards. Until recently, many retired blades were sawn into huge chunks and buried in landfills, providing easy ammunition for critics of renewable energy. Now, however, two complementary solutions are gaining momentum. In the short term, creative architects in Denmark and the Netherlands have begun repurposing intact blade sections as sturdy bicycle shelters, footbridges and playground tunnels, taking advantage of their weatherproof curves.\n\nThe deeper breakthrough lies in chemistry. Several European manufacturers have launched recyclable resins that allow old blades to be soaked in a mild heated solution at the end of their life, cleanly separating the glass fibres from the glue so both can be reused in suitcases, car parts or even brand-new turbines. It is a useful reminder that truly sustainable engineering cannot stop at how a product performs while it is working; designers have to plan its graceful retirement on the very first day at the drawing board.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why have wind turbine blades been harder to recycle than the rest of the turbine?",
+        "options": [
+          "A. They contain rare metals that cannot be separated from steel towers.",
+          "B. They are built from ultra-strong fibreglass and resin designed to resist storms.",
+          "C. European laws forbid sawing retired blades into smaller pieces.",
+          "D. They wear out much faster than the copper wiring inside the generator."
+        ],
+        "answer": "B",
+        "explain": "第一、二段指出叶片由高强度玻璃纤维和环氧树脂粘合以抵御飓风，这种坚固特性反而使其极难拆解回收，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What wider lesson does the writer draw in the final sentence?",
+        "options": [
+          "A. Repurposing blades as playgrounds is better than chemical recycling.",
+          "B. Renewable energy creates more landfill waste than fossil fuels.",
+          "C. Sustainable products must be designed with end-of-life recycling in mind from the start.",
+          "D. Wind turbines should be built smaller so they last longer than twenty-five years."
+        ],
+        "answer": "C",
+        "explain": "末句强调真正的可持续工程必须在最初设计时就规划好产品退役回收（plan its graceful retirement on the very first day），选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w4-02",
+    "week": 4,
+    "order": 2,
+    "topic": "Sports Science",
+    "title": "Why Running Shoes Suddenly Got Faster",
+    "subtitle": "Foam, carbon plates and the debate over fairness in athletics",
+    "body": "For decades, marathon world records crept downward by only a few seconds at a time. Then, between 2017 and 2023, elite runners smashed record after record—on both road and track—by astonishing margins. Athletes had not suddenly discovered a secret diet or doubled their training mileage. Almost everyone pointed straight down at their feet: a new breed of thick-soled 'super shoes' that combined an ultra-light, springy foam with a curved carbon-fibre plate hidden inside the midsole.\n\nLaboratory tests quickly confirmed that the hype was real. Compared with traditional flat racing shoes, the new design returned significantly more energy with each stride and reduced the oxygen runners needed to hold a given pace by roughly four percent. Just as importantly, the soft, thick foam cushioned leg muscles against the pounding of forty-two kilometres on tarmac, allowing athletes to recover faster between tough training sessions and arrive at race day fresher.\n\nNot everyone cheered. Critics argued that dramatic technological boosts made it unfair to compare modern times with legends from the 1980s, and worried that poorer athletes without sponsor contracts would be left behind by shoes costing over two hundred and fifty dollars a pair. In response, World Athletics stepped in with clear limits: road racing shoes may now have soles no thicker than forty millimetres and contain at most one rigid plate, and any prototype must be commercially available before major championships. Sport has always evolved alongside equipment—from wooden tennis rackets to graphite—and the real challenge for regulators is drawing a line that welcomes innovation without turning human races into engineering contests.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Besides improving energy return during a race, what extra benefit did 'super shoes' give runners?",
+        "options": [
+          "A. They allowed athletes to run twice as many kilometres on the same diet.",
+          "B. They protected leg muscles from impact, speeding up recovery between workouts.",
+          "C. They lasted longer than traditional flat shoes on rough tarmac.",
+          "D. They lowered the retail price of professional marathon gear."
+        ],
+        "answer": "B",
+        "explain": "第二段末句：'cushioned leg muscles... allowing athletes to recover faster between tough training sessions'，对应 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why did World Athletics introduce rules limiting sole thickness and prototypes?",
+        "options": [
+          "A. To ban carbon-fibre plates from all international road races.",
+          "B. To protect runners' ankles from soft foam injuries.",
+          "C. To keep competition fair while still allowing controlled innovation.",
+          "D. To force shoe companies to lower their prices below 250 dollars."
+        ],
+        "answer": "C",
+        "explain": "第三段说明田联设限是为了应对公平性质疑，并平衡创新与人类竞技本身（welcomes innovation without turning human races into engineering contests），选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w4-03",
+    "week": 4,
+    "order": 3,
+    "topic": "Culture & Media",
+    "title": "Why Board Games Are Thriving in a Digital World",
+    "subtitle": "How cardboard and wooden dice won back a screen-tired generation",
+    "body": "Twenty years ago, industry analysts confidently predicted that tabletop board games would go the way of cassette tapes. After all, why would anyone spend twenty minutes setting up cardboard tiles and reading a twelve-page rulebook when smartphones and consoles offered instant graphics and online opponents at any hour? Yet the opposite has happened. Global sales of modern board games have more than tripled over the past decade, board-game cafés have sprung up in cities from Seoul to London, and independent designers regularly raise millions through crowdfunding.\n\nPart of the revival is simple screen fatigue. After spending all day studying or working on laptops and phones, both teenagers and adults increasingly crave an activity that puts everyone around the same table with eyes up and notifications silenced. Unlike older classics such as Monopoly—where an unlucky roll of the dice could leave one player bored and eliminated an hour before the game ended—modern 'Euro-style' games are carefully engineered so that every participant stays involved until the final turn, rewarded for clever planning rather than pure luck.\n\nPsychologists also point to a quieter benefit: board games create a safe rehearsal space for social skills. Players negotiate trades, read subtle facial expressions, handle losing gracefully and explain rules clearly to newcomers—all without the harsh anonymity that often poisons online gaming chats. Digital games are certainly not disappearing, and many tabletop hits now have companion apps to speed up scoring. Still, the booming return of wooden tokens and printed maps proves that even in a hyper-connected century, nothing quite replaces sitting face to face and laughing over a shared puzzle.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How do modern 'Euro-style' board games differ from older classics like Monopoly?",
+        "options": [
+          "A. They rely more heavily on dice rolls so beginners can beat experts.",
+          "B. They keep all players engaged until the end and reward strategy over luck.",
+          "C. They require companion smartphone apps to set up the cardboard tiles.",
+          "D. They have much shorter rulebooks and take under twenty minutes to finish."
+        ],
+        "answer": "B",
+        "explain": "第二段对比大富翁（早早被淘汰），指出欧式桌游让每位玩家全程参与，奖励策略规划而非纯运气，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What social advantage of board games do psychologists highlight in the third paragraph?",
+        "options": [
+          "A. They help players practise negotiation and good sportsmanship face to face.",
+          "B. They allow shy teenagers to play anonymously with strangers online.",
+          "C. They completely replace the need for digital consoles and laptops.",
+          "D. They guarantee that players never argue over complicated rules."
+        ],
+        "answer": "A",
+        "explain": "第三段指出桌游是社交技能的安全演练场：协商交易、读表情、坦然面对输赢（handle losing gracefully），且没有网络匿名戾气，选 A。"
+      }
+    ]
+  }
+]

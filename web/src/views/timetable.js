@@ -6,6 +6,7 @@ import {
   boostClickFromRows, boostTasksForDate, openBoostFromClick,
 } from './boostNav.js'
 import { mountVocabCalendar } from './recite/calendar.js'
+import { mountLeaguePanel } from './leaderboard.js'
 
 // 学生版 · 课程表：教师计划看板-周计划的只读镜像（/plan/my-week，
 // week_view 同源数据）。只看自己 + 本周；展示周拆解汇总 + 周一至周日
@@ -178,6 +179,7 @@ export async function mountTimetable(el) {
       <h1>课程表</h1>
       <p>本周（${d.week_start || ''} 起）${studentWeekRate(d.completion)} · 这一周哪天做完都算，过了周日夜里就定了；微练习要当天打卡</p>
     </div>
+    <div id="tt-league"></div>
     ${loop ? loopCardHtml(loop) : ''}
     <div id="tt-micro"></div>
     <div id="tt-loop"></div>
@@ -198,6 +200,7 @@ export async function mountTimetable(el) {
   // 周计划 notes 仍由接口返回、教师保存时原样写回。学生课程表不再画这一块。
   if (loop) bindLoopCard(el, loop, boostRows)
   bindBoostRows(el, boostRows)
+  mountLeaguePanel(el.querySelector('#tt-league'), { role: 'student' })
   renderReviewStrip(el.querySelector('#tt-loop'))
   renderMicroCard(el.querySelector('#tt-micro'), d.micro_enabled, d.micro_checkins)
 }
