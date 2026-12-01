@@ -23,6 +23,7 @@ function copyTasks(tasks) {
   if (Array.isArray(t.focus_kps)) t.focus_kps = [...t.focus_kps]
   if (Array.isArray(t.fce)) t.fce = [...t.fce]
   if (Array.isArray(t.vocab_papers)) t.vocab_papers = [...t.vocab_papers]
+  if (Array.isArray(t.nonfiction_ids)) t.nonfiction_ids = [...t.nonfiction_ids].map(String)
   if (Array.isArray(t.article_units)) {
     t.article_units = t.article_units.map((u) => keptMode(
       { ids: (u?.ids || []).map(Number) }, u, true))
@@ -448,6 +449,9 @@ export function appendPlanItem(tasks, item) {
       t.reading = reading
       break
     }
+    case 'nonfiction':
+      t.nonfiction_ids = pushUnique(t.nonfiction_ids, String(item.article_id), false)
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -488,6 +492,9 @@ export function removePlanItem(tasks, item) {
     case 'speak':
       delete t.speak
       break
+    case 'nonfiction':
+      dropStr(t, 'nonfiction_ids', String(item.article_id))
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -504,6 +511,7 @@ export const PLAN_ADD_TYPES = [
   { id: 'fce', label: 'FCE 大题', hint: '排进本周，这一周哪天交都算' },
   { id: 'paper', label: '单词试卷', hint: '排进本周，这一周哪天登记都算' },
   { id: 'micro', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
+  { id: 'nonfiction', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
   { id: 'focus_kp', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
 
@@ -574,6 +582,19 @@ export function buildStandardFceWeekTasks({ tasks, ed, recentWeeks, ws } = {}) {
     const nextPart = (goals.fce_parts || []).find((p) => !doneFce.has(p))
     if (nextPart) {
       next = appendPlanItem(next, { type: 'fce', label: nextPart })
+    }
+  }
+
+  // 6) Non-Fiction：顺延最近未排过的 3 篇
+  const nfPool = (ed && ed.nonfiction) || []
+  if (!(next.nonfiction_ids || []).length && nfPool.length) {
+    const usedNf = new Set()
+    for (const rw of recentWeeks || []) {
+      for (const id of rw?.tasks?.nonfiction_ids || []) usedNf.add(String(id))
+    }
+    const pick3 = nfPool.filter((a) => !usedNf.has(String(a.id))).slice(0, 3)
+    for (const a of pick3) {
+      next = appendPlanItem(next, { type: 'nonfiction', article_id: a.id })
     }
   }
 

@@ -329,6 +329,30 @@ def build_week_pool(store, user: str, week_start: str) -> list[dict]:
              "text": f"{head}《{title}》", "done": done,
              "why": "week_credit" if done else "no_signal"})
 
+    for aid in t.get("nonfiction_ids") or []:
+        aid = str(aid or "").strip()
+        if not aid:
+            continue
+        nf_title = aid
+        done = False
+        try:
+            with store._connect() as conn:
+                r = conn.execute(
+                    "SELECT title FROM nonfiction_articles WHERE id = ?", (aid,)
+                ).fetchone()
+                if r and r["title"]:
+                    nf_title = r["title"]
+                att = conn.execute(
+                    "SELECT 1 FROM nonfiction_attempts WHERE user = ? AND article_id = ? LIMIT 1",
+                    (user, aid),
+                ).fetchone()
+                done = att is not None
+        except sqlite3.Error:
+            pass
+        add({"type": "nonfiction", "key": f"nf:{aid}", "article_id": aid,
+             "text": f"Non-Fiction《{nf_title}》", "done": done,
+             "why": "week_credit" if done else "no_signal"})
+
     from .schedule import paper_short_label
     for pid in t.get("vocab_papers") or []:
         pid = str(pid)

@@ -23,6 +23,7 @@ function hasPlanItems(tasks) {
     || (t.video_units || []).length
     || (t.nce2_units || []).length || t.micro != null
     || (t.fce || []).length || (t.vocab_papers || []).length
+    || (t.nonfiction_ids || []).length
     || t.vocab_goal != null
     || Object.keys(t.reading || {}).length)
 }
@@ -74,6 +75,8 @@ export async function openWeekEditor({
   const lectures = ed.lectures || []
   const videos = ed.videos || []
   const nce2Lessons = ed.nce2 || []
+  const nonfictionList = ed.nonfiction || []
+  const nfTitles = new Map(nonfictionList.map((a) => [String(a.id), String(a.title || a.id)]))
   const videoTitles = new Map(videos.map((v) => [String(v.vid), String(v.title || v.vid)]))
   const nce2Titles = new Map(nce2Lessons.map((l) => [String(l.id), l.title || ('#' + l.id)]))
   const fceParts = ed.fce_parts || []
@@ -224,6 +227,13 @@ export async function openWeekEditor({
         title: `单词试卷 · ${lab.short}`, full: lab.full,
       })
     }
+    for (const id of tasks.nonfiction_ids || []) {
+      const title = nfTitles.get(String(id)) || String(id)
+      out.push({
+        key: `nf:${id}`, type: 'nonfiction', article_id: String(id),
+        title: `Non-Fiction · ${title}`,
+      })
+    }
     return out
   }
 
@@ -251,6 +261,7 @@ export async function openWeekEditor({
     if (type === 'video') return videoUnitVids(tasks).includes(String(value))
     if (type === 'nce2') return nce2UnitLessons(tasks).includes(Number(value))
     if (type === 'micro') return tasks.micro != null
+    if (type === 'nonfiction') return (tasks.nonfiction_ids || []).map(String).includes(String(value))
     if (type === 'reading') return Object.prototype.hasOwnProperty.call(tasks.reading || {}, String(value))
     return false
   }
@@ -296,6 +307,16 @@ export async function openWeekEditor({
           mark: '',
         }
       })
+    }
+    if (type === 'nonfiction') {
+      return nonfictionList.map((a) => ({
+        value: String(a.id),
+        label: `第${a.week}组 · ${a.title}（${a.word_count}词）`,
+        title: `${a.topic} · ${a.title}`,
+        taken: takenOf('nonfiction', a.id),
+        goalish: true,
+        mark: a.topic,
+      }))
     }
     return []
   }
@@ -412,7 +433,7 @@ export async function openWeekEditor({
         <h3>编辑本周 <i>· ${escapeHtml(weekLabel || ws)} · ${escapeHtml(student || '')}</i></h3>
         <div class="pe-lead-row">
           <p class="pe-lead">左边是这周要做的事，点一项就能改或去掉。右边是学生周一到周日课表上会看到的样子。</p>
-          <button class="chip primary" id="pe-auto-fill" type="button" title="自动补齐：微练习 + 140 词 + 下 5 课 NCE2 + 2周1讲语法交替 + 下1个 FCE Part">⚡ 一键填 FCE 标准周计划</button>
+          <button class="chip primary" id="pe-auto-fill" type="button" title="自动补齐：微练习 + 140 词 + 下 5 课 NCE2 + 2周1讲语法交替 + 下1个 FCE Part + 3 篇 Non-Fiction">一键填 FCE 标准周计划</button>
         </div>
         <div class="pe-layout">
           <div class="pe-main">
@@ -896,6 +917,8 @@ export async function openWeekEditor({
       tasks = appendPlanItem(tasks, { type: 'fce', label: value })
     } else if (addType === 'paper') {
       tasks = appendPlanItem(tasks, { type: 'paper', paper_id: value })
+    } else if (addType === 'nonfiction') {
+      tasks = appendPlanItem(tasks, { type: 'nonfiction', article_id: value })
     }
     paint()
   }
@@ -923,6 +946,7 @@ export async function openWeekEditor({
     if (row.lecture != null) item.lecture = row.lecture
     if (row.label) item.label = row.label
     if (row.paper_id) item.paper_id = row.paper_id
+    if (row.article_id) item.article_id = row.article_id
     if (row.book_id != null) item.book_id = row.book_id
     tasks = removePlanItem(tasks, item)
     if (openKey === key) openKey = null

@@ -242,6 +242,13 @@ export const api = {
       answers,
       duration_sec: durationSec || 0,
     }),
+  leagueExamPreview: ({ user, weekStart } = {}) =>
+    req('/league/exam/preview', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        ...(weekStart ? { week_start: weekStart } : {}),
+      },
+    }),
   leagueSettings: () => req('/league/settings'),
   leagueSettingsPut: (payload) => reqJson('/league/settings', 'PUT', payload),
 
@@ -255,6 +262,11 @@ export const api = {
       answers,
       duration_sec: durationSec || 0,
     }),
+  nonfictionAdminCreate: (payload) => reqJson('/nonfiction-admin/articles', 'POST', payload),
+  nonfictionAdminUpdate: (id, payload) =>
+    reqJson(`/nonfiction-admin/articles/${encodeURIComponent(id)}`, 'PUT', payload),
+  nonfictionAdminDelete: (id) =>
+    reqJson(`/nonfiction-admin/articles/${encodeURIComponent(id)}`, 'DELETE'),
 
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),

@@ -4157,3 +4157,24 @@ button.tt-task {
 .nf-q { padding: 12px 0; border-top: 1px dashed var(--line); }
 .nf-q:first-of-type { border-top: 0; }
 .nf-q-stem { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
+
+.lg-grade {
+  font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+}
+.nfa-list { display: flex; flex-direction: column; gap: 8px; }
+.nfa-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.nfa-main { flex: 1; min-width: 0; }
+.nfa-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; font-size: 12px; }
+.nfa-ops { display: flex; gap: 6px; flex: none; }
+.nfa-dlg { width: min(760px, calc(100vw - 24px)); max-height: 88vh; overflow-y: auto; }
+.nfa-form { display: flex; flex-direction: column; gap: 10px; }
+.nfa-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-soft); }
+.nfa-form input, .nfa-form textarea, .nfa-form select {
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg-soft); font-size: 13px; color: var(--ink); font-family: inherit;
+}
+.nfa-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 640px) { .nfa-grid2 { grid-template-columns: 1fr; } }
+.nfa-qbox { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.nfa-qbox legend { font-size: 12.5px; font-weight: 700; color: var(--ink); padding: 0 4px; }

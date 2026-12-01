@@ -204,6 +204,30 @@ class GoalsEditorMixin:
                 })
         except (ImportError, TypeError, ValueError):
             nce2 = []
+        # Non-Fiction 精读篇目池（教师排课后才对学生开放）
+        nonfiction = []
+        try:
+            with self._connect() as conn:
+                has = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='nonfiction_articles'"
+                ).fetchone()
+                if has:
+                    rows = conn.execute(
+                        "SELECT id, week, topic, title, body FROM nonfiction_articles"
+                        " ORDER BY week, ord, id"
+                    ).fetchall()
+                    nonfiction = [
+                        {
+                            "id": r["id"],
+                            "week": int(r["week"] or 1),
+                            "topic": r["topic"] or "Non-Fiction",
+                            "title": (r["title"] or "")[:80],
+                            "word_count": len((r["body"] or "").split()),
+                        }
+                        for r in rows
+                    ]
+        except sqlite3.Error:
+            nonfiction = []
         # ---- 目标管理选项源（六类，全部关联备课资产） ----
         goal_assets = self.goal_assets(lectures, fce_parts, books, articles,
                                        user=user)
@@ -213,7 +237,7 @@ class GoalsEditorMixin:
         done = self._completion_status(user)
         return {"lectures": lectures, "fce_parts": fce_parts, "books": books,
                 "articles": articles, "vocab_mastered": mastered,
-                "videos": videos, "nce2": nce2,
+                "videos": videos, "nce2": nce2, "nonfiction": nonfiction,
                 "goal_assets": goal_assets, "goals": goals, "done": done,
                 "vocab_week": self.vocab_week_stats(user, week_start)}
 

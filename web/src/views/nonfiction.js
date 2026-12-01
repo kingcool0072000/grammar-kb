@@ -4,10 +4,10 @@ import { createLookupLayer } from './library/lookup.js'
 import { toast } from '../toast.js'
 
 /**
- * Non-Fiction FCE 短文精读：
- * - 每周 3 篇（约 320–400 词，NCE 2 倍长度），按周分组；
- * - 正文支持双击/划词即查 ECDICT 释义 + 词光插画 + TTS 发音；
- * - 文末 2 道标准 FCE Part 5 风格四选一理解题，交卷即出分与详解。
+ * Non-Fiction FCE 短文精读（零 emoji）：
+ * - 学生仅看到已排入周计划（nonfiction_ids）的篇目；教师可预览全部；
+ * - 正文支持双击/划词查 ECDICT 释义 + 词光插画 + TTS 发音；
+ * - 文末 2 道标准 FCE Part 5 风格四选一理解题。
  */
 export async function mountNonfiction(el, { role = 'student' } = {}) {
   let listData = null
@@ -26,12 +26,12 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
   async function loadList() {
     destroyLookup()
     curArt = null
-    el.innerHTML = '<div class="view-head"><h1>📰 Non-Fiction 精读</h1><p>加载中…</p></div>'
+    el.innerHTML = '<div class="view-head"><h1>Non-Fiction 精读</h1><p>加载中…</p></div>'
     try {
       listData = await api.nonfictionList()
       renderList()
     } catch (e) {
-      el.innerHTML = `<div class="view-head"><h1>📰 Non-Fiction 精读</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
+      el.innerHTML = `<div class="view-head"><h1>Non-Fiction 精读</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
     }
   }
 
@@ -48,7 +48,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
       return `
         <section class="nf-week-sec">
           <div class="nf-week-head">
-            <h3>第 ${w} 周 · Non-Fiction 精读（${doneN}/${arr.length} 篇）</h3>
+            <h3>第 ${w} 组（${doneN}/${arr.length} 篇）</h3>
           </div>
           <div class="nf-cards">
             ${arr.map((a) => `
@@ -61,7 +61,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
                 <p class="nf-sub">${escapeHtml(a.subtitle || '')}</p>
                 <div class="nf-foot">
                   ${a.done
-                    ? `<span class="nf-done-tag">✓ 已完成 · ${a.correct_n}/${a.total_n} 正确</span>`
+                    ? `<span class="nf-done-tag">已完成 · ${a.correct_n}/${a.total_n} 正确</span>`
                     : '<span class="nf-todo-tag">开始阅读 ›</span>'}
                 </div>
               </button>`).join('')}
@@ -69,12 +69,16 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
         </section>`
     }).join('')
 
+    const emptyMsg = role === 'teacher'
+      ? '<p class="muted">暂无文章，请前往「备课中心 → Non-Fiction 管理」添加。</p>'
+      : '<div class="card" style="padding:18px 20px"><p class="muted" style="margin:0">本周尚未排入 Non-Fiction 阅读篇目。老师在周计划中排课后，对应文章将在此自动开放。</p></div>'
+
     el.innerHTML = `
       <div class="view-head">
-        <h1>📰 Non-Fiction 精读（FCE 阅读强化）</h1>
-        <p>每周 3 篇科普/文化/科技短文（约 NCE 2 倍长度），双击或划选任意单词可直接查词与发音，文末配 2 道 FCE 风格理解题。已完成 <b>${listData?.done_count || 0}/${listData?.total || 0}</b> 篇。</p>
+        <h1>Non-Fiction 精读</h1>
+        <p>FCE 风格短文阅读，双击或划选正文任意英文词可直接查词与发音，文末配 2 道理解题。${items.length ? `已开放 <b>${listData?.total || 0}</b> 篇，已完成 <b>${listData?.done_count || 0}</b> 篇。` : ''}</p>
       </div>
-      ${groups || '<p class="muted">暂无文章</p>'}
+      ${groups || emptyMsg}
     `
     el.querySelectorAll('[data-aid]').forEach((btn) =>
       btn.addEventListener('click', () => openArticle(btn.dataset.aid)))
@@ -82,7 +86,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
 
   async function openArticle(id) {
     destroyLookup()
-    el.innerHTML = '<div class="view-head"><h1>📰 加载文章中…</h1></div>'
+    el.innerHTML = '<div class="view-head"><h1>加载文章中…</h1></div>'
     try {
       curArt = await api.nonfictionGet(id)
       answers = (curArt.attempt && curArt.attempt.answers) ? { ...curArt.attempt.answers } : {}
@@ -107,7 +111,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
       <div class="nf-reader-head">
         <button type="button" class="chip" id="nf-back">‹ 返回列表</button>
         <span class="nf-topic">${escapeHtml(a.topic)}</span>
-        <span class="muted">第 ${a.week} 周 · ${a.word_count} 词 · 双击/划词可查单词</span>
+        <span class="muted">第 ${a.week} 组 · ${a.word_count} 词 · 双击/划词可查单词</span>
       </div>
       <article class="card nf-article" id="nf-passage">
         <h2>${escapeHtml(a.title)}</h2>
@@ -118,7 +122,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
       </article>
       <section class="card nf-quiz">
         <div class="nf-quiz-head">
-          <h3>📝 FCE 风格阅读理解（${qs.length} 题）</h3>
+          <h3>FCE 风格阅读理解（${qs.length} 题）</h3>
           ${done ? `<b class="nf-score">得分：${correctN}/${totalN}</b>` : ''}
         </div>
         ${qs.map((q, i) => {
@@ -137,7 +141,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
                   </label>`
                 }).join('')}
               </div>
-              ${done && q.explain ? `<p class="lg-q-exp">${isOk ? '✓ 回答正确 · ' : `✗ 正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain)}</p>` : ''}
+              ${done && q.explain ? `<p class="lg-q-exp">${isOk ? '回答正确 · ' : `正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain)}</p>` : ''}
             </div>`
         }).join('')}
         <div class="chip-row" style="margin-top:14px">
@@ -147,7 +151,6 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
       </section>
     `
 
-    // 复用泛读馆划词/双击查词浮层（ECDICT + 词光 + TTS）
     const passageEl = el.querySelector('#nf-passage')
     if (passageEl) {
       lookup = createLookupLayer(passageEl, { directLookupOnDouble: true, feature: 'nonfiction' })
@@ -163,9 +166,6 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
           l.classList.toggle('picked', l.querySelector('input').checked))
       }))
     el.querySelector('#nf-submit')?.addEventListener('click', async () => {
-      if (role === 'teacher') {
-        toast('教师预览模式（不记入学生作答）')
-      }
       const dur = Math.max(1, Math.round((Date.now() - startedAt) / 1000))
       try {
         const res = await api.nonfictionSubmit(a.id, { answers, durationSec: dur })

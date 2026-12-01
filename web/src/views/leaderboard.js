@@ -2,7 +2,6 @@ import { api } from '../api.js'
 import { escapeHtml, escAttr } from '../render.js'
 import { toast } from '../toast.js'
 
-const MEDALS = ['🥇', '🥈', '🥉']
 const DIFF_LABELS = {
   gentle: '温和（0.88x）',
   standard: '标准（1.0x）',
@@ -11,7 +10,7 @@ const DIFF_LABELS = {
 
 /**
  * 嵌入学生课程表（timetable.js）与教师计划看板（plan.js）的紧凑排位面板。
- * 展示本周排名、分项（作业+周考）、距前一名分差、上两周历史摘要，以及直达完整榜按钮。
+ * 零 emoji / 头像 / 金牌，纯文字清晰展示名次、年级、分项与直达入口。
  */
 export async function mountLeaguePanel(host, { role = 'student', student = '' } = {}) {
   if (!host) return
@@ -36,7 +35,7 @@ export async function mountLeaguePanel(host, { role = 'student', student = '' } 
   const histChips = hist.map((w) => {
     const tag = w.is_current_week ? '本周' : w.week_start.slice(5)
     return `<span class="lg-hist-pill ${w.is_current_week ? 'cur' : ''}">
-      ${escapeHtml(tag)} <b>#${w.my_rank}</b> · ${w.my_total}分${w.all_clear ? ' 🏅' : ''}
+      ${escapeHtml(tag)} <b>第${w.my_rank}名</b> · ${w.my_total}分
     </span>`
   }).join('')
 
@@ -44,15 +43,15 @@ export async function mountLeaguePanel(host, { role = 'student', student = '' } 
     <section class="lg-mini card">
       <div class="lg-mini-head">
         <div class="lg-mini-left">
-          <span class="lg-rank-badge">#${board.my_rank} / ${board.total_players}</span>
+          <span class="lg-rank-badge">第 ${board.my_rank} / ${board.total_players} 名</span>
           <div>
             <div class="lg-mini-title">
-              🏆 ${role === 'teacher' ? `${escapeHtml(me.name || student)} ` : ''}本周冲刺排位：<b>${me.total || 0}</b> 分
-              <small>（作业 ${me.hw_points || 0}/600 · 周考 ${me.exam_score != null ? `${me.exam_points}/400` : '未考'}）</small>
+              ${role === 'teacher' ? `${escapeHtml(me.name || student)} ` : ''}本周排位：<b>${me.total || 0}</b> 分
+              <small>（作业 ${me.hw_points || 0}/600 · 线上周考 ${me.exam_score != null ? `${me.exam_points}/400` : '未考'}）</small>
             </div>
             <div class="lg-mini-sub">
               ${escapeHtml(board.chase_text || '')}
-              ${!me.all_clear && remN > 0 ? ` · 再清 <b>${remN}</b> 项解锁全清满贯奖 +80 分` : (me.all_clear ? ' · 🏅 已获本周全清满贯奖' : '')}
+              ${!me.all_clear && remN > 0 ? ` · 再清 <b>${remN}</b> 项解锁全清满贯奖 +80 分` : (me.all_clear ? ' · 已获本周全清满贯奖' : '')}
             </div>
           </div>
         </div>
@@ -64,7 +63,7 @@ export async function mountLeaguePanel(host, { role = 'student', student = '' } 
         <div class="lg-mini-top3">
           ${top3.map((e, i) => `
             <span class="lg-top-chip ${e.is_me ? 'me' : ''}">
-              ${MEDALS[i] || `#${i + 1}`} ${escapeHtml(e.avatar || '')} ${escapeHtml(e.name)} <b>${e.total}</b>
+              #${i + 1} ${escapeHtml(e.name)}<small>（${escapeHtml(e.grade || '')}）</small> <b>${e.total}</b>
             </span>`).join('')}
         </div>
         <div class="lg-mini-hist">${histChips}</div>
@@ -72,7 +71,7 @@ export async function mountLeaguePanel(host, { role = 'student', student = '' } 
     </section>`
 }
 
-/** 完整排位榜 + 历史周榜 + 周排位验收考 + 教师调控面板。 */
+/** 完整排位榜 + 线上周考作答/教师预览 + 教师调控面板（无 emoji/头像/金牌）。 */
 export async function mountLeaderboard(el, { role = 'student' } = {}) {
   const params = new URLSearchParams(location.hash.split('?')[1] || '')
   let targetUser = role === 'teacher' ? (params.get('user') || 'malin') : ''
@@ -86,7 +85,7 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
   let examTimer = 0
   let examStartedAt = 0
 
-  el.innerHTML = '<div class="view-head"><h1>🏆 周排位榜</h1><p>加载中…</p></div>'
+  el.innerHTML = '<div class="view-head"><h1>周排位榜</h1><p>加载中…</p></div>'
 
   if (role === 'teacher') {
     try {
@@ -114,7 +113,7 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
       if (role === 'teacher' && s) settings = s
       render()
     } catch (e) {
-      el.innerHTML = `<div class="view-head"><h1>🏆 周排位榜</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
+      el.innerHTML = `<div class="view-head"><h1>周排位榜</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
     }
   }
 
@@ -138,13 +137,15 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     const tg = board.total_goal || {}
     const entries = board.entries || []
 
-    const weekTabs = historyWeeks.map((w) => {
-      const active = w.week_start === board.week_start
-      const label = w.is_current_week ? `本周（${w.week_start.slice(5)}）` : `${w.week_start.slice(5)} ~ ${w.week_end.slice(5)}`
-      return `<button type="button" class="chip ${active ? 'primary' : ''}" data-week="${escAttr(w.week_start)}">
-        ${escapeHtml(label)} · #${w.my_rank}
-      </button>`
-    }).join('')
+    const weekTabs = historyWeeks.length > 1
+      ? `<div class="chip-row lg-week-tabs">${historyWeeks.map((w) => {
+          const active = w.week_start === board.week_start
+          const label = w.is_current_week ? `本周（${w.week_start.slice(5)}）` : `${w.week_start.slice(5)} ~ ${w.week_end.slice(5)}`
+          return `<button type="button" class="chip ${active ? 'primary' : ''}" data-week="${escAttr(w.week_start)}">
+            ${escapeHtml(label)} · 第${w.my_rank}名
+          </button>`
+        }).join('')}</div>`
+      : ''
 
     const teacherBar = role === 'teacher' ? `
       <div class="lg-teacher-bar card">
@@ -161,7 +162,7 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
           </label>
           <label class="lg-chk">
             <input type="checkbox" id="lg-exam-open" ${settings?.exam_open_override ? 'checked' : ''}/>
-            提前开放本周排位赛
+            提前开放本周线上周考
           </label>
           <label class="lg-chk">
             <input type="checkbox" id="lg-enabled" ${settings?.enabled !== false ? 'checked' : ''}/>
@@ -169,26 +170,31 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
           </label>
           <button type="button" class="btn-primary" id="lg-save-cfg">保存调控</button>
         </div>
-        <p class="muted" style="margin:6px 0 0;font-size:12px">虚拟同学完全隔离于 league_* 独立表，不进入批改中心或真实成绩库；已自动生成过去 2 周历史快照（点上方周次可切换查看）。</p>
+        <p class="muted" style="margin:6px 0 0;font-size:12px">虚拟同学完全隔离于 league_* 独立表，不进入批改中心或真实成绩库。</p>
       </div>` : ''
 
-    const examBtn = ex.submitted
-      ? `<button type="button" class="chip" id="lg-exam-review">查看本周排位赛解析（${ex.score} 分 · ${ex.correct_n}/${ex.total_n}）</button>`
-      : (ex.can_start && role !== 'teacher'
-        ? `<button type="button" class="btn-primary" id="lg-exam-start">🚀 开始本周排位赛（20 题 / 12 分钟）</button>`
-        : `<span class="lg-exam-hint">${escapeHtml(ex.hint || '')}</span>`)
+    let examBtn = ''
+    if (role === 'teacher') {
+      examBtn = `<button type="button" class="btn-primary" id="lg-exam-preview">预览本周线上周考题目（20 题）</button>`
+    } else if (ex.submitted) {
+      examBtn = `<button type="button" class="chip" id="lg-exam-review">查看本周周考解析（${ex.score} 分 · ${ex.correct_n}/${ex.total_n}）</button>`
+    } else if (ex.can_start) {
+      examBtn = `<button type="button" class="btn-primary" id="lg-exam-start">开始本周线上周考（20 题 / 12 分钟）</button>`
+    } else {
+      examBtn = `<span class="lg-exam-hint">${escapeHtml(ex.hint || '')}</span>`
+    }
 
     el.innerHTML = `
       <div class="view-head">
-        <h1>🏆 周排位榜与排位验收考</h1>
-        <p>周期 ${escapeHtml(board.week_start)} ~ ${escapeHtml(board.week_end)} · 总分 1000 = 平时作业 600（按本周模块等权 520 + 全清满贯奖 80）+ 周排位赛 400</p>
+        <h1>周排位榜</h1>
+        <p>周期 ${escapeHtml(board.week_start)} ~ ${escapeHtml(board.week_end)} · 总分 1000 = 平时作业 600（按本周模块等权 520 + 全清满贯奖 80）+ 线上周考 400</p>
       </div>
       ${teacherBar}
-      <div class="chip-row lg-week-tabs">${weekTabs}</div>
+      ${weekTabs}
 
       <section class="lg-hero card">
         <div class="lg-hero-main">
-          <div class="lg-hero-rank">${MEDALS[board.my_rank - 1] || `#${board.my_rank}`} <span>第 ${board.my_rank} 名</span></div>
+          <div class="lg-hero-rank"><b>#${board.my_rank}</b><span>第 ${board.my_rank} 名</span></div>
           <div class="lg-hero-score">
             <b>${me.total || 0}</b><small> / 1000 分</small>
             <p>${escapeHtml(board.chase_text || '')}</p>
@@ -196,8 +202,8 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
         </div>
         <div class="lg-hero-exam">
           <div>
-            <b>📝 周末排位验收考（400 分）</b>
-            <p class="muted">自动抽本周新词/错词 + FCE 高频短语/语法题，零额外备题；仅首考计榜，错词自动回流错词本。</p>
+            <b>线上周末周考（400 分 · 限时 12 分钟）</b>
+            <p class="muted">系统自动出 20 题（10 道错词/新词辨析与拼写 + 10 道 FCE 语法与短语题），学生在线作答自动判分，错词回流错词本。</p>
           </div>
           <div>${examBtn}</div>
         </div>
@@ -205,19 +211,20 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
 
       <div class="lg-grid">
         <section class="card lg-table-card">
-          <h3>🏅 本周小组积分榜</h3>
+          <h3>本周小组积分榜</h3>
           <div class="lg-list">
             ${entries.map((e, idx) => `
               <div class="lg-row ${e.is_me ? 'is-me' : ''}">
-                <span class="lg-pos">${MEDALS[idx] || `#${idx + 1}`}</span>
+                <span class="lg-pos">${idx + 1}</span>
                 <span class="lg-who">
-                  <b>${escapeHtml(e.avatar || '')} ${escapeHtml(e.name)}</b>
+                  <b>${escapeHtml(e.name)}</b>
+                  <span class="lg-grade">${escapeHtml(e.grade || '')}</span>
                   ${e.is_me ? '<em class="lg-me-tag">我</em>' : ''}
-                  ${e.all_clear ? '<span class="lg-ac-tag" title="本周计划全部清零 +80 分">🏅全清</span>' : ''}
+                  ${e.all_clear ? '<span class="lg-ac-tag" title="本周计划全部清零 +80 分">全清</span>' : ''}
                 </span>
                 <span class="lg-split">
                   <small>作业 <b>${e.hw_points}</b></small>
-                  <small>周考 <b>${e.exam_score != null ? `${e.exam_points} (${e.exam_score}分)` : '待考'}</b></small>
+                  <small>周考 <b>${e.exam_score != null ? `${e.exam_points}（${e.exam_score}分）` : '待考'}</b></small>
                 </span>
                 <b class="lg-total">${e.total}</b>
               </div>`).join('')}
@@ -225,28 +232,28 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
         </section>
 
         <section class="card lg-detail-card">
-          <h3>📊 本周作业模块分（${hw.hw_points || 0} / 600）</h3>
-          <p class="muted" style="font-size:12px;margin-top:0">按本周布置的 ${hw.total_modules || 0} 个模块等权计分（词汇按周达标率算 1 模块，不按词数刷分）</p>
+          <h3>本周作业模块分（${hw.hw_points || 0} / 600）</h3>
+          <p class="muted" style="font-size:12px;margin-top:0">按本周布置的 ${hw.total_modules || 0} 个模块等权计分（词汇按周达标率算 1 模块，不按词数计分）</p>
           <div class="lg-mods">
             ${(hw.modules || []).map((m) => `
               <div class="lg-mod-row">
-                <span>${m.icon} ${escapeHtml(m.name)}</span>
+                <span>${escapeHtml(m.name)}</span>
                 <div class="lg-mod-bar"><i style="width:${m.pct}%"></i></div>
                 <b>${m.points}/${m.max_points}</b>
               </div>`).join('') || '<p class="muted">本周暂未排计划项</p>'}
             <div class="lg-mod-row bonus ${hw.all_clear ? 'ok' : ''}">
-              <span>🏅 周计划全清满贯奖</span>
+              <span>周计划全清满贯奖</span>
               <small class="muted">${hw.all_clear ? '已解锁' : `还差 ${(hw.remaining_pool || []).length} 项`}</small>
               <b>${hw.all_clear_bonus || 0}/80</b>
             </div>
           </div>
 
-          <h3 style="margin-top:18px">📣 班级近期动态</h3>
+          <h3 style="margin-top:18px">班级近期动态</h3>
           <div class="lg-feed">
             ${(board.feed || []).map((f) => `
               <div class="lg-feed-item ${f.is_me ? 'me' : ''}">
                 <span class="lg-feed-time">${escapeHtml(f.at || '')}</span>
-                <span class="lg-feed-txt">${escapeHtml(f.avatar || '')} <b>${escapeHtml(f.who)}</b> ${escapeHtml(f.text)}</span>
+                <span class="lg-feed-txt"><b>${escapeHtml(f.who)}</b> ${escapeHtml(f.text)}</span>
                 ${f.delta ? `<b class="lg-feed-delta">${escapeHtml(f.delta)}</b>` : ''}
               </div>`).join('') || '<p class="muted">暂无动态</p>'}
           </div>
@@ -256,13 +263,13 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
       ${(tg.dims || []).length ? `
         <section class="card lg-goal-card">
           <div class="lg-goal-head">
-            <h3>🎯 冲刺总目标等权进度（截止 ${escapeHtml(String(tg.deadline || '2026-12-31'))}）</h3>
+            <h3>冲刺总目标等权进度（截止 ${escapeHtml(String(tg.deadline || '2026-12-31'))}）</h3>
             <b>综合 ${tg.percent}%</b>
           </div>
           <div class="lg-goal-dims">
             ${tg.dims.map((d) => `
               <div class="lg-gdim">
-                <span>${d.icon} ${escapeHtml(d.name)}</span>
+                <span>${escapeHtml(d.name)}</span>
                 <div class="lg-mod-bar"><i style="width:${d.pct}%"></i></div>
                 <b>${d.pct}% <small>(${d.done}/${d.total})</small></b>
               </div>`).join('')}
@@ -280,6 +287,8 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     if (startBtn) startBtn.addEventListener('click', openExam)
     const revBtn = el.querySelector('#lg-exam-review')
     if (revBtn) revBtn.addEventListener('click', openExam)
+    const pvBtn = el.querySelector('#lg-exam-preview')
+    if (pvBtn) pvBtn.addEventListener('click', openTeacherPreview)
 
     const stuSel = el.querySelector('#lg-stu-sel')
     if (stuSel) stuSel.addEventListener('change', () => {
@@ -303,6 +312,17 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     })
   }
 
+  async function openTeacherPreview() {
+    try {
+      const data = await api.leagueExamPreview({ user: targetUser, weekStart: board.week_start })
+      activeExam = { ...data, isTeacherPreview: true, submitted: true }
+      examAnswers = {}
+      renderExamView()
+    } catch (e) {
+      alert('加载周考预览失败：' + e.message)
+    }
+  }
+
   async function openExam() {
     try {
       const data = await api.leagueExamStart(board.week_start)
@@ -318,26 +338,31 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
   function renderExamView() {
     const data = activeExam
     const qs = data.questions || []
+    const isPreview = Boolean(data.isTeacherPreview)
     const isReview = Boolean(data.submitted)
     const limitSec = data.time_limit_sec || 720
 
     el.innerHTML = `
       <div class="view-head">
-        <h1>📝 本周排位验收考（${escapeHtml(data.week_start)}）</h1>
-        <p>${isReview
-          ? `得分 <b>${data.score} 分</b>（对 ${data.correct_n}/${data.total_n} 题 · 周榜 +${data.score * 4} 分）`
-          : `共 ${qs.length} 题 · 限时 12 分钟 · <b id="lg-timer">12:00</b> · 仅首考计榜`}</p>
+        <h1>${isPreview ? '本周线上周考题目预览' : '本周线上周考'}（${escapeHtml(data.week_start)}）</h1>
+        <p>${isPreview
+          ? `共 ${qs.length} 题 · 学生在线作答（限时 12 分钟，自动判分，错词回流错词本）· 下方含标准答案与解析`
+          : (isReview
+            ? `得分 <b>${data.score} 分</b>（对 ${data.correct_n}/${data.total_n} 题 · 周榜 +${data.score * 4} 分）`
+            : `共 ${qs.length} 题 · 限时 12 分钟 · <b id="lg-timer">12:00</b> · 仅首考计榜`)}</p>
       </div>
       <div class="lg-exam-list">
         ${qs.map((q, idx) => {
           const ua = String(examAnswers[q.id] ?? q.user_answer ?? '')
-          const okCls = isReview ? (q.correct ? 'ok' : 'bad') : ''
+          const okCls = isReview && !isPreview ? (q.correct ? 'ok' : 'bad') : ''
           return `
             <div class="card lg-q ${okCls}">
               <div class="lg-q-head">
                 <span class="lg-q-no">第 ${idx + 1} 题</span>
                 <span class="lg-q-tag">${escapeHtml(q.tag || '')}</span>
-                ${isReview ? `<b class="lg-q-res">${q.correct ? '✓ 正确' : `✗ 正确答案：${escapeHtml(q.answer || '')}`}</b>` : ''}
+                ${isPreview
+                  ? `<b class="lg-q-res">标准答案：${escapeHtml(q.answer || '')}</b>`
+                  : (isReview ? `<b class="lg-q-res">${q.correct ? '正确' : `正确答案：${escapeHtml(q.answer || '')}`}</b>` : '')}
               </div>
               <p class="lg-q-stem">${escapeHtml(q.stem || '')}</p>
               ${q.kind === 'vocab_spell'
@@ -399,7 +424,7 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
             questions: res.questions,
           }
           if (res.board) board = res.board
-          toast(`🎉 交卷完成：${res.score} 分（+${res.exam_points} 排位分）`)
+          toast(`交卷完成：${res.score} 分（+${res.exam_points} 排位分）`)
           renderExamView()
         } catch (e) {
           subBtn.disabled = false

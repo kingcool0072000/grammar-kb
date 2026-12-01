@@ -34,26 +34,28 @@ DIFFICULTY_MULT = {
     "hard": 1.10,
 }
 
+DEFAULT_START_WEEK = "2026-11-30"
+
 DEFAULT_BOTS = [
     {
         "id": "bot_lucas",
         "name": "林子轩",
         "en": "Lucas",
-        "avatar": "🦊",
-        "style": "稳健领跑",
-        "hw_rate": 0.96,       # 周末最终模块完成率基准
-        "all_clear_p": 0.80,   # 拿到全清奖概率
+        "grade": "6年级",
+        "avatar": "",
+        "hw_rate": 0.96,
+        "all_clear_p": 0.80,
         "exam_range": [88, 96],
-        "pace": "steady",      # steady | vocab_fast | grammar_strong | weekend_rush | catching_up
-        "exam_day": 5,         # 0=周一 .. 5=周六, 6=周日
+        "pace": "steady",
+        "exam_day": 5,
         "exam_hour": 10.5,
     },
     {
         "id": "bot_chloe",
         "name": "陈诺",
         "en": "Chloe",
-        "avatar": "🐰",
-        "style": "词汇阅读强手",
+        "grade": "6年级",
+        "avatar": "",
         "hw_rate": 0.89,
         "all_clear_p": 0.55,
         "exam_range": [84, 92],
@@ -65,8 +67,8 @@ DEFAULT_BOTS = [
         "id": "bot_ethan",
         "name": "周一航",
         "en": "Ethan",
-        "avatar": "🦁",
-        "style": "语法做题强手",
+        "grade": "5年级",
+        "avatar": "",
         "hw_rate": 0.84,
         "all_clear_p": 0.40,
         "exam_range": [86, 95],
@@ -78,10 +80,10 @@ DEFAULT_BOTS = [
         "id": "bot_mia",
         "name": "许知夏",
         "en": "Mia",
-        "avatar": "🐱",
-        "style": "周末冲刺型",
-        "hw_rate": 0.80,
-        "all_clear_p": 0.30,
+        "grade": "5年级",
+        "avatar": "",
+        "hw_rate": 0.72,
+        "all_clear_p": 0.25,
         "exam_range": [76, 86],
         "pace": "weekend_rush",
         "exam_day": 6,
@@ -91,8 +93,8 @@ DEFAULT_BOTS = [
         "id": "bot_leo",
         "name": "陆宇辰",
         "en": "Leo",
-        "avatar": "🐼",
-        "style": "稳步追赶型",
+        "grade": "5年级",
+        "avatar": "",
         "hw_rate": 0.68,
         "all_clear_p": 0.12,
         "exam_range": [68, 80],
@@ -350,6 +352,7 @@ class LeagueStore:
             "enabled": True,
             "difficulty": "standard",
             "exam_open_override": False,
+            "start_week": DEFAULT_START_WEEK,
             "bots": DEFAULT_BOTS,
         }
         with self._connect() as conn:
@@ -364,6 +367,14 @@ class LeagueStore:
             cfg["difficulty"] = "standard"
         if not isinstance(cfg.get("bots"), list) or not cfg["bots"]:
             cfg["bots"] = DEFAULT_BOTS
+        else:
+            # 补齐旧配置缺的 grade 字段并清掉 emoji 头像
+            by_id = {b["id"]: b for b in DEFAULT_BOTS}
+            for i, b in enumerate(cfg["bots"]):
+                ref = by_id.get(b.get("id")) or DEFAULT_BOTS[i % len(DEFAULT_BOTS)]
+                if not b.get("grade"):
+                    b["grade"] = ref["grade"]
+                b["avatar"] = ""
         return cfg
 
     def update_settings(self, patch: dict) -> dict:
@@ -374,6 +385,8 @@ class LeagueStore:
             cur["difficulty"] = patch["difficulty"]
         if "exam_open_override" in patch:
             cur["exam_open_override"] = bool(patch["exam_open_override"])
+        if "start_week" in patch and str(patch["start_week"] or "").strip():
+            cur["start_week"] = str(patch["start_week"]).strip()[:10]
         if "bots" in patch and isinstance(patch["bots"], list) and patch["bots"]:
             clean_bots = []
             for i, b in enumerate(patch["bots"][:10]):
@@ -387,8 +400,8 @@ class LeagueStore:
                     "id": str(b.get("id") or f"bot_{i+1}")[:32],
                     "name": str(b.get("name") or base["name"])[:20],
                     "en": str(b.get("en") or base["en"])[:20],
-                    "avatar": str(b.get("avatar") or base["avatar"])[:4],
-                    "style": str(b.get("style") or base["style"])[:24],
+                    "grade": str(b.get("grade") or base["grade"])[:12],
+                    "avatar": "",
                     "hw_rate": max(0.3, min(1.0, float(b.get("hw_rate", base["hw_rate"])))),
                     "all_clear_p": max(0.0, min(1.0, float(b.get("all_clear_p", base["all_clear_p"])))),
                     "exam_range": [max(40, min(100, int(er[0]))), max(40, min(100, int(er[1])))],
@@ -399,7 +412,7 @@ class LeagueStore:
             if clean_bots:
                 cur["bots"] = clean_bots
         with self._connect() as conn:
-            for k in ("enabled", "difficulty", "exam_open_override", "bots"):
+            for k in ("enabled", "difficulty", "exam_open_override", "start_week", "bots"):
                 conn.execute(
                     "INSERT OR REPLACE INTO league_config (key, value) VALUES (?, ?)",
                     (k, json.dumps(cur[k], ensure_ascii=False)),
@@ -500,8 +513,8 @@ class LeagueStore:
             "id": bot["id"],
             "name": bot["name"],
             "en": bot.get("en", ""),
-            "avatar": bot.get("avatar", "🎓"),
-            "style": bot.get("style", ""),
+            "grade": bot.get("grade", "5年级"),
+            "avatar": "",
             "is_me": False,
             "hw_points": hw_points,
             "module_points": module_points,
@@ -583,8 +596,8 @@ class LeagueStore:
             "id": user,
             "name": user,
             "en": "",
-            "avatar": "🚀",
-            "style": "本人",
+            "grade": "4年级",
+            "avatar": "",
             "is_me": True,
             "hw_points": hw["hw_points"],
             "module_points": hw["module_points"],
@@ -606,19 +619,19 @@ class LeagueStore:
                     "at": "本周",
                     "sort_ts": f"{ws}T12:00:00+08:00",
                     "who": user,
-                    "avatar": "🚀",
+                    "avatar": "",
                     "is_me": True,
                     "text": f"已完成 {item['text']}",
-                    "delta": "✓",
+                    "delta": "已完成",
                 })
         if exam_done and my_exam_score is not None:
             feed.append({
                 "at": str(attempt.get("submitted_at") or "")[5:16].replace("T", " "),
                 "sort_ts": str(attempt.get("submitted_at") or ""),
                 "who": user,
-                "avatar": "🚀",
+                "avatar": "",
                 "is_me": True,
-                "text": f"完成本周排位赛 · {my_exam_score} 分（{attempt['correct_n']}/{attempt['total_n']}）",
+                "text": f"完成本周周考 · {my_exam_score} 分（{attempt['correct_n']}/{attempt['total_n']}）",
                 "delta": f"+{my_exam_points}",
             })
 
@@ -707,11 +720,15 @@ class LeagueStore:
         return payload
 
     def history(self, plan_store, recite_store, user: str, weeks: int = 4) -> list[dict]:
-        """返回最近 weeks 周（含本周及过去 2~3 周）的历史周榜摘要，自动补齐过去 2 周快照。"""
+        """返回自 start_week 起的最近 weeks 周历史榜摘要（不回溯 start_week 之前的旧周）。"""
+        cfg = self.get_settings()
+        start_week = str(cfg.get("start_week") or DEFAULT_START_WEEK)[:10]
         cur_m = monday_of(today_cn())
         out = []
         for i in range(weeks):
             ws = (cur_m - timedelta(days=7 * i)).isoformat()
+            if ws < start_week:
+                break
             b = self.board(plan_store, recite_store, user, week_start=ws)
             top = b["entries"][0] if b["entries"] else {}
             out.append({
@@ -728,6 +745,24 @@ class LeagueStore:
                 "champion_total": top.get("total", 0),
             })
         return out
+
+    def preview_exam(self, user: str, week_start: Optional[str] = None) -> dict:
+        """教师预览本周在线周考题目（20 题含答案与解析，不改变学生作答状态）。"""
+        now_dt = now_cn()
+        ws = (week_start or monday_of(now_dt.date()).isoformat())[:10]
+        existing = self._get_exam_attempt(user, ws)
+        qs = (existing["questions"] if (existing and existing.get("questions"))
+              else self._build_exam_questions(user, ws, count=20))
+        return {
+            "week_start": ws,
+            "user": user,
+            "mode": "online",
+            "time_limit_sec": 720,
+            "total_n": len(qs),
+            "submitted": bool(existing and existing.get("submitted_at")),
+            "score": existing["score"] if (existing and existing.get("submitted_at")) else None,
+            "questions": qs,
+        }
 
     # ---- 周排位验收考（零人工备题：自动抽词库 + micro 题库） ----
 

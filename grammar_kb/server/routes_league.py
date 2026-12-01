@@ -64,6 +64,16 @@ def register_league(app, ctx):
         except ValueError as e:
             raise HTTPException(status_code=422, detail=str(e))
 
+    @app.get("/league/exam/preview")
+    def league_exam_preview(
+        request: "fastapi.Request",
+        user: Optional[str] = None,
+        week_start: Optional[str] = None,
+    ):
+        """教师预览本周在线周考 20 道题目（含答案与解析）。"""
+        _require_teacher(request)
+        return _ok(league.preview_exam(user or "malin", week_start=week_start))
+
     @app.get("/league/settings")
     def league_settings_get(request: "fastapi.Request"):
         _require_teacher(request)

@@ -343,6 +343,21 @@ class ViewsMixin:
                 | self._nce2_kind_ids(week_start, week_end, user, "listen"))
             dim("🗣", "听力跟读", len(set(lessons) & done_lids), len(lessons))
 
+        nf_ids = [str(x).strip() for x in (t.get("nonfiction_ids") or []) if str(x).strip()]
+        if nf_ids:
+            done_nf = 0
+            try:
+                with self._connect() as conn:
+                    marks = ",".join("?" * len(nf_ids))
+                    done_nf = conn.execute(
+                        f"SELECT COUNT(DISTINCT article_id) FROM nonfiction_attempts"
+                        f" WHERE user = ? AND article_id IN ({marks})",
+                        (user, *nf_ids),
+                    ).fetchone()[0]
+            except sqlite3.Error:
+                done_nf = 0
+            dim("", "Non-Fiction", done_nf, len(nf_ids))
+
         from . import boost as plan_boost
         boost_refs = [plan_boost.item_ref_of(x) for x in (t.get("boost_items") or [])
                       if isinstance(x, dict)]

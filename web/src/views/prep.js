@@ -17,16 +17,18 @@ async function mountContent(el) {
   // 已上架专题数（topics-admin/list；失败显示 — 不阻塞备课中心）
   let topicCount = '—'
   try { topicCount = (await api.topicsAdminList()).length } catch { /* 忽略 */ }
-  let papers = null, lib = null, vlevels = null, topicsProg = null
+  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null
   try {
-    ;[papers, lib, vlevels, topicsProg] = await Promise.all([
+    ;[papers, lib, vlevels, topicsProg, nfData] = await Promise.all([
       api.fcePapers().catch(() => null),
       api.libraryBooks().catch(() => null),
       api.vocabLevels({ maxLevel: 7, countsOnly: true }).catch(() => null),
       api.topicsProgress().catch(() => null),
+      api.nonfictionList().catch(() => null),
     ])
   } catch { /* FCE 数据不可用时仍展示哈1板块 */ }
   const libCount = lib?.books?.length ?? 0
+  const nfCount = nfData?.total ?? '—'
   const vocabCounts = vlevels?.counts || {}
   const vocabTotal = [0, 1, 2, 3, 4, 5, 6, 7].reduce(
     (s, lv) => s + (Number(vocabCounts[String(lv)]) || 0), 0)
@@ -113,6 +115,25 @@ async function mountContent(el) {
           <p class="reading-hint">词库带 L0–L7 级别标签；「单词考试」集中处理按学生已学词出卷、线下考完按卷打分标错词及历史成绩。</p>
         </div>
         <div id="pp-vocab-board"></div>
+      </section>
+
+      <!-- ================= 4c · Non-Fiction 阅读（FCE 短文素材管理） ================= -->
+      <section class="gd-section">
+        <header class="gd-section-head">
+          <h2>Non-Fiction 阅读</h2>
+        </header>
+        <div class="gd-subgroup">
+          <h3>FCE 风格短文 · 排课后对学生开放</h3>
+          <div class="prep-cards">
+            <button class="prep-card" data-go="nonfictionAdmin">
+              <b>${nfCount}</b><span>篇短文 · 内容管理（增删改）</span>
+            </button>
+            <button class="prep-card" data-go="nonfiction">
+              <b>学生视角预览</b><span>正文划词查词 · 2 道 FCE 理解题</span>
+            </button>
+          </div>
+          <p class="reading-hint">维护 Non-Fiction 短文与课后理解题；在「计划表 → 编辑本周」中排入篇目后，学生端才会开放对应文章。</p>
+        </div>
       </section>
 
       <!-- ================= 4 · 视频学习（清单 · 复述成绩 · 学生进度 + 待批复述队列） ================= -->

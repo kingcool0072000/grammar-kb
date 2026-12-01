@@ -38,6 +38,10 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/nonfiction.js').then(({ mountNonfiction }) =>
       mountNonfiction(container, { role }))
   }
+  if (route === 'nonfictionAdmin') {
+    return import('../views/nonfictionAdmin.js').then(({ mountNonfictionAdmin }) =>
+      mountNonfictionAdmin(container))
+  }
   if (route === 'conquered') return mountConquered(container, { role })
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>

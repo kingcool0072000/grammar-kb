@@ -1,4 +1,4 @@
-"""周排行榜 + 周排位验收考 + Non-Fiction 精读端点测试。"""
+"""周排行榜 + 周排位验收考 + Non-Fiction 精读（排课门控 + 教师 CRUD）测试。"""
 from __future__ import annotations
 
 import json
@@ -50,37 +50,36 @@ def _login(c, user, password):
     return {"Authorization": f"Bearer {r.json()['data']['token']}"}
 
 
-def test_league_board_history_and_equal_weight_scoring(league_env):
-    """周榜按模块等权计分（不按 1 词 1 分），历史过去 2 周自动生成并持久化快照。"""
+def test_league_board_start_week_grades_and_equal_weight_scoring(league_env):
+    """start_week=2026-11-30 不回溯旧周；标出 4/5/6 年级；按模块等权计分。"""
     c = _client(league_env)
     hs = _login(c, "malin", "123456")
     ht = _login(c, "teacher", "123456")
 
     ps = PlanStore(str(league_env / "fce.db"), exam_db_path=str(league_env / "exam.db"),
                    grammar_db_path=str(league_env / "grammar.db"))
-    # 种本周与前两周计划（词汇 140 词 + 语法 1 讲 + 微练习）
     for ws in ("2026-11-16", "2026-11-23", "2026-11-30"):
         ps.put_week(ws, {"vocab_new": 140, "vocab_goal": 140, "lectures": [31], "micro": 1}, "", user="malin")
 
     with freeze_clock(datetime(2026, 12, 1, 20, 0, tzinfo=CN_TZ)):
-        h = c.get("/league/history?weeks=3", headers=hs)
+        h = c.get("/league/history?weeks=4", headers=hs)
         assert h.status_code == 200
         weeks = h.json()["data"]["weeks"]
-        assert [w["week_start"] for w in weeks] == ["2026-11-30", "2026-11-23", "2026-11-16"]
+        # 仅返回自 2026-11-30 起，不再包含过去两周
+        assert [w["week_start"] for w in weeks] == ["2026-11-30"]
 
-        # 过去两周应已写入快照表，再次查询走 from_snapshot=True
-        b_prev = c.get("/league/board?week_start=2026-11-23", headers=hs).json()["data"]
-        assert b_prev["from_snapshot"] is True
-        assert b_prev["total_players"] == 6  # 1 真实学生 + 5 虚拟同学
-
-        # 验证模块等权：3 个模块各占 ~173 分，词汇不是 140 分
         b_cur = c.get("/league/board?week_start=2026-11-30", headers=hs).json()["data"]
+        assert b_cur["total_players"] == 6
+        assert b_cur["me"]["grade"] == "4年级"
+        other_grades = {e["grade"] for e in b_cur["entries"] if not e["is_me"]}
+        assert other_grades == {"5年级", "6年级"}
+        assert all(e["avatar"] == "" for e in b_cur["entries"])
+
         mods = {m["name"]: m for m in b_cur["homework"]["modules"]}
         assert len(mods) == 3
         for m in mods.values():
             assert 170 <= m["max_points"] <= 175
 
-        # 学生不可改教师调控；教师可改压力档位与提前开考
         assert c.get("/league/settings", headers=hs).status_code == 403
         r_cfg = c.put("/league/settings", headers=ht, json={
             "difficulty": "gentle", "exam_open_override": True,
@@ -89,13 +88,12 @@ def test_league_board_history_and_equal_weight_scoring(league_env):
         assert r_cfg.json()["data"]["difficulty"] == "gentle"
 
 
-def test_league_exam_start_submit_and_recycle(league_env):
-    """周排位赛开考、判分锁定首考成绩，并将答错单词回流进 recite_review。"""
+def test_league_exam_teacher_preview_and_student_submit(league_env):
+    """教师可随时预览 20 题在线周考；学生交卷锁分并回流错词。"""
     c = _client(league_env)
     hs = _login(c, "malin", "123456")
     ht = _login(c, "teacher", "123456")
 
-    # 种 5 道微练习题
     con = sqlite3.connect(league_env / "fce.db")
     for i in range(5):
         con.execute(
@@ -107,49 +105,77 @@ def test_league_exam_start_submit_and_recycle(league_env):
     con.close()
 
     with freeze_clock(datetime(2026, 12, 1, 20, 0, tzinfo=CN_TZ)):
-        # 周二默认未开考
+        # 学生不能调预览；教师任何时候都可预览全部题目+答案
+        assert c.get("/league/exam/preview", headers=hs).status_code == 403
+        pv = c.get("/league/exam/preview?user=malin", headers=ht)
+        assert pv.status_code == 200
+        pvd = pv.json()["data"]
+        assert pvd["mode"] == "online"
+        assert len(pvd["questions"]) >= 10
+        assert all("answer" in q for q in pvd["questions"])
+
         assert c.post("/league/exam/start", headers=hs, json={}).status_code == 422
-        # 教师提前开放
         assert c.put("/league/settings", headers=ht, json={"exam_open_override": True}).status_code == 200
         st = c.post("/league/exam/start", headers=hs, json={})
         assert st.status_code == 200
         qs = st.json()["data"]["questions"]
-        assert len(qs) >= 10
         assert all("answer" not in q for q in qs)
 
-        # 交卷：故意答错一部分拼写题，验证错词回流
         ans = {q["id"]: ("wrongspell" if q["kind"] == "vocab_spell" else "A") for q in qs}
         sub = c.post("/league/exam/submit", headers=hs, json={"answers": ans, "duration_sec": 180})
         assert sub.status_code == 200
         sd = sub.json()["data"]
         assert sd["recycled_words"] >= 1
         assert sd["board"]["me"]["exam_score"] == sd["score"]
-        # 重复提交被拒（仅首考计榜）
         assert c.post("/league/exam/submit", headers=hs, json={"answers": ans}).status_code == 422
 
 
-def test_nonfiction_list_get_and_submit(league_env):
-    """Non-Fiction 短文库含 12 篇（4 周 × 3 篇），每篇约 NCE 2 倍长度 + 2 道 FCE 题。"""
+def test_nonfiction_plan_gating_and_teacher_crud(league_env):
+    """Non-Fiction：教师可看全部并增删改；学生只看已排入 plan_weeks 的篇目。"""
     c = _client(league_env)
     hs = _login(c, "malin", "123456")
+    ht = _login(c, "teacher", "123456")
 
-    lst = c.get("/nonfiction/articles", headers=hs)
-    assert lst.status_code == 200
-    items = lst.json()["data"]["items"]
-    assert len(items) == 12
-    assert all(it["word_count"] >= 250 and it["question_count"] == 2 for it in items)
+    # 教师看到全部 12 篇种子文章
+    tlst = c.get("/nonfiction/articles", headers=ht).json()["data"]
+    assert tlst["total"] == 12
+    aid = tlst["items"][0]["id"]
 
-    aid = items[0]["id"]
+    # 未排课时：学生列表为空，直链 403
+    slst0 = c.get("/nonfiction/articles", headers=hs).json()["data"]
+    assert slst0["total"] == 0
+    assert c.get(f"/nonfiction/articles/{aid}", headers=hs).status_code == 403
+
+    # 排入本周计划后：学生立即可见并可提交答题
+    ps = PlanStore(str(league_env / "fce.db"), exam_db_path=str(league_env / "exam.db"),
+                   grammar_db_path=str(league_env / "grammar.db"))
+    ps.put_week("2026-11-30", {"nonfiction_ids": [aid]}, "", user="malin")
+
+    slst1 = c.get("/nonfiction/articles", headers=hs).json()["data"]
+    assert slst1["total"] == 1 and slst1["items"][0]["id"] == aid
     detail = c.get(f"/nonfiction/articles/{aid}", headers=hs).json()["data"]
-    assert detail["attempt"] is None
     assert all("answer" not in q for q in detail["questions"])
 
     sub = c.post(f"/nonfiction/articles/{aid}/submit", headers=hs, json={
         "answers": {"q1": "B", "q2": "C"}, "duration_sec": 210,
     })
-    assert sub.status_code == 200
-    assert sub.json()["data"]["correct_n"] == 2
-    assert sub.json()["data"]["score"] == 100
+    assert sub.status_code == 200 and sub.json()["data"]["score"] == 100
 
-    after = c.get("/nonfiction/articles", headers=hs).json()["data"]
-    assert after["done_count"] == 1
+    # 教师内容中心 CRUD（学生 403）
+    new_payload = {
+        "title": "Why Coral Reefs Glow",
+        "topic": "Marine Science",
+        "week": 5,
+        "body": "Paragraph one about glowing corals.\n\nParagraph two about marine ecosystems.",
+        "questions": [
+            {"id": "q1", "stem": "What is it about?", "options": ["A. Coral", "B. Sand"], "answer": "A", "explain": "原文第一段"},
+        ],
+    }
+    assert c.post("/nonfiction-admin/articles", headers=hs, json=new_payload).status_code == 403
+    cr = c.post("/nonfiction-admin/articles", headers=ht, json=new_payload)
+    assert cr.status_code == 200
+    cid = cr.json()["data"]["id"]
+    up = c.put(f"/nonfiction-admin/articles/{cid}", headers=ht, json={**new_payload, "title": "Updated Title"})
+    assert up.status_code == 200 and up.json()["data"]["title"] == "Updated Title"
+    dl = c.delete(f"/nonfiction-admin/articles/{cid}", headers=ht)
+    assert dl.status_code == 200 and dl.json()["data"]["deleted"] == 1

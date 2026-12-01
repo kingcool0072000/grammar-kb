@@ -4,17 +4,17 @@ import { routeSegs } from './dom.js'
 export const TEACHER_TABS = [
   { key: 'prep', label: '备课中心' },
   { key: 'plan', label: '计划表' },
-  { key: 'leaderboard', label: '🏆 排位榜' },
+  { key: 'leaderboard', label: '排位榜' },
 ]
 
 // 学生壳。已攻克词本从背单词进入，不占 Tab。
 export const STUDENT_TABS = [
   { key: 'timetable', label: '课程表' },
-  { key: 'leaderboard', label: '🏆 排位榜' },
+  { key: 'leaderboard', label: '排位榜' },
   { key: 'recite', label: '背单词' },
   { key: 'micro', label: '微练习' },
   { key: 'topics', label: '专题学习' },
-  { key: 'nonfiction', label: '📰 Non-Fiction' },
+  { key: 'nonfiction', label: 'Non-Fiction' },
   { key: 'library', label: '泛读馆' },
   { key: 'videoStudy', label: '视频学习' },
   { key: 'nce2', label: '听力跟读' },
@@ -36,7 +36,7 @@ const TEACHER_ALLOWED = new Set([
   'topics', 'library', 'libraryReader', 'fcePapers', 'config', 'conquered',
   'videoStudy',
   // NCE2 听力跟读：教师打开 = 全 96 课只读预览（同 videoStudy 模式）
-  'nce2', 'nonfiction',
+  'nce2', 'nonfiction', 'nonfictionAdmin',
 ])
 
 const STUDENT_ALLOWED = new Set([
