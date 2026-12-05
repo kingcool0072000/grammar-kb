@@ -24,6 +24,7 @@ function copyTasks(tasks) {
   if (Array.isArray(t.fce)) t.fce = [...t.fce]
   if (Array.isArray(t.vocab_papers)) t.vocab_papers = [...t.vocab_papers]
   if (Array.isArray(t.nonfiction_ids)) t.nonfiction_ids = [...t.nonfiction_ids].map(String)
+  if (Array.isArray(t.micro_listen_ids)) t.micro_listen_ids = [...t.micro_listen_ids].map(String)
   if (Array.isArray(t.article_units)) {
     t.article_units = t.article_units.map((u) => keptMode(
       { ids: (u?.ids || []).map(Number) }, u, true))
@@ -452,6 +453,9 @@ export function appendPlanItem(tasks, item) {
     case 'nonfiction':
       t.nonfiction_ids = pushUnique(t.nonfiction_ids, String(item.article_id), false)
       break
+    case 'micro_listen':
+      t.micro_listen_ids = pushUnique(t.micro_listen_ids, String(item.clip_id), false)
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -495,6 +499,9 @@ export function removePlanItem(tasks, item) {
     case 'nonfiction':
       dropStr(t, 'nonfiction_ids', String(item.article_id))
       break
+    case 'micro_listen':
+      dropStr(t, 'micro_listen_ids', String(item.clip_id))
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -512,6 +519,7 @@ export const PLAN_ADD_TYPES = [
   { id: 'paper', label: '单词试卷', hint: '排进本周，这一周哪天登记都算' },
   { id: 'micro', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
   { id: 'nonfiction', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
+  { id: 'micro_listen', label: '听力微精听', hint: '每周 3~5 段 1~2 分钟真题短音频拆坑；排入周计划后对学生开放' },
   { id: 'focus_kp', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
 
@@ -595,6 +603,19 @@ export function buildStandardFceWeekTasks({ tasks, ed, recentWeeks, ws } = {}) {
     const pick3 = nfPool.filter((a) => !usedNf.has(String(a.id))).slice(0, 3)
     for (const a of pick3) {
       next = appendPlanItem(next, { type: 'nonfiction', article_id: a.id })
+    }
+  }
+
+  // 7) FCE 听力微精听：顺延最近未排过的 4 段（每周 3~5 次）
+  const mlPool = (ed && ed.micro_listen) || []
+  if (!(next.micro_listen_ids || []).length && mlPool.length) {
+    const usedMl = new Set()
+    for (const rw of recentWeeks || []) {
+      for (const id of rw?.tasks?.micro_listen_ids || []) usedMl.add(String(id))
+    }
+    const pick4 = mlPool.filter((c) => !usedMl.has(String(c.id))).slice(0, 4)
+    for (const c of pick4) {
+      next = appendPlanItem(next, { type: 'micro_listen', clip_id: c.id })
     }
   }
 

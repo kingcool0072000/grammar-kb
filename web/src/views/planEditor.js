@@ -24,6 +24,7 @@ function hasPlanItems(tasks) {
     || (t.nce2_units || []).length || t.micro != null
     || (t.fce || []).length || (t.vocab_papers || []).length
     || (t.nonfiction_ids || []).length
+    || (t.micro_listen_ids || []).length
     || t.vocab_goal != null
     || Object.keys(t.reading || {}).length)
 }
@@ -77,6 +78,8 @@ export async function openWeekEditor({
   const nce2Lessons = ed.nce2 || []
   const nonfictionList = ed.nonfiction || []
   const nfTitles = new Map(nonfictionList.map((a) => [String(a.id), String(a.title || a.id)]))
+  const microListenList = ed.micro_listen || []
+  const mlTitles = new Map(microListenList.map((c) => [String(c.id), String(c.title || c.id)]))
   const videoTitles = new Map(videos.map((v) => [String(v.vid), String(v.title || v.vid)]))
   const nce2Titles = new Map(nce2Lessons.map((l) => [String(l.id), l.title || ('#' + l.id)]))
   const fceParts = ed.fce_parts || []
@@ -234,6 +237,13 @@ export async function openWeekEditor({
         title: `Non-Fiction · ${title}`,
       })
     }
+    for (const id of tasks.micro_listen_ids || []) {
+      const title = mlTitles.get(String(id)) || String(id)
+      out.push({
+        key: `ml:${id}`, type: 'micro_listen', clip_id: String(id),
+        title: `听力微精听 · ${title}`,
+      })
+    }
     return out
   }
 
@@ -262,6 +272,7 @@ export async function openWeekEditor({
     if (type === 'nce2') return nce2UnitLessons(tasks).includes(Number(value))
     if (type === 'micro') return tasks.micro != null
     if (type === 'nonfiction') return (tasks.nonfiction_ids || []).map(String).includes(String(value))
+    if (type === 'micro_listen') return (tasks.micro_listen_ids || []).map(String).includes(String(value))
     if (type === 'reading') return Object.prototype.hasOwnProperty.call(tasks.reading || {}, String(value))
     return false
   }
@@ -316,6 +327,16 @@ export async function openWeekEditor({
         taken: takenOf('nonfiction', a.id),
         goalish: true,
         mark: a.topic,
+      }))
+    }
+    if (type === 'micro_listen') {
+      return microListenList.map((c) => ({
+        value: String(c.id),
+        label: `${c.title}（${c.duration_sec}s）`,
+        title: c.title,
+        taken: takenOf('micro_listen', c.id),
+        goalish: true,
+        mark: `T${c.test_id} P${c.part}`,
       }))
     }
     return []
@@ -919,6 +940,8 @@ export async function openWeekEditor({
       tasks = appendPlanItem(tasks, { type: 'paper', paper_id: value })
     } else if (addType === 'nonfiction') {
       tasks = appendPlanItem(tasks, { type: 'nonfiction', article_id: value })
+    } else if (addType === 'micro_listen') {
+      tasks = appendPlanItem(tasks, { type: 'micro_listen', clip_id: value })
     }
     paint()
   }

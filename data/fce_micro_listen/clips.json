@@ -1,0 +1,908 @@
+[
+  {
+    "id": "t1_p1_q1",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 1,
+    "ord": 1,
+    "title": "Test 1 · Part 1 · Q1：学校环保发明 Centi-Pedal",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 99.1,
+    "end_sec": 139.9,
+    "duration_sec": 41,
+    "transcript": "Man: Students at the Central School in Newtown have won a national competition to find the best eco-invention. Competitors had to find a way to change a familiar place, making it better for the environment. The winners came up with an idea they called the Centi-Pedal to be used by people waiting in a queue for ice cream in a local park. Their invention is a long stationary bike with eight seats. Kids waiting in line take turns to pedal. This makes the wait less boring and also helps to power the ice cream freezers. Anyone pedalling for more than five minutes gets a discount on their ice cream.",
+    "answer_spans": [
+      "helps to power the ice cream freezers"
+    ],
+    "trap_spans": [
+      "long stationary bike with eight seats",
+      "waiting in a queue for ice cream"
+    ],
+    "trap_note": "干扰项 A（交通工具）利用了 bike 设坑，但原文是 stationary bike（固定不动的单车）；干扰项 B（做冰淇淋的方法）利用了 ice cream 设坑，实际只是给冰柜供电（power the freezers）。",
+    "paraphrases": [
+      {
+        "audio": "helps to power the ice cream freezers",
+        "option": "a way of producing energy",
+        "note": "power（供电）= producing energy（产生能量）"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "qnum": 1,
+        "type": "mcq3",
+        "stem": "You hear part of a news item about a school project. What have the students at the school invented?",
+        "options": [
+          "A. an unusual means of transport",
+          "B. a method of making ice cream",
+          "C. a way of producing energy"
+        ],
+        "hints": [
+          "A: 交通工具",
+          "B: 做冰淇淋的方法",
+          "C: 发电/产生能量的方法"
+        ],
+        "answer": "C",
+        "explain": "踩固定单车是为了给冰柜供电（helps to power the ice cream freezers），对应 C（产生能量的方法）。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q2",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 2,
+    "ord": 2,
+    "title": "Test 1 · Part 1 · Q2：老师讲写作比赛技巧",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 198.1,
+    "end_sec": 239.1,
+    "duration_sec": 41,
+    "transcript": "Woman: I know you're all very interested in the short story competition so I'm very glad to tell you that you're all registered and your contributions have to be handed in by the end of the month - so there isn't much time to get the revised final versions done. I'm going to give you back your first drafts with some individual comments. Your work shows plenty of imagination, which is a definite plus, but a general point to bear in mind is that stories which have been successful in this competition in previous years have tended to follow a traditional structure with a beginning, middle and end, even though they were only three or four pages long.",
+    "answer_spans": [
+      "a general point to bear in mind is that stories which have been successful in this competition in previous years have tended to follow a traditional structure"
+    ],
+    "trap_spans": [
+      "you're all registered",
+      "handed in by the end of the month"
+    ],
+    "trap_note": "干扰项 A（鼓励报名）不对，因为大家已经全部报名了（you're all registered）；干扰项 C（纠正信息）未提及学生之前拿到了错误信息。重点在转折词 but 后面给出的得奖结构建议。",
+    "paraphrases": [
+      {
+        "audio": "a general point to bear in mind ... stories which have been successful",
+        "option": "suggesting how they could do well in it",
+        "note": "point to bear in mind（记住这一点）+ successful（成功）= 建议怎样取得好成绩"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q2",
+        "qnum": 2,
+        "type": "mcq3",
+        "stem": "You hear a teacher talking to her students about a writing competition. What is she doing?",
+        "options": [
+          "A. encouraging them to go in for it",
+          "B. suggesting how they could do well in it",
+          "C. correcting information they've received about it"
+        ],
+        "hints": [
+          "A: 鼓励大家报名参加",
+          "B: 建议怎么写才能拿好成绩",
+          "C: 纠正之前收到的错误信息"
+        ],
+        "answer": "B",
+        "explain": "老师提醒学生往年获奖故事都遵循传统的起承转合结构，这是在教他们如何写好拿奖（B）。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q3",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 3,
+    "ord": 3,
+    "title": "Test 1 · Part 1 · Q3：新西兰罕见白色几维鸟",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 296.5,
+    "end_sec": 340.2,
+    "duration_sec": 44,
+    "transcript": "Woman: A rare white kiwi bird has been born in New Zealand as part of a special breeding programme. The bird, named Manukura by members of the local Maori community, was born at the Pukaha Mount Bruce National Wildlife Centre and is believed to be the first all-white kiwi chick ever to have been born in captivity. The arrival of the bird was a big surprise as no white kiwis had been brought to the Wildlife Centre. It is believed that Manukura's parents must have carried the genes for white feathers. Local Maoris have called the bird's birth a 'tohu' which means a sign of new beginnings.",
+    "answer_spans": [
+      "Manukura's parents must have carried the genes for white feathers"
+    ],
+    "trap_spans": [
+      "named Manukura by members of the local Maori community",
+      "born at the Pukaha Mount Bruce National Wildlife Centre"
+    ],
+    "trap_note": "干扰项 B 和 C 的原词（Wildlife Centre、Manukura）都出现了，但原文只说了「在哪出生」和「谁起的名」，并没有解释为什么起这个名字或为什么被送到中心；唯一解释原因（why）的是为什么长出白色羽毛。",
+    "paraphrases": [
+      {
+        "audio": "carried the genes for white feathers",
+        "option": "why the bird has the appearance it has",
+        "note": "white feathers（白色羽毛）= appearance（外貌）"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q3",
+        "qnum": 3,
+        "type": "mcq3",
+        "stem": "You hear part of a radio item about a bird. The presenter is explaining why",
+        "options": [
+          "A. the bird has the appearance it has.",
+          "B. the bird has arrived at a wildlife centre.",
+          "C. the bird was given the name Manukura."
+        ],
+        "hints": [
+          "A: 鸟为什么长这个样子",
+          "B: 鸟为什么来到野生动物中心",
+          "C: 鸟为什么叫 Manukura"
+        ],
+        "answer": "A",
+        "explain": "主持人解释这只几维鸟通体白色的原因是父母携带白色羽毛基因（carried the genes for white feathers），对应 A。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q4",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 4,
+    "ord": 4,
+    "title": "Test 1 · Part 1 · Q4：朋友聊电视选秀节目",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 400.6,
+    "end_sec": 435.7,
+    "duration_sec": 35,
+    "transcript": "Girl: What did you think of last night's 'Pop Stars' programme?\nBoy: Well, some of the competitors were really good this week.\nGirl: Do you think so? I did like the guy who sang last. I thought he had a very powerful voice.\nBoy: Really? I thought he was a bit boring. I preferred the group of girls who opened the show.\nGirl: Well, they looked good but wasn't it a strange song for them to pick?\nBoy: You can say that again! But they did it very well.\nGirl: Hmm. But I'm really not getting into it. I hope things improve next week.\nBoy: I'm sure they will.",
+    "answer_spans": [
+      "wasn't it a strange song for them to pick?",
+      "You can say that again!"
+    ],
+    "trap_spans": [
+      "I thought he had a very powerful voice",
+      "Really? I thought he was a bit boring"
+    ],
+    "trap_note": "题干问「两人达成一致的是什么（agree）」。女生夸最后一位歌手声音有力（B），但男生立刻反驳「a bit boring」，排除 B；关键习语 You can say that again! 不是「再说一遍」，而是「我完全同意！」。",
+    "paraphrases": [
+      {
+        "audio": "wasn't it a strange song ... You can say that again!",
+        "option": "The girl band made a surprising choice of song.",
+        "note": "strange song to pick = surprising choice of song；You can say that again = 完全同意"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q4",
+        "qnum": 4,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a TV talent show. What do they agree about?",
+        "options": [
+          "A. The girl band made a surprising choice of song.",
+          "B. The singer who ended the show had a very strong voice.",
+          "C. The performers were generally better than in previous weeks."
+        ],
+        "hints": [
+          "A: 女团选歌很出人意料",
+          "B: 压轴歌手声音很有力量",
+          "C: 整体比前几周表现更好"
+        ],
+        "answer": "A",
+        "explain": "女生说女团选的歌很奇怪（strange song），男生回答 You can say that again!（太同意了），两人仅在 A 上一致。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q5",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 5,
+    "ord": 5,
+    "title": "Test 1 · Part 1 · Q5：女孩回忆慈善跑步比赛",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 487.4,
+    "end_sec": 525.2,
+    "duration_sec": 38,
+    "transcript": "Girl: I recently won a trophy at a big football club. I raised money for a children's charity by asking friends and family to sponsor me in a running race. It was quite cold on the day but, before we started, we had a dancing warm-up with music, to get us ready. We ran two laps around the outside of the stadium. There were lots of really kind, supportive people cheering us all the way round, which was fun. At the end it got hard but I managed to keep going. Then a man handed me a medal and said I was the first girl to finish. I was surprised as I hadn't expected that.",
+    "answer_spans": [
+      "before we started, we had a dancing warm-up",
+      "We ran two laps around the outside of the stadium",
+      "Then a man handed me a medal and said I was the first girl to finish"
+    ],
+    "trap_spans": [
+      "lots of really kind, supportive people",
+      "I was the first girl to finish"
+    ],
+    "trap_note": "干扰项 A 只占了一句顺带提到的加油观众；干扰项 B（解释为什么跑得好）原文根本没解释，她自己都很惊讶拿了第一。通篇是按时间顺序（before → ran → at the end → then）描述比赛过程。",
+    "paraphrases": [
+      {
+        "audio": "before we started ... We ran two laps ... At the end ... Then ...",
+        "option": "describing what happened at the event",
+        "note": "整段按时间线叙述热身、跑圈、冲线、领奖 = 描述比赛经过"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q5",
+        "qnum": 5,
+        "type": "mcq3",
+        "stem": "You hear a girl talking about a sports event she took part in. What is the girl doing?",
+        "options": [
+          "A. giving her opinion about people at the event",
+          "B. explaining why she did so well in the event",
+          "C. describing what happened at the event"
+        ],
+        "hints": [
+          "A: 评价现场的人",
+          "B: 解释自己为什么发挥这么好",
+          "C: 描述活动当天发生了什么"
+        ],
+        "answer": "C",
+        "explain": "女孩从赛前跳舞热身、跑两圈、咬牙坚持到最后拿到奖牌，完整叙述了活动经过，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q6",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 6,
+    "ord": 6,
+    "title": "Test 1 · Part 1 · Q6：老师介绍世界海洋日",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 581.3,
+    "end_sec": 624.2,
+    "duration_sec": 43,
+    "transcript": "Woman: Now, next week there's going to be a special international day called World Oceans Day. The organisers want everyone all over the world to think about protecting our oceans, which generate the oxygen we breathe, help feed us, regulate our climate, and clean the water we drink, as well as being home to hundreds of species of underwater creatures. So what do you think we could do to make our commitment to protect the oceans on that day? In a moment, I'm going to give you a few ideas about that. Then you can come up with some ideas of your own for homework and we'll make our decision.",
+    "answer_spans": [
+      "what do you think we could do to make our commitment to protect the oceans on that day? In a moment, I'm going to give you a few ideas about that."
+    ],
+    "trap_spans": [
+      "generate the oxygen we breathe, help feed us",
+      "come up with some ideas of your own for homework"
+    ],
+    "trap_note": "时间陷阱题！题干问的是「接下来马上要做什么（do next）」：A（海洋的重要性）是刚刚已经讲完的；B（听学生建议）是后面留成家庭作业（for homework）的事；紧接着（In a moment）要做的是老师先给几个环保点子（C）。",
+    "paraphrases": [
+      {
+        "audio": "In a moment, I'm going to give you a few ideas about that (protect the oceans)",
+        "option": "say how the class could help the environment",
+        "note": "In a moment = next；give ideas to protect the oceans = say how to help the environment"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q6",
+        "qnum": 6,
+        "type": "mcq3",
+        "stem": "You hear a teacher telling her class about something called World Oceans Day. What is the teacher going to do next?",
+        "options": [
+          "A. give more information about the importance of oceans",
+          "B. listen to suggestions about how to celebrate the day",
+          "C. say how the class could help the environment"
+        ],
+        "hints": [
+          "A: 补充海洋有多重要",
+          "B: 听同学们怎么庆祝的建议",
+          "C: 讲全班可以怎么保护环境"
+        ],
+        "answer": "C",
+        "explain": "注意 In a moment（马上）后面的动作：老师马上要给出几个保护海洋的具体点子，对应 C。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q7",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 7,
+    "ord": 7,
+    "title": "Test 1 · Part 1 · Q7：音乐节广播通知",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 682.4,
+    "end_sec": 714.5,
+    "duration_sec": 32,
+    "transcript": "Man: How do you fancy winning the chance to take your family to a fantastic music festival over the midsummer weekend? Happy Times Music Festival is now in its second year and it looks set to give all those attending a wonderful weekend. The Festival focuses on the best music of the last fifty years with top artists performing hits from the past as well as those of today. To win a family ticket send us a text saying, in no more than fifteen words, why you'd like to be there. Tickets are selling fast so this might be your only chance to get there.",
+    "answer_spans": [
+      "How do you fancy winning the chance to take your family to a fantastic music festival",
+      "To win a family ticket send us a text saying, in no more than fifteen words, why you'd like to be there."
+    ],
+    "trap_spans": [
+      "focuses on the best music of the last fifty years",
+      "Tickets are selling fast"
+    ],
+    "trap_note": "开头第一句就点出「想不想赢取家庭门票」，结尾再次给出发短信参赛赢票的规则。中间介绍音乐节（A）只是铺垫，也没有教怎么买票（排除 C），主要目的是宣传赢票比赛（B）。",
+    "paraphrases": [
+      {
+        "audio": "winning the chance ... To win a family ticket send us a text",
+        "option": "to publicise a competition",
+        "note": "发 15 词以内短信赢家庭票 = 宣传有奖竞赛（publicise a competition）"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q7",
+        "qnum": 7,
+        "type": "mcq3",
+        "stem": "You hear an announcement about a festival. What is the speaker's main purpose?",
+        "options": [
+          "A. to describe the event",
+          "B. to publicise a competition",
+          "C. to explain how to get tickets"
+        ],
+        "hints": [
+          "A: 介绍这个音乐节",
+          "B: 宣传一个赢票比赛",
+          "C: 说明怎么买票"
+        ],
+        "answer": "B",
+        "explain": "首尾都在呼吁听众发短信参加赢取家庭门票的活动，核心目的是宣传竞赛（B）。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p1_q8",
+    "test_id": 1,
+    "part": 1,
+    "clip_no": 8,
+    "ord": 8,
+    "title": "Test 1 · Part 1 · Q8：男孩给朋友留语音信箱",
+    "source_audio": "1/listening_p1.m4a",
+    "start_sec": 763.2,
+    "end_sec": 794.8,
+    "duration_sec": 32,
+    "transcript": "Boy: Hi, Gary. I got your message. The funny thing is my mum's just like yours. She's always asking me what I think she should get my cousins for their birthdays. I don't know why she thinks I'm such a good person to ask. Anyway, about that computer game you asked me about - All Stars Racing. Well, I've heard of it but I've never played it so I've got no idea if it'd be good for your cousin. I don't mind going with you to that games place in the shopping centre to try it out if you think that'd help. All right. Text me if you like. Bye.",
+    "answer_spans": [
+      "I don't mind going with you to that games place in the shopping centre to try it out if you think that'd help."
+    ],
+    "trap_spans": [
+      "my mum's just like yours",
+      "I've got no idea if it'd be good for your cousin"
+    ],
+    "trap_note": "干扰项 C（给建议）被直接否定：他说 I've never played it so I've got no idea；开头聊妈妈只是寒暄不是抱怨（排除 B）。核心在结尾 I don't mind going with you（我愿意陪你去试玩）= 主动提出帮忙（offer）。",
+    "paraphrases": [
+      {
+        "audio": "I don't mind going with you ... to try it out if you think that'd help",
+        "option": "to offer to do something",
+        "note": "I don't mind doing ... if that'd help = 委婉表达「我愿意帮这个忙」"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q8",
+        "qnum": 8,
+        "type": "mcq3",
+        "stem": "You hear a boy leaving a voicemail message for his friend. Why is he calling his friend?",
+        "options": [
+          "A. to offer to do something",
+          "B. to complain about something",
+          "C. to give advice about something"
+        ],
+        "hints": [
+          "A: 主动提出陪对方做某事",
+          "B: 抱怨某件事",
+          "C: 给对方出主意/提建议"
+        ],
+        "answer": "A",
+        "explain": "男孩没玩过那款游戏给不了建议，但主动提出可以陪朋友去商场游戏店试玩（offer to do something），选 A。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p3_s1",
+    "test_id": 1,
+    "part": 3,
+    "clip_no": 1,
+    "ord": 9,
+    "title": "Test 1 · Part 3 · Speaker 1：希腊假期看露天歌剧",
+    "source_audio": "1/listening_p3.m4a",
+    "start_sec": 63.3,
+    "end_sec": 97.6,
+    "duration_sec": 34,
+    "transcript": "Speaker 1: I had a brilliant holiday in Greece this summer. My best friend's parents invited me to go with them to visit their cousins. It was great 'cause they speak Greek and know where to go and what to do. We saw fantastic archaeological sites and also went scuba diving several times. I loved that - and felt I'd really improved since my first attempts last year. Probably the best thing was going to an opera in an ancient open-air theatre. I wasn't looking forward to it because I'd never seen an opera before, but I can't wait to go again!",
+    "answer_spans": [
+      "I wasn't looking forward to it because I'd never seen an opera before, but I can't wait to go again!"
+    ],
+    "trap_spans": [
+      "they speak Greek",
+      "went scuba diving several times ... improved since my first attempts last year"
+    ],
+    "trap_note": "Part 3 经典三连坑：提到说希腊语的是朋友的亲戚不是自己（排除说当地语言）；提到潜水进步了但那是去年就试过的（排除第一次尝试）；真正的高潮在末尾转折 but 后面：本以为不喜欢歌剧，结果迫不及待想再看。",
+    "paraphrases": [
+      {
+        "audio": "I wasn't looking forward to it ... never seen before, but I can't wait to go again",
+        "option": "A new experience was more enjoyable than I'd expected.",
+        "note": "never seen before = new experience；wasn't looking forward to → can't wait to go again = 比预期更享受"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q19",
+        "qnum": 19,
+        "type": "mcq4",
+        "stem": "Speaker 1 is talking about a summer holiday. Which opinion does the speaker express?",
+        "options": [
+          "A. I was good at an activity I hadn't tried before.",
+          "B. A new experience was more enjoyable than I'd expected.",
+          "C. I was proud that I could speak the local language.",
+          "D. I had a great time performing in a musical event."
+        ],
+        "hints": [
+          "A: 擅长一项没试过的新活动",
+          "B: 一段新体验比原本期待的更好玩",
+          "C: 为能说当地语言感到自豪",
+          "D: 参加音乐演出很开心"
+        ],
+        "answer": "B",
+        "explain": "说话人从未看过歌剧（new experience），本来不期待（wasn't looking forward to it），看完却迫不及待想再去，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p3_s2",
+    "test_id": 1,
+    "part": 3,
+    "clip_no": 2,
+    "ord": 10,
+    "title": "Test 1 · Part 3 · Speaker 2：法国露营学滑水",
+    "source_audio": "1/listening_p3.m4a",
+    "start_sec": 99.4,
+    "end_sec": 142.5,
+    "duration_sec": 43,
+    "transcript": "Speaker 2: This year my family went to France. I've been learning French at school but I didn't get to practise it much because everyone there spoke English much better than I spoke French. We stayed in a campsite on the south coast. It was a terribly long drive down there, which was boring, but it was fun once we arrived. There were loads of people my age staying there too and we spent every day together. Some of us had waterskiing lessons. I've always wanted to have a go at that and it turned out I had a real talent for it. I hope I'll persuade my parents to go back there next year.",
+    "answer_spans": [
+      "I've always wanted to have a go at that and it turned out I had a real talent for it."
+    ],
+    "trap_spans": [
+      "didn't get to practise it much",
+      "terribly long drive down there, which was boring"
+    ],
+    "trap_note": "法语没机会练（排除当地语言）；车程很无聊（排除最喜欢路途）；遇到很多同龄人但没说交到一个挚友。核心句在 waterskiing：一直想试试（hadn't tried before）+ 结果发现很有天赋（real talent = good at）。",
+    "paraphrases": [
+      {
+        "audio": "always wanted to have a go ... turned out I had a real talent for it",
+        "option": "I was good at an activity I hadn't tried before.",
+        "note": "always wanted to have a go = 以前没试过；had a real talent = was good at"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q20",
+        "qnum": 20,
+        "type": "mcq4",
+        "stem": "Speaker 2 is talking about a summer holiday. Which opinion does the speaker express?",
+        "options": [
+          "A. The journey to our destination was my favourite part.",
+          "B. I was proud that I could speak the local language.",
+          "C. I was good at an activity I hadn't tried before.",
+          "D. The best bit was meeting someone who's become a close friend."
+        ],
+        "hints": [
+          "A: 去目的地的旅途最精彩",
+          "B: 为会说当地语言自豪",
+          "C: 擅长一项之前没试过的活动",
+          "D: 最棒的是结识了挚友"
+        ],
+        "answer": "C",
+        "explain": "第一次尝试滑水（always wanted to have a go）就发现自己很有天赋（real talent），对应 C。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p3_s3",
+    "test_id": 1,
+    "part": 3,
+    "clip_no": 3,
+    "ord": 11,
+    "title": "Test 1 · Part 3 · Speaker 3：带澳洲表亲一起度假",
+    "source_audio": "1/listening_p3.m4a",
+    "start_sec": 144.2,
+    "end_sec": 184.3,
+    "duration_sec": 40,
+    "transcript": "Speaker 3: We usually go to the same place every year. You might think that's a bit boring but I actually like it. I've got some of my best friends there - we've all known each other since we were six. This year we took some cousins along with us. They're from Australia and they're spending a year travelling round the world. Lucky things! I'd never met them before. It was fun being on holiday with them, showing them round and introducing them to my mates. They particularly enjoyed some evenings we spent at a jazz club. I did too - the musicians were great, and it's made me determined to start learning the saxophone now I'm home.",
+    "answer_spans": [
+      "I'd never met them before. It was fun being on holiday with them"
+    ],
+    "trap_spans": [
+      "same place every year",
+      "spent at a jazz club ... the musicians were great"
+    ],
+    "trap_note": "干扰项一：提到去同一个老地方，但没说比往年「更刺激」；干扰项二：去爵士俱乐部只是当听众看别人演，不是自己登台表演（performing）。答案句是带从未谋面的表亲第一次一起出门度假很开心。",
+    "paraphrases": [
+      {
+        "audio": "I'd never met them before. It was fun being on holiday with them",
+        "option": "It was good to go away with people for the first time.",
+        "note": "never met before + on holiday with them = 第一次和这些人一起出门度假"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q21",
+        "qnum": 21,
+        "type": "mcq4",
+        "stem": "Speaker 3 is talking about a summer holiday. Which opinion does the speaker express?",
+        "options": [
+          "A. It was good to go away with people for the first time.",
+          "B. I had a great time performing in a musical event.",
+          "C. It was more exciting than previous visits to the same place.",
+          "D. The best bit was meeting someone who's become a close friend."
+        ],
+        "hints": [
+          "A: 第一次和某些人一起出去玩很棒",
+          "B: 参加音乐演出很开心",
+          "C: 比以前去同一个地方更刺激",
+          "D: 最棒的是交到了挚友"
+        ],
+        "answer": "A",
+        "explain": "以前从未见过这几位澳洲表亲，今年第一次带他们一起度假觉得很开心（fun being on holiday with them），选 A。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p3_s4",
+    "test_id": 1,
+    "part": 3,
+    "clip_no": 4,
+    "ord": 12,
+    "title": "Test 1 · Part 3 · Speaker 4：西班牙点餐显身手",
+    "source_audio": "1/listening_p3.m4a",
+    "start_sec": 186.1,
+    "end_sec": 223.5,
+    "duration_sec": 37,
+    "transcript": "Speaker 4: This year we went to Spain for the first time. It was exciting because my brother and I did loads of surfing. Neither of us had ever even been on a surfboard before. My brother seemed to get the hang of it at once. I never did, but I still enjoyed it. What was great, though, was that I'm the only person in my family who knows any Spanish so I did all the ordering in restaurants. It was kind of fun being in charge of things actually! The journey home was exciting - we missed our flight and ended up coming home by train!",
+    "answer_spans": [
+      "What was great, though, was that I'm the only person in my family who knows any Spanish so I did all the ordering in restaurants. It was kind of fun being in charge of things actually!"
+    ],
+    "trap_spans": [
+      "My brother seemed to get the hang of it at once. I never did",
+      "The journey home was exciting"
+    ],
+    "trap_note": "干扰项一：冲浪上手快的是哥哥，自己一直没学会（I never did）；干扰项二：提到的是「回家路程（journey home）」刺激，不是去目的地的路程最喜欢。重点在转折词 though 后面：全家只有自己懂西班牙语负责点餐。",
+    "paraphrases": [
+      {
+        "audio": "only person in my family who knows any Spanish ... fun being in charge",
+        "option": "I was proud that I could speak the local language.",
+        "note": "knows Spanish + ordering in restaurants + fun being in charge = 为能说当地语言感到自豪"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q22",
+        "qnum": 22,
+        "type": "mcq4",
+        "stem": "Speaker 4 is talking about a summer holiday. Which opinion does the speaker express?",
+        "options": [
+          "A. I was good at an activity I hadn't tried before.",
+          "B. The journey to our destination was my favourite part.",
+          "C. A new experience was more enjoyable than I'd expected.",
+          "D. I was proud that I could speak the local language."
+        ],
+        "hints": [
+          "A: 擅长一项没试过的活动",
+          "B: 去目的地的旅途最棒",
+          "C: 新体验比预期好玩",
+          "D: 为能说当地语言感到自豪"
+        ],
+        "answer": "D",
+        "explain": "说话人自豪地提到自己是全家唯一会西班牙语、负责在餐厅点餐掌控全局的人，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p3_s5",
+    "test_id": 1,
+    "part": 3,
+    "clip_no": 5,
+    "ord": 13,
+    "title": "Test 1 · Part 3 · Speaker 5：和奶奶慢游公路之旅",
+    "source_audio": "1/listening_p3.m4a",
+    "start_sec": 225.3,
+    "end_sec": 259.5,
+    "duration_sec": 34,
+    "transcript": "Speaker 5: I went away with my grandma this year. I'd only ever been away with her on my own once before and that was ages ago. So I was a bit apprehensive, you know, thinking she might want to do very different things from me. But it was fine. We both love music so most evenings we ate in a café, where people used to come to play folk music. But the highlight for me was actually getting there. We drove to the cottage she'd rented and it took us four or five days. Not because it was that far, but because we stopped to do lots of things along the way.",
+    "answer_spans": [
+      "But the highlight for me was actually getting there. We drove to the cottage she'd rented and it took us four or five days ... stopped to do lots of things along the way."
+    ],
+    "trap_spans": [
+      "I'd only ever been away with her on my own once before",
+      "people used to come to play folk music"
+    ],
+    "trap_note": "干扰项一：和奶奶单独出门「以前去过一次（once before）」，不是第一次；干扰项二：在咖啡馆是听别人演奏民谣。决定性信号词是 But the highlight for me（对我来说最棒的部分）= getting there（赶往目的地的路上）。",
+    "paraphrases": [
+      {
+        "audio": "the highlight for me was actually getting there",
+        "option": "The journey to our destination was my favourite part.",
+        "note": "highlight = favourite part；getting there = journey to our destination"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q23",
+        "qnum": 23,
+        "type": "mcq4",
+        "stem": "Speaker 5 is talking about a summer holiday. Which opinion does the speaker express?",
+        "options": [
+          "A. It was good to go away with people for the first time.",
+          "B. The journey to our destination was my favourite part.",
+          "C. I had a great time performing in a musical event.",
+          "D. A new experience was more enjoyable than I'd expected."
+        ],
+        "hints": [
+          "A: 第一次和某人一起出去玩很棒",
+          "B: 去目的地的旅途是最喜欢的部分",
+          "C: 参加音乐演出很开心",
+          "D: 新体验比预期好玩"
+        ],
+        "answer": "B",
+        "explain": "最精彩的部分（highlight）是开车去小屋的路上（getting there），边走边玩花了四五天，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p4_c1",
+    "test_id": 1,
+    "part": 4,
+    "clip_no": 1,
+    "ord": 14,
+    "title": "Test 1 · Part 4 · 片段 1（Q24-25）：作家 Clare 的起步与最爱作品",
+    "source_audio": "1/listening_p4.m4a",
+    "start_sec": 82.6,
+    "end_sec": 156.2,
+    "duration_sec": 74,
+    "transcript": "Interviewer: With me in the studio today, I have Clare Watson, author of over twenty extremely successful novels for teenagers. Clare, what first made you want to become a novelist?\nClare: I've always loved books. I can remember as a very small child listening to my mum reading stories to me. At primary school, we'd write stories and the teacher often chose me to read mine aloud to the rest of the class. However, at secondary school, the teacher was more interested in perfect spelling and grammar so I started getting lots of corrections and lost some of my enthusiasm. But I still used to make up stuff to entertain my kid brother. He said my stories were way better than anything in books. That's what started me thinking maybe I could write one for publication one day.\nInterviewer: You've published lots of novels. Do you have a personal favourite?\nClare: It's hard to decide, I think it's probably Swans. It's one of my funniest stories, but that's not why I like it so much. It's more because it ended up just how I'd imagined it being. Each time I start a novel, I want it to be this and that and it hardly ever becomes what I'd intended. Anyway, it's about Gina Finlay, the girl I've written twelve other novels about, but it's the first one set in a holiday context. The previous ones had all been about Gina at school.",
+    "answer_spans": [
+      "He said my stories were way better than anything in books. That's what started me thinking maybe I could write one for publication one day.",
+      "It's more because it ended up just how I'd imagined it being."
+    ],
+    "trap_spans": [
+      "I've always loved books",
+      "teacher often chose me to read mine aloud",
+      "It's one of my funniest stories, but that's not why I like it so much",
+      "first one set in a holiday context"
+    ],
+    "trap_note": "两题都是典型的「先提干扰项再转折否定」：Q24 先说爱读书、小学老师表扬，但中学受挫后，真正让她萌生出版念头的是弟弟的夸奖（That's what started me thinking）；Q25 明说 funniest，立刻用 but that's not why 否掉，且它是系列里已有 12 本之后的作品（不是系列第一本）。",
+    "paraphrases": [
+      {
+        "audio": "He said my stories were way better than anything in books",
+        "option": "positive feedback from her brother",
+        "note": "弟弟夸比书里的还好 = positive feedback from her brother"
+      },
+      {
+        "audio": "ended up just how I'd imagined it being",
+        "option": "turned out as she hoped it would",
+        "note": "ended up = turned out；how I'd imagined = as she hoped"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q24",
+        "qnum": 24,
+        "type": "mcq3",
+        "stem": "What first made Clare want to become a novelist?",
+        "options": [
+          "A. the encouragement of a teacher",
+          "B. her own passion for reading",
+          "C. positive feedback from her brother"
+        ],
+        "hints": [
+          "A: 老师的鼓励",
+          "B: 自己爱读书",
+          "C: 弟弟的好评"
+        ],
+        "answer": "C",
+        "explain": "弟弟夸她编的故事比书里的还好，这才让她第一次动了写书出版的念头（C）。"
+      },
+      {
+        "id": "q25",
+        "qnum": 25,
+        "type": "mcq3",
+        "stem": "Clare says that her favourite novel",
+        "options": [
+          "A. turned out as she hoped it would.",
+          "B. is more amusing than her others.",
+          "C. is the first in a series."
+        ],
+        "hints": [
+          "A: 成品完全符合她的构想",
+          "B: 比其他书更搞笑",
+          "C: 是系列第一本"
+        ],
+        "answer": "A",
+        "explain": "她说最喜欢 Swans 不是因为最搞笑，而是它写成了自己原本想象的样子（ended up just how I'd imagined it being），选 A。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p4_c2",
+    "test_id": 1,
+    "part": 4,
+    "clip_no": 2,
+    "ord": 15,
+    "title": "Test 1 · Part 4 · 片段 2（Q26-27）：写作灵感与电视改编",
+    "source_audio": "1/listening_p4.m4a",
+    "start_sec": 155.8,
+    "end_sec": 212.6,
+    "duration_sec": 57,
+    "transcript": "Interviewer: How do you come up with ideas for stories?\nClare: Well, that's a bit like asking where you get your dreams from. You don't exactly know, do you? Dreams are often quite surprising and you've no idea really where they originate. But I came up with my first idea for the Gina Finlay series when I was jogging round the park. In fact, that's where most of my ideas make their first appearance.\nInterviewer: The Gina Finlay stories have become a phenomenally successful TV series. How do you feel about the TV adaptations?\nClare: I'm glad Gina's become so popular. For years, I'd been getting letters from fans saying, please get her stories made into TV shows. When that eventually happened, I don't think anyone imagined it'd turn into such a long-running series. I enjoy visiting the set and watching the actors at work, but I don't have to write the scripts, thank goodness! There are so many that it wouldn't be possible. But the team of writers does a great job, I think!",
+    "answer_spans": [
+      "when I was jogging round the park. In fact, that's where most of my ideas make their first appearance.",
+      "I don't have to write the scripts, thank goodness!"
+    ],
+    "trap_spans": [
+      "a bit like asking where you get your dreams from",
+      "For years, I'd been getting letters from fans",
+      "watching the actors at work"
+    ],
+    "trap_note": "Q26 的 dreams 只是打比方（a bit like），真正灵感来源在转折词 But 之后：公园慢跑（jogging = exercising）；Q27 说感谢老天不用自己写剧本（thank goodness!），而且编剧团队干得很好。",
+    "paraphrases": [
+      {
+        "audio": "jogging round the park ... most of my ideas make their first appearance",
+        "option": "They come to her when she's exercising.",
+        "note": "jogging（慢跑）= exercising（运动）"
+      },
+      {
+        "audio": "I don't have to write the scripts, thank goodness!",
+        "option": "She's glad that other people write the scripts.",
+        "note": "thank goodness（谢天谢地）= glad"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q26",
+        "qnum": 26,
+        "type": "mcq3",
+        "stem": "Where does Clare get the ideas for her stories?",
+        "options": [
+          "A. They often have their origins in her dreams.",
+          "B. They come to her when she's exercising.",
+          "C. They appear when she least expects them."
+        ],
+        "hints": [
+          "A: 来自梦境",
+          "B: 运动时冒出来",
+          "C: 最意想不到时出现"
+        ],
+        "answer": "B",
+        "explain": "她大多数灵感都是在公园慢跑时冒出来的（jogging round the park），对应 B（exercising）。"
+      },
+      {
+        "id": "q27",
+        "qnum": 27,
+        "type": "mcq3",
+        "stem": "How does Clare feel about the TV series that features one of her characters?",
+        "options": [
+          "A. She wishes it had been made years ago.",
+          "B. She's glad that other people write the scripts.",
+          "C. She thinks the actors have been well chosen."
+        ],
+        "hints": [
+          "A: 希望早几年拍出来",
+          "B: 庆幸是别人来写剧本",
+          "C: 觉得演员选得很好"
+        ],
+        "answer": "B",
+        "explain": "她说谢天谢地不用自己写剧本（I don't have to write the scripts, thank goodness!），选 B。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p4_c3",
+    "test_id": 1,
+    "part": 4,
+    "clip_no": 3,
+    "ord": 16,
+    "title": "Test 1 · Part 4 · 片段 3（Q28-29）：青少年写作项目与获奖感受",
+    "source_audio": "1/listening_p4.m4a",
+    "start_sec": 212.2,
+    "end_sec": 279.2,
+    "duration_sec": 67,
+    "transcript": "Interviewer: You've set up a project to encourage teenagers to write fiction. What was the inspiration for that?\nClare: Yes, I work with teenagers, setting up writing groups at schools all over the country. It's so rewarding. Most days now I get letters from kids telling me how they're getting on. The idea came to me when a friend told me about a successful writing group which had been set up in an Australian school. I talked about it with some fellow authors and we all felt it could work here too.\nInterviewer: How did you feel when you won that big award last year?\nClare: When I knew I'd been short-listed, I couldn't believe it and I was thrilled when I won because there are lots of excellent novels for teenagers around these days. I take it very seriously because I'm following in some remarkable footsteps, like Mary Green, the author I admire above all others; she got it a few years ago. I realised it'd involve new responsibilities, but I'm always excited by new challenges so I don't mind that.",
+    "answer_spans": [
+      "The idea came to me when a friend told me about a successful writing group which had been set up in an Australian school.",
+      "I'm following in some remarkable footsteps, like Mary Green, the author I admire above all others; she got it a few years ago."
+    ],
+    "trap_spans": [
+      "get letters from kids telling me how they're getting on",
+      "talked about it with some fellow authors",
+      "excited by new challenges so I don't mind that"
+    ],
+    "trap_note": "Q28 注意因果先后：收信是项目启动之后的事，和同行聊也是有了点子之后的事，真正启发（The idea came to me）是听说澳大利亚学校的写作小组；Q29 她说不介意新挑战（排除 B 担忧），而是因为自己最钦佩的作家也拿过此奖而感到荣幸（A）。",
+    "paraphrases": [
+      {
+        "audio": "a friend told me about a successful writing group in an Australian school",
+        "option": "a similar project she heard about",
+        "note": "朋友讲的澳洲学校写作小组 = 听说过的类似项目"
+      },
+      {
+        "audio": "following in some remarkable footsteps, like Mary Green, the author I admire above all others",
+        "option": "honoured because her favourite writer had won it before",
+        "note": "admire above all others = favourite writer；following in remarkable footsteps = honoured"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q28",
+        "qnum": 28,
+        "type": "mcq3",
+        "stem": "What inspired Clare to set up writing groups?",
+        "options": [
+          "A. a conversation with other authors",
+          "B. letters she received from readers",
+          "C. a similar project she heard about"
+        ],
+        "hints": [
+          "A: 和其他作家的交谈",
+          "B: 读者来信",
+          "C: 听说过一个类似项目"
+        ],
+        "answer": "C",
+        "explain": "灵感来源于朋友告诉她澳洲一所学校办得很成功的写作小组（C）。"
+      },
+      {
+        "id": "q29",
+        "qnum": 29,
+        "type": "mcq3",
+        "stem": "How did Clare feel when she won an award?",
+        "options": [
+          "A. honoured because her favourite writer had won it before",
+          "B. apprehensive about how it might change her life",
+          "C. surprised because she didn't feel she was the best"
+        ],
+        "hints": [
+          "A: 因最敬仰的作家拿过此奖而深感荣幸",
+          "B: 担心生活被改变而忐忑",
+          "C: 觉得自己不是最好所以惊讶"
+        ],
+        "answer": "A",
+        "explain": "她觉得能步最钦佩的作家 Mary Green 后尘拿到同一个奖意义非凡，选 A。"
+      }
+    ]
+  },
+  {
+    "id": "t1_p4_c4",
+    "test_id": 1,
+    "part": 4,
+    "clip_no": 4,
+    "ord": 17,
+    "title": "Test 1 · Part 4 · 片段 4（Q30）：为什么能写活青少年心理",
+    "source_audio": "1/listening_p4.m4a",
+    "start_sec": 278.8,
+    "end_sec": 313.2,
+    "duration_sec": 34,
+    "transcript": "Interviewer: How do you manage to write about teens' emotions so well?\nClare: Well, I taught teenagers for a few years after graduating and that might've helped a little. Especially as not many of my own kids or nephews and nieces have reached their teens yet. I think the main thing, though, is that I still recall very vividly my own feelings as a teenager. It's a long time ago but it doesn't seem that way somehow.\nInterviewer: Thanks very much, Clare.",
+    "answer_spans": [
+      "I think the main thing, though, is that I still recall very vividly my own feelings as a teenager."
+    ],
+    "trap_spans": [
+      "taught teenagers for a few years ... might've helped a little",
+      "not many of my own kids or nephews and nieces have reached their teens yet"
+    ],
+    "trap_note": "经典程度陷阱：教过几年书（C）只是「might've helped a little（可能帮了一点点）」；家里亲戚孩子还没到青春期（排除 B）；真正起决定作用的是 the main thing, though：自己对青春期感受记忆犹新（recall very vividly）。",
+    "paraphrases": [
+      {
+        "audio": "still recall very vividly my own feelings as a teenager",
+        "option": "she's got very clear memories of herself at that age",
+        "note": "recall very vividly（生动地记得）= very clear memories"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q30",
+        "qnum": 30,
+        "type": "mcq3",
+        "stem": "Clare says she can write well about how teenagers feel because",
+        "options": [
+          "A. she's got very clear memories of herself at that age.",
+          "B. she's in regular contact with teenage relatives.",
+          "C. she spent several years of her life as a teacher."
+        ],
+        "hints": [
+          "A: 对自己青春期有非常清晰的记忆",
+          "B: 经常和青春期亲戚联系",
+          "C: 当过好几年老师"
+        ],
+        "answer": "A",
+        "explain": "教书只是帮了一点点，最主要的原因（the main thing）是她仍清晰记得自己当青少年时的感受（A）。"
+      }
+    ]
+  }
+]

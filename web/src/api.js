@@ -273,6 +273,29 @@ export const api = {
   nonfictionAdminDelete: (id) =>
     reqJson(`/nonfiction-admin/articles/${encodeURIComponent(id)}`, 'DELETE'),
 
+  // FCE 听力微精听（40~90 秒短切片拆坑）
+  fceMicroListenList: ({ user } = {}) =>
+    req('/fce-micro-listen/clips', { searchParams: user ? { user } : {} }),
+  fceMicroListenGet: (id, { user } = {}) =>
+    req(`/fce-micro-listen/clips/${encodeURIComponent(id)}`, { searchParams: user ? { user } : {} }),
+  fceMicroListenAudioUrl: (id) => {
+    const a = getAuth()
+    const q = a && a.token ? `?token=${encodeURIComponent(a.token)}` : ''
+    return `${BASE}/fce-micro-listen/clips/${encodeURIComponent(id)}/audio${q}`
+  },
+  fceMicroListenSubmit: (id, { answers, durationSec }) =>
+    reqJson(`/fce-micro-listen/clips/${encodeURIComponent(id)}/submit`, 'POST', {
+      answers,
+      duration_sec: durationSec || 0,
+    }),
+  fceMicroListenRelisten: (id) =>
+    reqJson(`/fce-micro-listen/clips/${encodeURIComponent(id)}/relisten`, 'POST', {}),
+  fceMicroListenAdminCreate: (payload) => reqJson('/fce-micro-listen-admin/clips', 'POST', payload),
+  fceMicroListenAdminUpdate: (id, payload) =>
+    reqJson(`/fce-micro-listen-admin/clips/${encodeURIComponent(id)}`, 'PUT', payload),
+  fceMicroListenAdminDelete: (id) =>
+    reqJson(`/fce-micro-listen-admin/clips/${encodeURIComponent(id)}`, 'DELETE'),
+
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),
   hwPaper: (lecture) => req(`/homework-admin/paper/${lecture}`),

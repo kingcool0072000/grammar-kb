@@ -42,6 +42,14 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/nonfictionAdmin.js').then(({ mountNonfictionAdmin }) =>
       mountNonfictionAdmin(container))
   }
+  if (route === 'microListen') {
+    return import('../views/fceMicroListen.js').then(({ mountFceMicroListen }) =>
+      mountFceMicroListen(container, { role }))
+  }
+  if (route === 'microListenAdmin') {
+    return import('../views/fceMicroListenAdmin.js').then(({ mountFceMicroListenAdmin }) =>
+      mountFceMicroListenAdmin(container))
+  }
   if (route === 'conquered') return mountConquered(container, { role })
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>

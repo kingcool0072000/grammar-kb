@@ -353,6 +353,30 @@ def build_week_pool(store, user: str, week_start: str) -> list[dict]:
              "text": f"Non-Fiction《{nf_title}》", "done": done,
              "why": "week_credit" if done else "no_signal"})
 
+    for cid in t.get("micro_listen_ids") or []:
+        cid = str(cid or "").strip()
+        if not cid:
+            continue
+        ml_title = cid
+        done = False
+        try:
+            with store._connect() as conn:
+                r = conn.execute(
+                    "SELECT title FROM fce_listen_clips WHERE id = ?", (cid,)
+                ).fetchone()
+                if r and r["title"]:
+                    ml_title = r["title"]
+                att = conn.execute(
+                    "SELECT 1 FROM fce_listen_attempts WHERE user = ? AND clip_id = ? LIMIT 1",
+                    (user, cid),
+                ).fetchone()
+                done = att is not None
+        except sqlite3.Error:
+            pass
+        add({"type": "micro_listen", "key": f"ml:{cid}", "clip_id": cid,
+             "text": f"听力微精听 · {ml_title}", "done": done,
+             "why": "week_credit" if done else "no_signal"})
+
     from .schedule import paper_short_label
     for pid in t.get("vocab_papers") or []:
         pid = str(pid)

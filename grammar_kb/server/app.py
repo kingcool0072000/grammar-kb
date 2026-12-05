@@ -20,6 +20,7 @@ from .ctx import AppCtx
 from .http import _ok
 from .routes_analytics import register_analytics
 from .routes_atlas import register_atlas
+from .routes_fce_micro import register_fce_micro_listen
 from .routes_league import register_league
 from .routes_library import register_library
 from .routes_micro import register_micro
@@ -81,6 +82,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     from ..micro import MicroStore
     from ..league import LeagueStore
     from ..nonfiction import NonFictionStore
+    from ..fce_micro_listen import FceMicroListenStore
 
     # exam 库路径在此先落定：显式传 None 时解析为环境变量/默认路径，
     # 避免下游 store 拿到 None 落错文件。fce 系 store 均内部解析默认（无此风险）。
@@ -121,6 +123,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
                          exam_db_path=exam_db_path)
     # Non-Fiction FCE 精读短文（静态题库 + fce.db nonfiction_attempts）
     nonfiction = NonFictionStore(fce_db_path)
+    # FCE 听力微精听（40~90 秒短音频切片 + 拆坑原文 + 复听打卡）
+    fce_micro_listen = FceMicroListenStore(fce_db_path)
     # 泛读馆（整本书英文泛读）：路径解析沿 fce_query 模式
     # （GRAMMAR_KB_LIBRARY_DB/GRAMMAR_KB_LIBRARY_DIR → data/）
     library = LibraryStore()
@@ -269,6 +273,9 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         # Non-Fiction FCE 精读短文（学生阅读 + 答题提交）
         ("GET", "/nonfiction/articles"),
         ("POST", "/nonfiction/articles/"),
+        # FCE 听力微精听（学生排课门控片段列表、音频、交卷拆坑、复听打卡）
+        ("GET", "/fce-micro-listen/clips"),
+        ("POST", "/fce-micro-listen/clips/"),
     )
 
     @app.middleware("http")
@@ -380,6 +387,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         plan=plan, homework_admin=homework_admin, vocab_exam=vocab_exam,
         vocab_paper=vocab_paper, micro=micro,
         league=league, nonfiction=nonfiction,
+        fce_micro_listen=fce_micro_listen,
         library=library, audio_dir=audio_dir,
     )
     # 注册顺序与拆分前 create_app 内的定义顺序一致（路径重叠时先注册者优先）
@@ -401,6 +409,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     register_league(app, ctx)
     # Non-Fiction FCE 精读短文
     register_nonfiction(app, ctx)
+    # FCE 听力微精听
+    register_fce_micro_listen(app, ctx)
 
     # ---- 静态前端（可选）：web/dist 构建产物由本进程直接服务 ----
     # 前端以 /api 调后端；开发期走 Vite 代理（剥前缀），部署期由下面

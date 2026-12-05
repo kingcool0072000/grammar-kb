@@ -228,6 +228,32 @@ class GoalsEditorMixin:
                     ]
         except sqlite3.Error:
             nonfiction = []
+        # FCE 听力微精听片段池（教师排课后才对学生开放）
+        micro_listen = []
+        try:
+            with self._connect() as conn:
+                has = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fce_listen_clips'"
+                ).fetchone()
+                if has:
+                    rows = conn.execute(
+                        "SELECT id, test_id, part, clip_no, title, duration_sec"
+                        " FROM fce_listen_clips WHERE enabled = 1"
+                        " ORDER BY ord, test_id, part, clip_no, id"
+                    ).fetchall()
+                    micro_listen = [
+                        {
+                            "id": r["id"],
+                            "test_id": int(r["test_id"] or 1),
+                            "part": int(r["part"] or 1),
+                            "clip_no": int(r["clip_no"] or 1),
+                            "title": (r["title"] or "")[:80],
+                            "duration_sec": int(r["duration_sec"] or 0),
+                        }
+                        for r in rows
+                    ]
+        except sqlite3.Error:
+            micro_listen = []
         # ---- 目标管理选项源（六类，全部关联备课资产） ----
         goal_assets = self.goal_assets(lectures, fce_parts, books, articles,
                                        user=user)
@@ -238,6 +264,7 @@ class GoalsEditorMixin:
         return {"lectures": lectures, "fce_parts": fce_parts, "books": books,
                 "articles": articles, "vocab_mastered": mastered,
                 "videos": videos, "nce2": nce2, "nonfiction": nonfiction,
+                "micro_listen": micro_listen,
                 "goal_assets": goal_assets, "goals": goals, "done": done,
                 "vocab_week": self.vocab_week_stats(user, week_start)}
 

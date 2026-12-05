@@ -358,6 +358,21 @@ class ViewsMixin:
                 done_nf = 0
             dim("", "Non-Fiction", done_nf, len(nf_ids))
 
+        ml_ids = [str(x).strip() for x in (t.get("micro_listen_ids") or []) if str(x).strip()]
+        if ml_ids:
+            done_ml = 0
+            try:
+                with self._connect() as conn:
+                    marks = ",".join("?" * len(ml_ids))
+                    done_ml = conn.execute(
+                        f"SELECT COUNT(DISTINCT clip_id) FROM fce_listen_attempts"
+                        f" WHERE user = ? AND clip_id IN ({marks})",
+                        (user, *ml_ids),
+                    ).fetchone()[0]
+            except sqlite3.Error:
+                done_ml = 0
+            dim("", "听力微精听", done_ml, len(ml_ids))
+
         from . import boost as plan_boost
         boost_refs = [plan_boost.item_ref_of(x) for x in (t.get("boost_items") or [])
                       if isinstance(x, dict)]
