@@ -81,6 +81,7 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
   let startedAt = 0
   let showHints = false
   let hideScriptForRelisten = false
+  let filterTest = 0
   let lookup = null
   let activeAudio = null
 
@@ -108,13 +109,24 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
   }
 
   function renderList() {
-    const items = (listData && listData.items) || []
+    const allItems = (listData && listData.items) || []
+    const tests = [...new Set(allItems.map((x) => Number(x.test_id || 1)))].sort((a, b) => a - b)
+    const items = filterTest ? allItems.filter((x) => Number(x.test_id || 1) === filterTest) : allItems
     const byPart = new Map()
     for (const it of items) {
       const p = Number(it.part || 1)
       if (!byPart.has(p)) byPart.set(p, [])
       byPart.get(p).push(it)
     }
+
+    const filterBar = tests.length > 1 ? `
+      <div class="chip-row" style="margin-bottom:14px">
+        <button type="button" class="chip ${filterTest === 0 ? 'ml-spd active' : ''}" data-ftest="0">全部（${allItems.length} 段）</button>
+        ${tests.map((t) => {
+          const cnt = allItems.filter((x) => Number(x.test_id || 1) === t).length
+          return `<button type="button" class="chip ${filterTest === t ? 'ml-spd active' : ''}" data-ftest="${t}">Test ${t}（${cnt}）</button>`
+        }).join('')}
+      </div>` : ''
 
     const groups = [...byPart.entries()].sort((a, b) => a[0] - b[0]).map(([part, arr]) => {
       const doneN = arr.filter((x) => x.done).length
@@ -151,10 +163,16 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     el.innerHTML = `
       <div class="view-head">
         <h1>FCE 听力微精听</h1>
-        <p>每段 30~75 秒真题微切片：先盲听做题，再展开原文拆解干扰陷阱与同义替换，最后 1.0x 原速脱稿复听打卡。${items.length ? `已开放 <b>${listData?.total || 0}</b> 段，已完成 <b>${listData?.done_count || 0}</b> 段。` : ''}</p>
+        <p>每段 30~90 秒真题微切片：先盲听做题，再展开原文拆解干扰陷阱与同义替换，最后 1.0x 原速脱稿复听打卡。${allItems.length ? `已开放 <b>${listData?.total || 0}</b> 段，已完成 <b>${listData?.done_count || 0}</b> 段。` : ''}</p>
       </div>
+      ${filterBar}
       ${groups || emptyMsg}
     `
+    el.querySelectorAll('[data-ftest]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        filterTest = Number(btn.dataset.ftest || 0)
+        renderList()
+      }))
     el.querySelectorAll('[data-cid]').forEach((btn) =>
       btn.addEventListener('click', () => openClip(btn.dataset.cid)))
   }
@@ -236,23 +254,31 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
           </div>
         </div>
         ${qs.map((q, i) => {
-          const picked = String(answers[q.id] ?? q.user_answer ?? '').toUpperCase()
-          const isOk = done && (q.correct != null ? q.correct : picked === String(q.answer || '').toUpperCase())
+          const isGap = q.type === 'gapFill' || !(q.options && q.options.length)
+          const rawVal = String(answers[q.id] ?? q.user_answer ?? '')
+          const picked = isGap ? rawVal : rawVal.toUpperCase()
+          const isOk = done && (q.correct != null ? q.correct : (!isGap && picked === String(q.answer || '').toUpperCase()))
           return `
             <div class="nf-q ${done ? (isOk ? 'ok' : 'bad') : ''}">
               <p class="nf-q-stem"><b>Q${q.qnum || (i + 1)}.</b> ${escapeHtml(q.stem || '')}</p>
-              <div class="lg-opts">
-                ${(q.options || []).map((opt, oi) => {
-                  const letter = 'ABCD'[oi]
-                  const ch = picked === letter
-                  const hint = (q.hints || [])[oi] || ''
-                  return `<label class="lg-opt ${ch ? 'picked' : ''}">
-                    <input type="radio" name="ml_${escAttr(q.id)}" value="${letter}" ${ch ? 'checked' : ''}/>
-                    <span>${escapeHtml(opt)}${showHints && hint ? `<em class="ml-opt-hint">（${escapeHtml(hint)}）</em>` : ''}</span>
-                  </label>`
-                }).join('')}
-              </div>
-              ${done && q.explain ? `<p class="lg-q-exp">${isOk ? '回答正确 · ' : `正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain)}</p>` : ''}
+              ${isGap ? `
+                <div class="ml-gap-row">
+                  <input type="text" class="ml-gap-input" data-gap="${escAttr(q.id)}" value="${escAttr(picked)}" placeholder="输入听到的单词或短语（1~3 个词）"/>
+                </div>
+              ` : `
+                <div class="lg-opts">
+                  ${(q.options || []).map((opt, oi) => {
+                    const letter = 'ABCD'[oi]
+                    const ch = picked === letter
+                    const hint = (q.hints || [])[oi] || ''
+                    return `<label class="lg-opt ${ch ? 'picked' : ''}">
+                      <input type="radio" name="ml_${escAttr(q.id)}" value="${letter}" ${ch ? 'checked' : ''}/>
+                      <span>${escapeHtml(opt)}${showHints && hint ? `<em class="ml-opt-hint">（${escapeHtml(hint)}）</em>` : ''}</span>
+                    </label>`
+                  }).join('')}
+                </div>
+              `}
+              ${done && (q.explain || q.answer) ? `<p class="lg-q-exp">${isOk ? '回答正确 · ' : `正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain || '')}</p>` : ''}
             </div>`
         }).join('')}
         <div class="chip-row" style="margin-top:14px">
@@ -416,6 +442,10 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
         answers[qid] = r.value
         r.closest('.lg-opts')?.querySelectorAll('.lg-opt').forEach((l) =>
           l.classList.toggle('picked', l.querySelector('input').checked))
+      }))
+    el.querySelectorAll('input[data-gap]').forEach((inp) =>
+      inp.addEventListener('input', () => {
+        answers[inp.dataset.gap] = inp.value
       }))
     el.querySelector('#ml-submit')?.addEventListener('click', async () => {
       const dur = Math.max(1, Math.round((Date.now() - startedAt) / 1000))

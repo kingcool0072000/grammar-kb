@@ -388,11 +388,180 @@
     ]
   },
   {
+    "id": "t1_p2_c1",
+    "test_id": 1,
+    "part": 2,
+    "clip_no": 1,
+    "ord": 9,
+    "title": "Test 1 · Part 2 · 片段 1（Q9-11）：Gorillas（大猩猩研究项目）",
+    "source_audio": "1/listening_p2.m4a",
+    "start_sec": 70.73,
+    "end_sec": 134.74,
+    "duration_sec": 64,
+    "transcript": "Joe: Hi. Today I'm going to tell you about the project I've done all about gorillas, an animal that's interested me ever since I was little. I remember being given an amazing book about them with loads of wonderful pictures in it. That was because I'd watched a film about them when I was about seven and they'd really captured my imagination. Unfortunately, I couldn't find that book when I was doing my project, which was a shame. My uncle also helped keep my enthusiasm going. He's a teacher now, but for a time he had a job as a tour guide in the south-west of Uganda, which is one of the gorilla's main habitats - they can also be found in Rwanda and the Democratic Republic of Congo. He's a keen photographer in his spare time and he sent me lots of photos he took while he was there. It's generally agreed that there are several types of gorilla: Lowland gorillas, Cross River gorillas and also Mountain gorillas, which were the ones my uncle saw and took pictures of. These names obviously reflect the environments they're typically found in. I'Il show you some of his pictures later on but the majority of the ones I've got for you - as well as the stuff I'm going to tell you about - come from a website called jungle-life.com.",
+    "answer_spans": [
+      "That was because I'd watched a film about them when I was about seven and they'd really captured my imagination.",
+      "He's a teacher now, but for a time he had a job as a tour guide in the south-west of Uganda, which is one of the gorilla's main habitats - they can also be found in Rwanda and the Democratic Republic of Congo.",
+      "It's generally agreed that there are several types of gorilla: Lowland gorillas, Cross River gorillas and also Mountain gorillas, which were the ones my uncle saw and took pictures of."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q9",
+        "qnum": 9,
+        "type": "gapFill",
+        "stem": "Gorillas The thing that first got Joe interested in gorillas was a (_____) he saw as a child.",
+        "options": [],
+        "hints": [],
+        "answer": "film / movie",
+        "explain": "参考答案：film / movie"
+      },
+      {
+        "id": "q10",
+        "qnum": 10,
+        "type": "gapFill",
+        "stem": "Joe's uncle saw gorillas in the south of Uganda whilst working as a (_____) there.",
+        "options": [],
+        "hints": [],
+        "answer": "(tour) guide",
+        "explain": "参考答案：(tour) guide"
+      },
+      {
+        "id": "q11",
+        "qnum": 11,
+        "type": "gapFill",
+        "stem": "The species Joe's uncle saw in Uganda were (_____) gorillas.",
+        "options": [],
+        "hints": [],
+        "answer": "mountain / Mountain",
+        "explain": "参考答案：mountain / Mountain"
+      }
+    ]
+  },
+  {
+    "id": "t1_p2_c2",
+    "test_id": 1,
+    "part": 2,
+    "clip_no": 2,
+    "ord": 10,
+    "title": "Test 1 · Part 2 · 片段 2（Q12-15）：Gorillas（大猩猩研究项目）",
+    "source_audio": "1/listening_p2.m4a",
+    "start_sec": 134.74,
+    "end_sec": 225.54,
+    "duration_sec": 91,
+    "transcript": "I also used another website called animal- ways.com. Although it was less useful for this project, it did have some interesting stuff about conservation work being done to help protect gorillas. People often think of gorillas as large aggressive animals, thumping their chests and making scary noises. But I discovered from my research that they're not actually fierce at all. They're peaceful unless they're threatened ir some way. Gorillas are mainly herbivores, which means that although they are very large creatures, they manage on a diet of plants. They eat all sorts of shoots and leaves, for example. They can occasionally also be seen eating insects, apparently, which I hadn't realised. And despite the fact that they live in a very hot climate, these animals are very rarely observed drinking - they seem to get enough water from their diet, without needing anything extra. A group of Mountain gorillas usually consists of one or two younger males, a few females and their young. This group is lead by the dominant male, who's known as the silverback. It's a good name because it refers to the way the adult male's coat turns from black to grey as he matures. And you won't be surprised to hear that the blackback is the name given to the less mature male gorillas. Like other apes, gorillas build nests.",
+    "answer_spans": [
+      "They're peaceful unless they're threatened ir some way.",
+      "They can occasionally also be seen eating insects, apparently, which I hadn't realised.",
+      "It's a good name because it refers to the way the adult male's coat turns from black to grey as he matures."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q12",
+        "qnum": 12,
+        "type": "gapFill",
+        "stem": "Joe used a website called (_____) .",
+        "options": [],
+        "hints": [],
+        "answer": "jungle(-)life / junglelife",
+        "explain": "参考答案：jungle(-)life / junglelife"
+      },
+      {
+        "id": "q13",
+        "qnum": 13,
+        "type": "gapFill",
+        "stem": "Joe uses the word (_____) to describe the way that gorillas usually behave.",
+        "options": [],
+        "hints": [],
+        "answer": "peaceful",
+        "explain": "参考答案：peaceful"
+      },
+      {
+        "id": "q14",
+        "qnum": 14,
+        "type": "gapFill",
+        "stem": "Joe discovered that, as well as vegetation, (_____) sometimes form part of the gorilla's diet.",
+        "options": [],
+        "hints": [],
+        "answer": "insects",
+        "explain": "参考答案：insects"
+      },
+      {
+        "id": "q15",
+        "qnum": 15,
+        "type": "gapFill",
+        "stem": "The name (_____) is used to refer to the young males in a group.",
+        "options": [],
+        "hints": [],
+        "answer": "black(-)back(s) / blackback(s)",
+        "explain": "参考答案：black(-)back(s) / blackback(s)"
+      }
+    ]
+  },
+  {
+    "id": "t1_p2_c3",
+    "test_id": 1,
+    "part": 2,
+    "clip_no": 3,
+    "ord": 11,
+    "title": "Test 1 · Part 2 · 片段 3（Q16-18）：Gorillas（大猩猩研究项目）",
+    "source_audio": "1/listening_p2.m4a",
+    "start_sec": 225.54,
+    "end_sec": 291.44,
+    "duration_sec": 66,
+    "transcript": "Many apes, for example chimpanzees, make their nests in trees, whereas gorillas make theirs on the ground, pulling down branches to do this. The young share a nest with their mothers but once they're about three years old they move into their own. Gorillas don't have many predators. The main animals that are a threat to them are leopards, wild cats and of course other larger gorillas. However, sadly, humans are their greatest enemy and that's the same story with many endangered animals today. If you'd like to find out more about these wonderful animals, there are a number of good books about gorillas in the school library. I'd suggest you read this book by Carola Newcombe. It's called Gorillas in the Rainforest. There's another book by Thomas Pane called Gorillas in the Wild. I don't think that's quite so interesting in fact, but both these books are better than Gorillas in Danger, which is a bit depressing. Anyway, I'd like to show you some of the photos I ...",
+    "answer_spans": [
+      "Many apes, for example chimpanzees, make their nests in trees, whereas gorillas make theirs on the ground, pulling down branches to do this.",
+      "However, sadly, humans are their greatest enemy and that's the same story with many endangered animals today.",
+      "It's called Gorillas in the Rainforest."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q16",
+        "qnum": 16,
+        "type": "gapFill",
+        "stem": "Joe says that gorillas choose the (_____) as the place to build their nests.",
+        "options": [],
+        "hints": [],
+        "answer": "ground",
+        "explain": "参考答案：ground"
+      },
+      {
+        "id": "q17",
+        "qnum": 17,
+        "type": "gapFill",
+        "stem": "Joe explains that (_____) are the main threat to gorillas.",
+        "options": [],
+        "hints": [],
+        "answer": "humans / human beings",
+        "explain": "参考答案：humans / human beings"
+      },
+      {
+        "id": "q18",
+        "qnum": 18,
+        "type": "gapFill",
+        "stem": "Joe recommends a book entitled Gorillas in the (_____) for finding out more about them.",
+        "options": [],
+        "hints": [],
+        "answer": "rainforest / Rainforest",
+        "explain": "参考答案：rainforest / Rainforest"
+      }
+    ]
+  },
+  {
     "id": "t1_p3_s1",
     "test_id": 1,
     "part": 3,
     "clip_no": 1,
-    "ord": 9,
+    "ord": 12,
     "title": "Test 1 · Part 3 · Speaker 1：希腊假期看露天歌剧",
     "source_audio": "1/listening_p3.m4a",
     "start_sec": 63.3,
@@ -442,7 +611,7 @@
     "test_id": 1,
     "part": 3,
     "clip_no": 2,
-    "ord": 10,
+    "ord": 13,
     "title": "Test 1 · Part 3 · Speaker 2：法国露营学滑水",
     "source_audio": "1/listening_p3.m4a",
     "start_sec": 99.4,
@@ -492,7 +661,7 @@
     "test_id": 1,
     "part": 3,
     "clip_no": 3,
-    "ord": 11,
+    "ord": 14,
     "title": "Test 1 · Part 3 · Speaker 3：带澳洲表亲一起度假",
     "source_audio": "1/listening_p3.m4a",
     "start_sec": 144.2,
@@ -542,7 +711,7 @@
     "test_id": 1,
     "part": 3,
     "clip_no": 4,
-    "ord": 12,
+    "ord": 15,
     "title": "Test 1 · Part 3 · Speaker 4：西班牙点餐显身手",
     "source_audio": "1/listening_p3.m4a",
     "start_sec": 186.1,
@@ -592,7 +761,7 @@
     "test_id": 1,
     "part": 3,
     "clip_no": 5,
-    "ord": 13,
+    "ord": 16,
     "title": "Test 1 · Part 3 · Speaker 5：和奶奶慢游公路之旅",
     "source_audio": "1/listening_p3.m4a",
     "start_sec": 225.3,
@@ -642,7 +811,7 @@
     "test_id": 1,
     "part": 4,
     "clip_no": 1,
-    "ord": 14,
+    "ord": 17,
     "title": "Test 1 · Part 4 · 片段 1（Q24-25）：作家 Clare 的起步与最爱作品",
     "source_audio": "1/listening_p4.m4a",
     "start_sec": 82.6,
@@ -716,7 +885,7 @@
     "test_id": 1,
     "part": 4,
     "clip_no": 2,
-    "ord": 15,
+    "ord": 18,
     "title": "Test 1 · Part 4 · 片段 2（Q26-27）：写作灵感与电视改编",
     "source_audio": "1/listening_p4.m4a",
     "start_sec": 155.8,
@@ -789,7 +958,7 @@
     "test_id": 1,
     "part": 4,
     "clip_no": 3,
-    "ord": 16,
+    "ord": 19,
     "title": "Test 1 · Part 4 · 片段 3（Q28-29）：青少年写作项目与获奖感受",
     "source_audio": "1/listening_p4.m4a",
     "start_sec": 212.2,
@@ -862,7 +1031,7 @@
     "test_id": 1,
     "part": 4,
     "clip_no": 4,
-    "ord": 17,
+    "ord": 20,
     "title": "Test 1 · Part 4 · 片段 4（Q30）：为什么能写活青少年心理",
     "source_audio": "1/listening_p4.m4a",
     "start_sec": 278.8,
@@ -902,6 +1071,2396 @@
         ],
         "answer": "A",
         "explain": "教书只是帮了一点点，最主要的原因（the main thing）是她仍清晰记得自己当青少年时的感受（A）。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q1",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 1,
+    "ord": 21,
+    "title": "Test 2 · Part 1 · Q1：a teacher talking to some students",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 78.84,
+    "end_sec": 110.26,
+    "duration_sec": 31,
+    "transcript": "Man: Now I took this photo when I was on holiday by the sea. I was walking along a path on the southern coast. To get across the river that runs into this shallow bay here, I had to head away from the seashore. And I was struck by the change in character of the soil and what was growing as I got further away from the shore. There was a real contrast between the thin soil on top of the cliffs there, and the grass and plants that you can see in the picture as I got further inland. Look at the thick woods and green fields here.",
+    "answer_spans": [
+      "There was a real contrast between the thin soil on top of the cliffs there, and the grass and plants that you can see in the picture as I got further inland."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（describing the difference between two areas）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q1",
+        "qnum": 1,
+        "type": "mcq3",
+        "stem": "You hear a teacher talking to some students. What is he doing?",
+        "options": [
+          "A. explaining the benefits of walking holidays",
+          "B. emphasising the natural beauty of some places",
+          "C. describing the difference between two areas"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：describing the difference between two areas。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q2",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 2,
+    "ord": 22,
+    "title": "Test 2 · Part 1 · Q2：two friends talking about a bike race they",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 157.97,
+    "end_sec": 192.59,
+    "duration_sec": 35,
+    "transcript": "Boy: Are you pleased you did the bike race?\nGirl: Well, forty kilometres is a long way to cycle. was exhausted by the end so! think doing that distance in the time I did it was quite an achievement, even if it was slow compared to some of the others. But, you know, in the last ten kilometres my legs were feeling really sore. I didn't realise just how hard that'd make it, but I kept going, and I can't say I ever really thought about giving up. I guess we were lucky to get so much encouragement from people watching.\nBoy: It made quite a difference, didn't it?",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（She found it more difficult than expected.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q2",
+        "qnum": 2,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a bike race they went on. What does the girl say about it?",
+        "options": [
+          "A. She was disappointed with her speed.",
+          "B. She found it more difficult than expected.",
+          "C. She almost gave up before the finish."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：She found it more difficult than expected.。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q3",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 3,
+    "ord": 23,
+    "title": "Test 2 · Part 1 · Q3：a man and his daughter talking in a librar",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 243.42,
+    "end_sec": 271.49,
+    "duration_sec": 28,
+    "transcript": "Girl: I don't know what book to take out this week, Dad. Have you got any ideas?\nMan: Well, you used to like stories by Jackie Donald. Perhaps they've got one of hers that you haven't read yet?\nGirl: Oh, I'm not so keen on her now - I need a change.\nMan: Well, whatever you choose, please hurry up because we haven't got all day. What about that biography of the dancer you like. Shall I find it for you? But, look, I did promise Mum we'd be home by six.\nGirl: Well, I do like stories about people's lives, I suppose.",
+    "answer_spans": [
+      "Girl: I don't know what book to take out this week, Dad."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（recommending a book for his daughter to read）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q3",
+        "qnum": 3,
+        "type": "mcq3",
+        "stem": "You hear a man and his daughter talking in a library. What is the man doing?",
+        "options": [
+          "A. recommending a book for his daughter to read",
+          "B. complaining about his daughter's reading habits",
+          "C. promising to help his daughter to choose a book"
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：recommending a book for his daughter to read。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q4",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 4,
+    "ord": 24,
+    "title": "Test 2 · Part 1 · Q4：two friends talking about a television pro",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 317.15,
+    "end_sec": 354.96,
+    "duration_sec": 38,
+    "transcript": "Boy: Did you watch the documentary about those polar bears stuck on an iceberg for weeks?\nGirl: Yeah, I loved it! I've seen lots of programmes about polar bears but this one seemed quite different.\nBoy: The close-ups of the bears were amazing but you get that kind of thing in most wildlife programmes, don't you?\nGirl: True. But the scenery was fantastic - I suppose it's not hard to make icebergs look impressive, though. But you'd never believe the stuff about why the bears stayed on that iceberg.\nBoy: You mean because they were scared to leave? I'd never heard of anything like that before either. You wouldn't think they'd be afraid of anything.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（the information given in it）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q4",
+        "qnum": 4,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a television programme about polar bears. What do they both think was unusual about it?",
+        "options": [
+          "A. the information given in it",
+          "B. the location chosen for it",
+          "C. the skill involved in filming it"
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：the information given in it。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q5",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 5,
+    "ord": 25,
+    "title": "Test 2 · Part 1 · Q5：a teacher talking to a class",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 408.01,
+    "end_sec": 448.72,
+    "duration_sec": 41,
+    "transcript": "Woman: OK, class. I'm going to ask you to do something rather different today. As you know, the school's holding an open day for families and friends in two weeks' time and we're going to be selling various things to make some money for a children's charity. Our class is going to make some small cakes to sell on the day. Next week, I'll ask you to bring in different ingredients from home and then we'll make the cakes here in school. But tonight I want you to ask all your friends and relations what their favourite kind of cake is. That'll help us decide exactly what cakes we're going to make.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（find out some information）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q5",
+        "qnum": 5,
+        "type": "mcq3",
+        "stem": "You hear a teacher talking to a class. What does she want her students to do this week?",
+        "options": [
+          "A. bring some items to school",
+          "B. find out some information",
+          "C. make something at home"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：find out some information。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q6",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 6,
+    "ord": 26,
+    "title": "Test 2 · Part 1 · Q6：two friends talking about a story-writing ",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 505.94,
+    "end_sec": 540.66,
+    "duration_sec": 35,
+    "transcript": "Boy: Are you going to enter that competition our teacher told us about? I think you should. You're great at writing short stories.\nGirl: Thanks, but you have to write about a wild animal. I don't know much about animals and haven't a clue what I could write about.\nBoy: I could help you. You could make up a great story about an elephant, for example. I did a project on them last year and could give you some background information. I'd want to have part of the prize, of course!\nGirl: Well, it's a trip to London Zoo for four so you could come with me and my parents.\nBoy: Great! Let's get started!",
+    "answer_spans": [
+      "I'd want to have part of the prize, of course!"
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（share the prize if one of them wins it.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q6",
+        "qnum": 6,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a story-writing competition. They agree that they will",
+        "options": [
+          "A. each write a story and go in for it.",
+          "B. share the prize if one of them wins it.",
+          "C. visit a zoo together to get ideas for it."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：share the prize if one of them wins it.。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q7",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 7,
+    "ord": 27,
+    "title": "Test 2 · Part 1 · Q7：a radio announcement about an event",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 591.16,
+    "end_sec": 632.72,
+    "duration_sec": 42,
+    "transcript": "Woman: Scientists studying wildlife are keen to find out more about the creatures that you generally find living in city gardens and are asking for your help. If you see or hear any birds or animals in your backyard, please get in touch. Last year over a hundred thousand people took part in our similar survey and it's hoped even more will participate this time. The survey's important because it helps us know which types of creature are doing well and which are in decline. If you're willing to get involved, then log on to the Nature Count website at www.naturecount.com. We'll give the address again later in the programme.",
+    "answer_spans": [
+      "Woman: Scientists studying wildlife are keen to find out more about the creatures that you generally find living in city gardens and are asking for your help."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（to find out about trends in animal numbers）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q7",
+        "qnum": 7,
+        "type": "mcq3",
+        "stem": "You hear a radio announcement about an event. What is the aim of the event?",
+        "options": [
+          "A. to encourage young people to get involved in science",
+          "B. to raise city residents' awareness of unusual wildlife",
+          "C. to find out about trends in animal numbers"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：to find out about trends in animal numbers。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p1_q8",
+    "test_id": 2,
+    "part": 1,
+    "clip_no": 8,
+    "ord": 28,
+    "title": "Test 2 · Part 1 · Q8：a review of a computer game on the radio",
+    "source_audio": "2/listening_p1.m4a",
+    "start_sec": 690.06,
+    "end_sec": 723.77,
+    "duration_sec": 34,
+    "transcript": "Man: A game that's been popular for some time in the US has just had its first release here. Alien Attack starts you off protecting a small mountain village from attack by aliens but you soon find you're actually living in a dream world. Your adventures then start to cross over from one world to the other as your actions in one affect what happens in the other. It can be tricky to figure out what on earth's going on at some points but, if you're a fan of adventure games, you'll probably love this one. It's not a good choice for people new to games like this, however.",
+    "answer_spans": [
+      "It's not a good choice for people new to games like this, however."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（Itis only suitable for people experienced in this type of game.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q8",
+        "qnum": 8,
+        "type": "mcq3",
+        "stem": "You hear a review of a computer game on the radio. What does the reviewer think of the game?",
+        "options": [
+          "A. Itis surprisingly different from other adventure games.",
+          "B. It is likely to have a very broad appeal to computer gamers.",
+          "C. Itis only suitable for people experienced in this type of game."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：Itis only suitable for people experienced in this type of game.。"
+      }
+    ]
+  },
+  {
+    "id": "t2_p2_c1",
+    "test_id": 2,
+    "part": 2,
+    "clip_no": 1,
+    "ord": 29,
+    "title": "Test 2 · Part 2 · 片段 1（Q9-11）：The History of Chocolate（巧克力的历史）",
+    "source_audio": "2/listening_p2.m4a",
+    "start_sec": 68.42,
+    "end_sec": 135.71,
+    "duration_sec": 67,
+    "transcript": "Kate: My presentation today is about chocolate. When our teacher said we could do a history project on any food we liked, I knew straight away what I'd choose, because chocolate's my absolute favourite. So where does the story of chocolate begin? More than fifteen hundred years ago, seed pods from the cocoa tree were being used to make chocolate by people in Central America. I discovered that the Mayan civilization in Mexico were the first people to realise that cocoa beans are absolutely delicious. They made a chocolate drink, which was sweetened with honey, but which, incredibly, also contained chilli peppers - can you imagine that? To begin with, the cocoa pods were collected from wild trees in the rainforest, but soon chocolate became so popular that people started cultivating them. This was in gardens, however, rather than in fields on farms.",
+    "answer_spans": [
+      "They made a chocolate drink, which was sweetened with honey, but which, incredibly, also contained chilli peppers - can you imagine that?",
+      "This was in gardens, however, rather than in fields on farms."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q9",
+        "qnum": 9,
+        "type": "gapFill",
+        "stem": "Hundreds of years ago, people known as the Mayans added hot … to cocoa beans to make the first chocolate drink. (_____)",
+        "options": [],
+        "hints": [],
+        "answer": "honey",
+        "explain": "参考答案：honey"
+      },
+      {
+        "id": "q10",
+        "qnum": 10,
+        "type": "gapFill",
+        "stem": "Kate explains that ancient Mayan people started growing cocoa trees in (_____) as chocolate became popular in their culture.",
+        "options": [],
+        "hints": [],
+        "answer": "gardens",
+        "explain": "参考答案：gardens"
+      },
+      {
+        "id": "q11",
+        "qnum": 11,
+        "type": "gapFill",
+        "stem": "The Aztecs used cocoa beans rather than (_____) to settle their debts.",
+        "options": [],
+        "hints": [],
+        "answer": "gold",
+        "explain": "参考答案：gold"
+      }
+    ]
+  },
+  {
+    "id": "t2_p2_c2",
+    "test_id": 2,
+    "part": 2,
+    "clip_no": 2,
+    "ord": 30,
+    "title": "Test 2 · Part 2 · 片段 2（Q12-15）：The History of Chocolate（巧克力的历史）",
+    "source_audio": "2/listening_p2.m4a",
+    "start_sec": 135.71,
+    "end_sec": 227.51,
+    "duration_sec": 92,
+    "transcript": "This, of course, made it much easier for people to get hold of chocolate and its consumption became widespread. Another civilization, the Aztecs, learnt from their Mayan neighbours how delicious chocolate was as a drink and they eventually valued it so highly that the beans were accepted as a way of paying taxes, even though gold was widely available. Cocoa didn't make its way to Europe until the fifteenth century. Spanish explorers in the Americas took it home with them along with the potato, but it is thought that the tomato was taken over to Europe even earlier than this. Chocolate became fashionable in Europe in the seventeenth century and people used to meet in chocolate houses to chat and drink chocolate - a bit like the way people meet in cafés today. They drank their chocolate from a special dish with two handles and it was because of this that the saucer first made its appearance - it kept the chocolate from dripping onto people's clothes. In seventeen ninety-five, J. Fry and Sons, an English company, started to use steam power to grind cocoa beans by machine for the first time. This was a great step forward as up until then, cocoa beans had been ground by hand on hard surfaces such as stone. Then, in eighteen twenty-eight, a Dutchman invented a chocolate press, a machine which made it possible to produce solid chocolate as well as cocoa powder.",
+    "answer_spans": [
+      "Spanish explorers in the Americas took it home with them along with the potato, but it is thought that the tomato was taken over to Europe even earlier than this.",
+      "They drank their chocolate from a special dish with two handles and it was because of this that the saucer first made its appearance - it kept the chocolate from dripping onto people's clothes.",
+      "Fry and Sons, an English company, started to use steam power to grind cocoa beans by machine for the first time.",
+      "Then, in eighteen twenty-eight, a Dutchman invented a chocolate press, a machine which made it possible to produce solid chocolate as well as cocoa powder."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q12",
+        "qnum": 12,
+        "type": "gapFill",
+        "stem": "Kate mentions that Spanish explorers brought the (_____) to Europe before the cocoa bean.",
+        "options": [],
+        "hints": [],
+        "answer": "tomato",
+        "explain": "参考答案：tomato"
+      },
+      {
+        "id": "q13",
+        "qnum": 13,
+        "type": "gapFill",
+        "stem": "In the 17th century, the (_____) was introduced to protect people's clothes when they drank chocolate.",
+        "options": [],
+        "hints": [],
+        "answer": "saucer",
+        "explain": "参考答案：saucer"
+      },
+      {
+        "id": "q14",
+        "qnum": 14,
+        "type": "gapFill",
+        "stem": "Fry and Sons invented a machine driven by (_____) which was used to grind the cocoa beans.",
+        "options": [],
+        "hints": [],
+        "answer": "steam (power)",
+        "explain": "参考答案：steam (power)"
+      },
+      {
+        "id": "q15",
+        "qnum": 15,
+        "type": "gapFill",
+        "stem": "A special machine for making solid chocolate called a (_____) was developed in 1828.",
+        "options": [],
+        "hints": [],
+        "answer": "(chocolate) press",
+        "explain": "参考答案：(chocolate) press"
+      }
+    ]
+  },
+  {
+    "id": "t2_p2_c3",
+    "test_id": 2,
+    "part": 2,
+    "clip_no": 3,
+    "ord": 31,
+    "title": "Test 2 · Part 2 · 片段 3（Q16-18）：The History of Chocolate（巧克力的历史）",
+    "source_audio": "2/listening_p2.m4a",
+    "start_sec": 227.51,
+    "end_sec": 296.41,
+    "duration_sec": 69,
+    "transcript": "This had a huge impact on the way chocolate was consumed, as people began to eat chocolate as well as just drinking it. The significance of his invention was quickly understood and the first ever bars of chocolate were manufactured in a factory in England in eighteen forty- seven. Solid chocolate rapidly gained in popularity and boxes of chocolates became a favourite form of gift on birthdays, for example. People had already begun to experiment by adding different things to chocolate such as sugar, eggs and spices but with the addition of milk, a Swiss man, Daniel Peter, was able to produce, in eighteen seventy-five, chocolate which was similar to what we would recognise as chocolate today. The good news for chocolate eaters today is that it's not only delicious but it can also be good for you. Scientific studies have proved that chocolate has a positive effect on your mood. Some researchers also think that eating a little bit of dark chocolate every day can lower your blood pressure, but the results aren't conclusive. So what I'd like to do now is move on to talk about how chocolate is made today and the most interesting thing ...",
+    "answer_spans": [
+      "The significance of his invention was quickly understood and the first ever bars of chocolate were manufactured in a factory in England in eighteen forty- seven.",
+      "People had already begun to experiment by adding different things to chocolate such as sugar, eggs and spices but with the addition of milk, a Swiss man, Daniel Peter, was able to produce, in eighteen seventy-five, chocolate which was similar to what we would recognise as chocolate today."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q16",
+        "qnum": 16,
+        "type": "gapFill",
+        "stem": "In 1847, chocolate (_____) began to be produced by an English company.",
+        "options": [],
+        "hints": [],
+        "answer": "bars",
+        "explain": "参考答案：bars"
+      },
+      {
+        "id": "q17",
+        "qnum": 17,
+        "type": "gapFill",
+        "stem": "(_____) th century, the 13 was introduced to protect people's clothes when they drank chocolate.",
+        "options": [],
+        "hints": [],
+        "answer": "milk",
+        "explain": "参考答案：milk"
+      },
+      {
+        "id": "q18",
+        "qnum": 18,
+        "type": "gapFill",
+        "stem": "Recent research shows that chocolate can improve people's (_____) •",
+        "options": [],
+        "hints": [],
+        "answer": "mood(s)",
+        "explain": "参考答案：mood(s)"
+      }
+    ]
+  },
+  {
+    "id": "t2_p3_s1",
+    "test_id": 2,
+    "part": 3,
+    "clip_no": 1,
+    "ord": 32,
+    "title": "Test 2 · Part 3 · Speaker 1（a family day out at an activity centre）",
+    "source_audio": "2/listening_p3.m4a",
+    "start_sec": 64.69,
+    "end_sec": 105.31,
+    "duration_sec": 41,
+    "transcript": "Speaker 1: Me and my brother have just spent a day at a dry ski slope with our dad. He's really good so sadly he went off on his own after he'd fixed us up with hired boots and skis. Then, we had our first lesson. In a group of six, we learnt all about walking, sliding, controlling speed and safety. It was a bit tough but we'd both like to keep going till we can do it properly. In fact, Mum's promised to get us our own boots and skis if we stick with it - we can go and have a holiday where there's proper snow. That'd be so brilliant.",
+    "answer_spans": [
+      "He's really good so sadly he went off on his own after he'd fixed us up with hired boots and skis."
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 B（I've been given a good reason to go back regularly.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q19",
+        "qnum": 19,
+        "type": "mcq4",
+        "stem": "Speaker 1 is talking about a family day out at an activity centre. Which opinion does the speaker express?",
+        "options": [
+          "A. I bought something useful at the shop.",
+          "B. I've been given a good reason to go back regularly.",
+          "C. I enjoy the idea of being independent of my parents.",
+          "D. I didn't need to take advantage of the help that was available."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：I've been given a good reason to go back regularly."
+      }
+    ]
+  },
+  {
+    "id": "t2_p3_s2",
+    "test_id": 2,
+    "part": 3,
+    "clip_no": 2,
+    "ord": 33,
+    "title": "Test 2 · Part 3 · Speaker 2（a family day out at an activity centre）",
+    "source_audio": "2/listening_p3.m4a",
+    "start_sec": 107.09,
+    "end_sec": 137.05,
+    "duration_sec": 30,
+    "transcript": "Speaker 2: My mum found out about this climbing centre by chance and thought it'd be a fun thing for me to try with a friend. Before you go on the climbing wall, you have to learn some basic techniques and study the safety rules. As long as you're over twelve, though, you can go unaccompanied by a grown-up, which suited me fine actually. There was a shop selling all sorts of climbing gear and equipment for other sports too so my folks had somewhere to hang out. I hope to go again one day 'cause I'm keen to learn all sorts of climbing techniques.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 A（I enjoy the idea of being independent of my parents.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q20",
+        "qnum": 20,
+        "type": "mcq4",
+        "stem": "Speaker 2 is talking about a family day out at an activity centre. Which opinion does the speaker express?",
+        "options": [
+          "A. I enjoy the idea of being independent of my parents.",
+          "B. I didn't need to take advantage of the help that was available.",
+          "C. I was able to practise a skill I've been learning elsewhere.",
+          "D. I didn't manage to do everything I wanted to do."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：I enjoy the idea of being independent of my parents."
+      }
+    ]
+  },
+  {
+    "id": "t2_p3_s3",
+    "test_id": 2,
+    "part": 3,
+    "clip_no": 3,
+    "ord": 34,
+    "title": "Test 2 · Part 3 · Speaker 3（a family day out at an activity centre）",
+    "source_audio": "2/listening_p3.m4a",
+    "start_sec": 138.88,
+    "end_sec": 175.98,
+    "duration_sec": 37,
+    "transcript": "Speaker 3: My parents took me and two friendsto a fantastic outdoor activity park last weekend. It was a huge place with lots of amazing things to do. Like, quad bikes you could hire, boats you could row, a sort of rope path you could walk on through the treetops, an area for observing birds. We only saw and did about half of the things there, which was a bit disappointing so I hope we can go back soon. Mum and Dad did some of the activities with us - like we all went out in a boat together, but mostly they just sat and drank coffee while we did stuff. Ipause|",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 B（I didn't manage to do everything I wanted to do.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q21",
+        "qnum": 21,
+        "type": "mcq4",
+        "stem": "Speaker 3 is talking about a family day out at an activity centre. Which opinion does the speaker express?",
+        "options": [
+          "A. I was able to practise a skill I've been learning elsewhere.",
+          "B. I didn't manage to do everything I wanted to do.",
+          "C. I'd be keen to find out more about the place.",
+          "D. I'd like to do the same activity somewhere nearer home."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：I didn't manage to do everything I wanted to do."
+      }
+    ]
+  },
+  {
+    "id": "t2_p3_s4",
+    "test_id": 2,
+    "part": 3,
+    "clip_no": 4,
+    "ord": 35,
+    "title": "Test 2 · Part 3 · Speaker 4（a family day out at an activity centre）",
+    "source_audio": "2/listening_p3.m4a",
+    "start_sec": 177.8,
+    "end_sec": 211.73,
+    "duration_sec": 34,
+    "transcript": "Speaker 4: Last Saturday I got taken to a pottery studio. First we chose a plain piece of pottery - like a vase or bowl or whatever - and you had to decorate it - you could like paint it any way you liked. I did a mug and painted a heavy metal slogan on it. There were like staff around who could come to the rescue if you really messed up, but I managed on my own. When we'd finished, the stuff had to go in a sort of oven and we're going back next weekend to pick it up. I can't wait to see how it's turned out!",
+    "answer_spans": [
+      "Speaker 4: Last Saturday I got taken to a pottery studio."
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 C（I didn't need to take advantage of the help that was available.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q22",
+        "qnum": 22,
+        "type": "mcq4",
+        "stem": "Speaker 4 is talking about a family day out at an activity centre. Which opinion does the speaker express?",
+        "options": [
+          "A. I bought something useful at the shop.",
+          "B. I've been given a good reason to go back regularly.",
+          "C. I didn't need to take advantage of the help that was available.",
+          "D. I'd like to do the same activity somewhere nearer home."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：I didn't need to take advantage of the help that was available."
+      }
+    ]
+  },
+  {
+    "id": "t2_p3_s5",
+    "test_id": 2,
+    "part": 3,
+    "clip_no": 5,
+    "ord": 36,
+    "title": "Test 2 · Part 3 · Speaker 5（a family day out at an activity centre）",
+    "source_audio": "2/listening_p3.m4a",
+    "start_sec": 213.51,
+    "end_sec": 255.91,
+    "duration_sec": 42,
+    "transcript": "Speaker 5: Last weekend, my parents took me and two friends to this activity centre based around a strange underground cave. We went down really steep, long winding passages - the walls all decorated with shells, made into pretty patterns like mosaics. Dad told us that the place had been discovered by accident around a hundred and seventy years ago when a local farmer was digging out a pond, but that it's probably over five hundred years old. Nobody really knows who made it or what it was used for. I'd love to solve the mystery myself one day. Mum bought us some postcards in the souvenir shop, but we didn't bother going round the other stuff there.",
+    "answer_spans": [
+      "Dad told us that the place had been discovered by accident around a hundred and seventy years ago when a local farmer was digging out a pond, but that it's probably over five hundred years old."
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（I'd be keen to find out more about the place.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q23",
+        "qnum": 23,
+        "type": "mcq4",
+        "stem": "Speaker 5 is talking about a family day out at an activity centre. Which opinion does the speaker express?",
+        "options": [
+          "A. I've been given a good reason to go back regularly.",
+          "B. I enjoy the idea of being independent of my parents.",
+          "C. I didn't need to take advantage of the help that was available.",
+          "D. I'd be keen to find out more about the place."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：I'd be keen to find out more about the place."
+      }
+    ]
+  },
+  {
+    "id": "t2_p4_c1",
+    "test_id": 2,
+    "part": 4,
+    "clip_no": 1,
+    "ord": 37,
+    "title": "Test 2 · Part 4 · 片段 1（Q24-25）：歌手访谈与巡演经历",
+    "source_audio": "2/listening_p4.m4a",
+    "start_sec": 83.51,
+    "end_sec": 148.47,
+    "duration_sec": 65,
+    "transcript": "Interviewer: Today I'm talking to Poppy Wallace, lead singer with GirlSong, the popular girl band. Poppy, GirlSong has been one of this year's most dramatic success stories. It must've been an exciting time for you.\nPoppy: Absolutely. It's been amazing. We've been so lucky. We've had to do a lot of work over the past year, of course, and we only got together just before that. Everyone we met in the music business was always really excited about our sound and said we'd make it big, but none of us thought our time would come so soon. It's great that it has!\nInterviewer: I'm sure. You've just completed your first international tour. How was that?\nPoppy: It was great! We'd done a couple of short tours in this country so we were already reasonably confident in front of large audiences. But it was exciting to make new fans all over the world. It was just a pity we were moving on all the time and couldn't really get to know people. Next time, we'll try to build in more opportunities for contact with our fan base. As a band, we've got even closer to each other than we were before - which is brilliant! I know that sometimes things can become quite tense within groups on tour. I'm glad that didn't happen to us.",
+    "answer_spans": [
+      "I'm glad that didn't happen to us.",
+      "Interviewer: Today I'm talking to Poppy Wallace, lead singer with GirlSong, the popular girl band."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q24",
+        "qnum": 24,
+        "type": "mcq3",
+        "stem": "What does Poppy say about the band's success this year?",
+        "options": [
+          "A. The girls didn't expect it to happen so quickly.",
+          "B. The girls haven't had enough time to appreciate it.",
+          "C. The girls recognise that it was the result of years of hard work."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：The girls didn't expect it to happen so quickly."
+      },
+      {
+        "id": "q25",
+        "qnum": 25,
+        "type": "mcq3",
+        "stem": "How does Poppy feel about GirlSong's recent tour?",
+        "options": [
+          "A. glad to have spent time with the fans",
+          "B. pleased that it's made them more confident performers",
+          "C. happy with the way relationships within the band have developed"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：happy with the way relationships within the band have developed"
+      }
+    ]
+  },
+  {
+    "id": "t2_p4_c2",
+    "test_id": 2,
+    "part": 4,
+    "clip_no": 2,
+    "ord": 38,
+    "title": "Test 2 · Part 4 · 片段 2（Q26-27）：歌手访谈与巡演经历",
+    "source_audio": "2/listening_p4.m4a",
+    "start_sec": 148.47,
+    "end_sec": 202.7,
+    "duration_sec": 54,
+    "transcript": "Interviewer: You were joined on tour by Leo, a singer who's been around for over ten years now. How did that come about?\nPoppy: Well, we were doing some recording at the studios near here and at the end of the first day our agent told us he'd just seen Leo walking down the stairs. We joked about how good it would be to work together, never dreaming it'd actually happen. Next day, there was a message for us. The studio manager had asked Leo to listen to one of the tracks we'd recorded. He loved it and wanted to try doing something together. It really was a dream come true!\nInterviewer: And you're going to be working with Leo again. Are you looking forward to it?\nPoppy: Well, of course it'll be a great opportunity to record an album with him. I can't deny that. The thought of all those people pointing cameras at us everywhere we go, though, is quite scary really. I mean we're always having to write songs to deadlines and rehearse for long hours so we're used to that sort of stress.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q26",
+        "qnum": 26,
+        "type": "mcq3",
+        "stem": "How did GirlSong come to work with the singer called Leo?",
+        "options": [
+          "A. Their agent contacted him about it.",
+          "B. He suggested it after hearing their music.",
+          "C. They met him by chance at a recording studio."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：He suggested it after hearing their music."
+      },
+      {
+        "id": "q27",
+        "qnum": 27,
+        "type": "mcq3",
+        "stem": "What is Poppy's attitude to working with Leo again?",
+        "options": [
+          "A. She's alarmed about the attention they will get.",
+          "B. She's excited about the opportunity to perform with him.",
+          "C. She's concerned about the pressure involved."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：She's alarmed about the attention they will get."
+      }
+    ]
+  },
+  {
+    "id": "t2_p4_c3",
+    "test_id": 2,
+    "part": 4,
+    "clip_no": 3,
+    "ord": 39,
+    "title": "Test 2 · Part 4 · 片段 3（Q28-29）：歌手访谈与巡演经历",
+    "source_audio": "2/listening_p4.m4a",
+    "start_sec": 202.7,
+    "end_sec": 254.03,
+    "duration_sec": 51,
+    "transcript": "Interviewer: When you're on an international tour, do you have time to enjoy yourselves?\nPoppy: Up to a point. We play in some amazing places and I'd love to spend some time sightseeing - we rarely get the opportunity unfortunately. But I always find out how to say the basic things to people without using English and that's great fun. And before going anywhere, we try to find out a bit more about the folk music of the area and even watch other singers perform for a change.\nInterviewer: Right. You come from Barbados. Do you often get back there? Well, though my family comes from Barbados, I was actually born in London -\nPoppy: but I've always spent all of my holidays there because I've got lots of relatives on the island. The beaches are popular places for hanging out with friends. They're quite crowded though so sitting around strumming guitars with my mates in my uncle's garden - that's what does it for me! And then there's the food, that's pretty good too, of course.",
+    "answer_spans": [
+      "And before going anywhere, we try to find out a bit more about the folk music of the area and even watch other singers perform for a change."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q28",
+        "qnum": 28,
+        "type": "mcq3",
+        "stem": "On international tours, Poppy likes to",
+        "options": [
+          "A. make time for seeing the local sights.",
+          "B. try singing local folk songs.",
+          "C. learn simple phrases in the local language."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：learn simple phrases in the local language."
+      },
+      {
+        "id": "q29",
+        "qnum": 29,
+        "type": "mcq3",
+        "stem": "What does Poppy enjoy most when she visits Barbados?",
+        "options": [
+          "A. eating the island's food",
+          "B. playing music with friends",
+          "C. relaxing on the beach"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：playing music with friends"
+      }
+    ]
+  },
+  {
+    "id": "t2_p4_c4",
+    "test_id": 2,
+    "part": 4,
+    "clip_no": 4,
+    "ord": 40,
+    "title": "Test 2 · Part 4 · 片段 4（Q30）：歌手访谈与巡演经历",
+    "source_audio": "2/listening_p4.m4a",
+    "start_sec": 254.03,
+    "end_sec": 289.12,
+    "duration_sec": 35,
+    "transcript": "Interviewer: As a young kid who was your special musical hero?\nPoppy: 1 certainly had heroes but it was only when I got a bit older that I became a big fan of a local singer because I could really relate to her songs. When I was a kid, my idol was a girl from my favourite series of cartoon films. She had lots of adventures and I'm afraid I used to admire the way she'd ignore what her teacher told her to do in class. The only lessons I liked were geography and I did have a wonderful teacher - I appreciate that now - though I didn't realise it at the time.\nInterviewer: Sure. And how about the ...",
+    "answer_spans": [
+      "When I was a kid, my idol was a girl from my favourite series of cartoon films."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q30",
+        "qnum": 30,
+        "type": "mcq3",
+        "stem": "Who did Poppy admire most as a child?",
+        "options": [
+          "A. a singer whose songs she identified with",
+          "B. a teacher whose lessons inspired her",
+          "C. a film character whose behaviour appealed to her"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：a film character whose behaviour appealed to her"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q1",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 1,
+    "ord": 41,
+    "title": "Test 3 · Part 1 · Q1：a girl who is going to live in another cou",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 100.1,
+    "end_sec": 134.08,
+    "duration_sec": 34,
+    "transcript": "Boy: Are you excited about your family moving to live in the USA for two years?\nGirl: In a way. It sounds an interesting place. It'll be weird going to a new school and I'm going to miss my friends. But you'll soon meet new ones and feel at home, I'm sure.\nBoy:\nGirl: I know that, but we must keep in touch.\nBoy: Yes, at least we can do that on our laptops and even see each other as we chat.\nGirl: True, but there's going to be a big time difference. I'll be getting up just as you go to bed, I think.\nBoy: Oh, I hadn't thought of that. What a pain!",
+    "answer_spans": [
+      "It'll be weird going to a new school and I'm going to miss my friends."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（easy to make new friends.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q1",
+        "qnum": 1,
+        "type": "mcq3",
+        "stem": "You hear a girl who is going to live in another country talking to a friend. They agree that it will be",
+        "options": [
+          "A. exciting to live in a new place.",
+          "B. easy to make new friends.",
+          "C. simple to keep in touch."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：easy to make new friends.。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q2",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 2,
+    "ord": 42,
+    "title": "Test 3 · Part 1 · Q2：part of a science programme about a planne",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 186.44,
+    "end_sec": 244.98,
+    "duration_sec": 59,
+    "transcript": "Two. You hear part of a science programme about a planned space mission to the moons of Jupiter. Did you know many planets have their own moons? Well, plans are being made for a space mission to explore four moons of the planet Jupiter. It's hoped that it will launch in twenty twenty-two and the journey there will take eight years. Some interesting features make these moons well worth visiting. Three of the moons are thought to have oceans underneath their surfaces so it's possible there could be some form of life there. One, known as Ganymede, is the only moon in the solar system to have its own magnetic field. Another, called lo, is the most volcanically active body known to us, shooting material an amazing three hundred kilometres above its surface. #≥œ⅔®#ñKЕТ/PЕТ/FСEżЭ*‡,‡ЭāЗžNb0ä1 :İq-kpf",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（Something could be living there.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q2",
+        "qnum": 2,
+        "type": "mcq3",
+        "stem": "You hear part of a science programme about a planned space mission to the moons of Jupiter. Why does the presenter regard them as a good place to explore?",
+        "options": [
+          "A. Something could be living there.",
+          "B. There's a lot of volcanic activity there.",
+          "C. It will show how far it's possible to travel."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：Something could be living there.。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q3",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 3,
+    "ord": 43,
+    "title": "Test 3 · Part 1 · Q3：a girl telling her father about a writer w",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 321.02,
+    "end_sec": 353.81,
+    "duration_sec": 33,
+    "transcript": "Man: How was school today, Gemma? Gemma: Great, thanks. A writer came to talk to us about his work.\nMan: Oh. What was his name? Gemma: I can't remember actually, Peter somebody ... But I knew he'd written over a hundred books and I actually want to read some of them now. He said he lives on an island in the middle of nowhere and that's where he gets all his ideas. There are some ancient ruins there and sometimes when he's wandering alone, he really feels the past coming to life. Anyway, he was there at the end signing his books so I was hoping to say hello. The queue was too long though. That was a pity.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（She was interested to learn about what inspires him.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q3",
+        "qnum": 3,
+        "type": "mcq3",
+        "stem": "You hear a girl telling her father about a writer who visited her school. What did she think about the writer?",
+        "options": [
+          "A. She was pleased to meet him because she enjoys his books.",
+          "B. She was surprised to find out how many books he's written.",
+          "C. She was interested to learn about what inspires him."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：She was interested to learn about what inspires him.。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q4",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 4,
+    "ord": 44,
+    "title": "Test 3 · Part 1 · Q4：part of an interview with a girl who is ta",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 404.0,
+    "end_sec": 443.06,
+    "duration_sec": 39,
+    "transcript": "Interviewer:Emma, I hear something exciting happened to you. Emma: Yes, I live near a village in the mountains and last week I saw some wolves near my home. To get to school, it's a fifteen-minute walk through a small wood and I saw this wolf crossing my path about fifty metres away. It stopped and looked directly at me. I wasn't actually all that frightened. I took a photo with my phone just as it was walking away. Then, another day, I saw a much bigger one. I was glad it was on the other side of the river. I didn't have my phone with me then so that was a bit disappointing, but it was amazing to see another one in the same area.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（sorry that she was unable to photograph it）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q4",
+        "qnum": 4,
+        "type": "mcq3",
+        "stem": "You hear part of an interview with a girl who is talking about some wolves she saw. How did the girl feel when she saw the second wolf?",
+        "options": [
+          "A. less afraid than she would have expected",
+          "B. sorry that she was unable to photograph it",
+          "C. grateful that she lives in such an exciting place"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：sorry that she was unable to photograph it。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q5",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 5,
+    "ord": 45,
+    "title": "Test 3 · Part 1 · Q5：a young racing driver talking on the radio",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 498.29,
+    "end_sec": 535.19,
+    "duration_sec": 37,
+    "transcript": "Man: I first got into motor sports when I was ten years old. I started karting and loved it but it's taken me years of hard work to get where I am now. It's really exciting to be racing in the World Series. I've already had one podium place, coming second in the first race of the new drivers' championship. You have tobe fit to be a racing driver. The G-force that goes through your body is immense. We train three hours a day six days a week. To be among the winners in a race is a fantastic feeling. The only thing I dislike about racing is not winning.",
+    "answer_spans": [
+      "It's really exciting to be racing in the World Series."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（to inform listeners about his own background in racing）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q5",
+        "qnum": 5,
+        "type": "mcq3",
+        "stem": "You hear a young racing driver talking on the radio. What is the speaker's main purpose?",
+        "options": [
+          "A. to outline the advantages and disadvantages of his sport",
+          "B. to explain what it takes to be a successful racing driver",
+          "C. to inform listeners about his own background in racing"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：to inform listeners about his own background in racing。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q6",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 6,
+    "ord": 46,
+    "title": "Test 3 · Part 1 · Q6：a boy talking about a football competition",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 589.26,
+    "end_sec": 618.36,
+    "duration_sec": 29,
+    "transcript": "Boy: After winning three rounds of the football competition, our team made it to the finals. Although we were quite nervous, we handled the pressure well. We got a lot of support from our teachers, chased every ball down, and we were worn out by the end. We were at a bit of a disadvantage though, as we were some of the youngest ones there, but that didn't put us of! Some people in the team thought we could have done better but we gave it our best effort. We eventually came ninth but even though we didn't come near to winning, we were proud to represent our school.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（enthusiastic at getting so far）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q6",
+        "qnum": 6,
+        "type": "mcq3",
+        "stem": "You overhear a boy talking about a football competition he has been in. How does he feel?",
+        "options": [
+          "A. exhausted because of the pressure",
+          "B. enthusiastic at getting so far",
+          "C. upset because his team didn't win"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：enthusiastic at getting so far。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q7",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 7,
+    "ord": 47,
+    "title": "Test 3 · Part 1 · Q7：a girl talking about a club she has recent",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 665.24,
+    "end_sec": 704.41,
+    "duration_sec": 39,
+    "transcript": "Girl: The club runs for two and a half hours on a Saturday morning. I've been going for a couple of months now and I get plenty of help. We create dishes from scratch and prepare everything from cakes and puddings to two-course meals. I can't do all that yet, of course! But the chef running it makes sure that we're all involved with the whole process from the initial preparation of ingredients right through to clearing away afterwards. That's something I'm not really too keen on! There are also speakers who come to talk to us about things like the importance of eating a healthy, well-balanced diet. So on the whole, it's good!",
+    "answer_spans": [
+      "We create dishes from scratch and prepare everything from cakes and puddings to two-course meals."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（She doesn't enjoy everything about it.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q7",
+        "qnum": 7,
+        "type": "mcq3",
+        "stem": "You overhear a girl talking about a club she has recently started going to. What does she say about it?",
+        "options": [
+          "A. It's not what she expected.",
+          "B. She doesn't enjoy everything about it.",
+          "C. She has learnt a lot since joining."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：She doesn't enjoy everything about it.。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p1_q8",
+    "test_id": 3,
+    "part": 1,
+    "clip_no": 8,
+    "ord": 48,
+    "title": "Test 3 · Part 1 · Q8：a teacher talking to her class about some ",
+    "source_audio": "3/listening_p1.m4a",
+    "start_sec": 760.86,
+    "end_sec": 801.34,
+    "duration_sec": 40,
+    "transcript": "Woman: I've marked your geography assignments and will give them back to you in a moment. I wanted to just make some general points about them first. On the whole, they were much better than the last pieces of work you did. You've really taken on board the points I made about labelling maps and tables. Most of you also used headings and sub-headings in an effective and appropriate way. Where you do need to improve now is in ensuring you avoid careless spelling and grammar errors. There were too many of these. If you'd just read your work through before printing it off, you'd have picked most of them up.",
+    "answer_spans": [
+      "On the whole, they were much better than the last pieces of work you did."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（check their work carefully）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q8",
+        "qnum": 8,
+        "type": "mcq3",
+        "stem": "You hear a teacher talking to her class about some homework they did. What do the class need to do better in future assignments?",
+        "options": [
+          "A. organise their work clearly",
+          "B. label visuals appropriately",
+          "C. check their work carefully"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：check their work carefully。"
+      }
+    ]
+  },
+  {
+    "id": "t3_p2_c1",
+    "test_id": 3,
+    "part": 2,
+    "clip_no": 1,
+    "ord": 49,
+    "title": "Test 3 · Part 2 · 片段 1（Q9-11）：Whale Watching（观鲸之旅）",
+    "source_audio": "3/listening_p2.m4a",
+    "start_sec": 70.16,
+    "end_sec": 138.76,
+    "duration_sec": 69,
+    "transcript": "Emily: Hello everyone.I want to tell you about an exciting time had during the school holidays. I went on a whale watching trip with my family. We spent two days on a small boat with a local guide, who was called Luka. The boat we went on belonged to Luka's father who's a fisherman. Luka himself is a lecturer at the local university for nine months of the year and a guide only during the summer months. He was an excellent guide because he knew exactly where to find the whales.Ineeded him to point them out to me because when we started seeing them I had real trouble distinguishing a whale from a wave. That takes practice, believe me. Like my dad thought he saw one and it was just a bit of wood floating in the water! There were about ten boats in the harbour near where we were staying and they took tourists on whale watching trips. They were all licensed by the local government and the guides all helped each other.",
+    "answer_spans": [
+      "Luka himself is a lecturer at the local university for nine months of the year and a guide only during the summer months.",
+      "He was an excellent guide because he knew exactly where to find the whales.Ineeded him to point them out to me because when we started seeing them I had real trouble distinguishing a whale from a wave."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q9",
+        "qnum": 9,
+        "type": "gapFill",
+        "stem": "Whale watching The guide on Emily's trip spends most of his time working as a (_____) • At first, Emily found it difficult to tell the difference between a",
+        "options": [],
+        "hints": [],
+        "answer": "lecturer / university lecturer / lecturer at (a/the) university",
+        "explain": "参考答案：lecturer / university lecturer / lecturer at (a/the) university"
+      },
+      {
+        "id": "q10",
+        "qnum": 10,
+        "type": "gapFill",
+        "stem": "At first, Emily found it difficult to tell the difference between a (_____) and a whale.",
+        "options": [],
+        "hints": [],
+        "answer": "wave",
+        "explain": "参考答案：wave"
+      },
+      {
+        "id": "q11",
+        "qnum": 11,
+        "type": "gapFill",
+        "stem": "Emily says that the guides used a (_____) to communicate with each other.",
+        "options": [],
+        "hints": [],
+        "answer": "radio",
+        "explain": "参考答案：radio"
+      }
+    ]
+  },
+  {
+    "id": "t3_p2_c2",
+    "test_id": 3,
+    "part": 2,
+    "clip_no": 2,
+    "ord": 50,
+    "title": "Test 3 · Part 2 · 片段 2（Q12-15）：Whale Watching（观鲸之旅）",
+    "source_audio": "3/listening_p2.m4a",
+    "start_sec": 138.76,
+    "end_sec": 211.19,
+    "duration_sec": 72,
+    "transcript": "So, for example, when one of them found a group of whales out at sea, they'd get on the radio to tell the others their position. A mobile phone just doesn't work offshore and there's no computer on board. Over the two days, Luka gave us so much information that it's difficult to remember it all. For instance, I knew that some whales have a kind of voice and sometimes 'sing' but I was amazed to learn that many whales don't have teeth. And I also found out that there are actually over seventy different species of whale.I thought there were only about six. One unusual fact that I don't think you'll have heard before about whales is that scientists can tell their age quite easily. I thought this would be from their size or from the markings on their skin, whereas actually scientists study the wax in their ears because this has layers that can be counted. I suppose it's a bit like counting the circles in a tree trunk to find out how long the tree's been standing. When I saw my first whale, I noticed its tail was white and patchy, unlike its back, which was a normal dark blue colour. Luka said that lots of different tiny creatures live on the whale and they can make parts of it look white. These creatures include barnacles and sea lice. When I saw one large whale, its shape and the colour of its body reminded me less of a big fish like a shark, for example, and more of a submarine. It was brilliant! Luka tried hard to get as close as possible to the whales and most of the time we were about seventy-five metres away from them.",
+    "answer_spans": [
+      "For instance, I knew that some whales have a kind of voice and sometimes 'sing' but I was amazed to learn that many whales don't have teeth.",
+      "I thought this would be from their size or from the markings on their skin, whereas actually scientists study the wax in their ears because this has layers that can be counted.",
+      "When I saw my first whale, I noticed its tail was white and patchy, unlike its back, which was a normal dark blue colour.",
+      "When I saw one large whale, its shape and the colour of its body reminded me less of a big fish like a shark, for example, and more of a submarine."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q12",
+        "qnum": 12,
+        "type": "gapFill",
+        "stem": "The fact that many whales have no (_____) was one thing that surprised Emily.",
+        "options": [],
+        "hints": [],
+        "answer": "teeth",
+        "explain": "参考答案：teeth"
+      },
+      {
+        "id": "q13",
+        "qnum": 13,
+        "type": "gapFill",
+        "stem": "It's possible to find out the age of a whale by looking at something inside its (_____) Emily thought that the",
+        "options": [],
+        "hints": [],
+        "answer": "ear(s)",
+        "explain": "参考答案：ear(s)"
+      },
+      {
+        "id": "q14",
+        "qnum": 14,
+        "type": "gapFill",
+        "stem": "Emily thought that the (_____) of the first whale she saw was an unusual colour.",
+        "options": [],
+        "hints": [],
+        "answer": "tail",
+        "explain": "参考答案：tail"
+      },
+      {
+        "id": "q15",
+        "qnum": 15,
+        "type": "gapFill",
+        "stem": "Emily says that the large whale she saw was similar to a (_____) in shape.",
+        "options": [],
+        "hints": [],
+        "answer": "submarine",
+        "explain": "参考答案：submarine"
+      }
+    ]
+  },
+  {
+    "id": "t3_p2_c3",
+    "test_id": 3,
+    "part": 2,
+    "clip_no": 3,
+    "ord": 51,
+    "title": "Test 3 · Part 2 · 片段 3（Q16-18）：Whale Watching（观鲸之旅）",
+    "source_audio": "3/listening_p2.m4a",
+    "start_sec": 211.19,
+    "end_sec": 278.93,
+    "duration_sec": 68,
+    "transcript": "We weren't able to go closer than fifty because of regulations that are there for their protection. Anyway, the idea was for our boat to move quickly up behind the whale as it took in oxygen on the surface of the water before diving a hundred metres or so down to the sea bed again. On average, you have about eight to twelve minutes to take your photos before the whale makes its next dive. If you get a chance to go whale watching, you should because it's a fantastic thing to do. My dad took a pair of binoculars with him and my mum had a camera, but what I think you really need is a raincoat. This is because when a whale breathes out, it sprays water everywhere and you can get completely soaked! When we were on the boat, we were hoping to see some dolphins as well because Luka said that sometimes people do manage to spot them. We were unlucky on the two days we went, but we did get to see some eagles flying close to land. That made up for it! So that was what I did in my school holidays. Does anyone have any questions?",
+    "answer_spans": [
+      "My dad took a pair of binoculars with him and my mum had a camera, but what I think you really need is a raincoat.",
+      "We were unlucky on the two days we went, but we did get to see some eagles flying close to land."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q16",
+        "qnum": 16,
+        "type": "gapFill",
+        "stem": "To protect the whales, boats have to stay more than (_____) metres away from them.",
+        "options": [],
+        "hints": [],
+        "answer": "50 / fifty",
+        "explain": "参考答案：50 / fifty"
+      },
+      {
+        "id": "q17",
+        "qnum": 17,
+        "type": "gapFill",
+        "stem": "Emily advises anyone who goes whale watching to take a (_____) with them.",
+        "options": [],
+        "hints": [],
+        "answer": "raincoat / rain(-)coat",
+        "explain": "参考答案：raincoat / rain(-)coat"
+      },
+      {
+        "id": "q18",
+        "qnum": 18,
+        "type": "gapFill",
+        "stem": "Emily and her family were lucky enough to see (_____) near to the coast.",
+        "options": [],
+        "hints": [],
+        "answer": "eagles (flying)",
+        "explain": "参考答案：eagles (flying)"
+      }
+    ]
+  },
+  {
+    "id": "t3_p3_s1",
+    "test_id": 3,
+    "part": 3,
+    "clip_no": 1,
+    "ord": 52,
+    "title": "Test 3 · Part 3 · Speaker 1（a new video game）",
+    "source_audio": "3/listening_p3.m4a",
+    "start_sec": 62.73,
+    "end_sec": 101.81,
+    "duration_sec": 39,
+    "transcript": "Speaker 1: Usually I play video games based on some kind of sport - the ones based on football or motor racing or skateboarding - that sort.of thing. Once me and my friends start playing that kind of game we could keep playing all day. But I've just got a new game I love and it's rather different. It's a kind of adventure game where you have to solve different puzzles and work your way through a range of levels. It's hard to explain without showing it to you, but it's quite simple to play really. And the graphics are amazing. They got me into it actually because I don't usually go for this sort of game.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 B（The special effects were what made me interested in it.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q19",
+        "qnum": 19,
+        "type": "mcq4",
+        "stem": "Speaker 1 is talking about a new video game. Which opinion does the speaker express?",
+        "options": [
+          "A. It's less exciting than a previous version of the same game.",
+          "B. The special effects were what made me interested in it.",
+          "C. The pace of it is rather slow.",
+          "D. It gives players some interesting choices to make."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：The special effects were what made me interested in it."
+      }
+    ]
+  },
+  {
+    "id": "t3_p3_s2",
+    "test_id": 3,
+    "part": 3,
+    "clip_no": 2,
+    "ord": 53,
+    "title": "Test 3 · Part 3 · Speaker 2（a new video game）",
+    "source_audio": "3/listening_p3.m4a",
+    "start_sec": 103.63,
+    "end_sec": 137.61,
+    "duration_sec": 34,
+    "transcript": "Speaker 2: My older brother gave me this game for my birthday. I think he really wanted it for himself 'cause he used to have the earlier version of the same game and loved it. So I guess it's really meant for people a bit older than me - but I'm slowly beginning to enjoy it. You have to pretend you're in charge of a city and make all sorts of decisions about what to do to make it all work efficiently. There's lots of different levels, but I haven't progressed past the second one yet! My brother keeps borrowing it and, needless to say, he's already on level six! Ipause",
+    "answer_spans": [
+      "There's lots of different levels, but I haven't progressed past the second one yet!"
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（It's likely to appeal to a different age group.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q20",
+        "qnum": 20,
+        "type": "mcq4",
+        "stem": "Speaker 2 is talking about a new video game. Which opinion does the speaker express?",
+        "options": [
+          "A. The pace of it is rather slow.",
+          "B. It gives players some interesting choices to make.",
+          "C. At first, it's difficult to understand what you have to do.",
+          "D. It's likely to appeal to a different age group."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：It's likely to appeal to a different age group."
+      }
+    ]
+  },
+  {
+    "id": "t3_p3_s3",
+    "test_id": 3,
+    "part": 3,
+    "clip_no": 3,
+    "ord": 54,
+    "title": "Test 3 · Part 3 · Speaker 3（a new video game）",
+    "source_audio": "3/listening_p3.m4a",
+    "start_sec": 139.41,
+    "end_sec": 170.43,
+    "duration_sec": 31,
+    "transcript": "Speaker 3: A new version of Pets on Bikes has just come out and it's brilliant, just as great as the earlier versions. The graphics are new. They're more sophisticated and they're going to take a bit of getting used to, but it's introduced a lot of new levels. Before you start playing you can choose which pet you want to be. I play it with a mate of mine. We just stick with the choice we made when we first played it. I've never yet managed to beat him but I'm determined not to stop playing until I have. No matter how long it takes!",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（My friend's better at it than I am.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q21",
+        "qnum": 21,
+        "type": "mcq4",
+        "stem": "Speaker 3 is talking about a new video game. Which opinion does the speaker express?",
+        "options": [
+          "A. At first, it's difficult to understand what you have to do.",
+          "B. It's likely to appeal to a different age group.",
+          "C. The later levels introduce some unusual elements.",
+          "D. My friend's better at it than I am."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：My friend's better at it than I am."
+      }
+    ]
+  },
+  {
+    "id": "t3_p3_s4",
+    "test_id": 3,
+    "part": 3,
+    "clip_no": 4,
+    "ord": 55,
+    "title": "Test 3 · Part 3 · Speaker 4（a new video game）",
+    "source_audio": "3/listening_p3.m4a",
+    "start_sec": 172.21,
+    "end_sec": 212.11,
+    "duration_sec": 40,
+    "transcript": "Speaker 4: My parents are always complaining about how much time I spend playing video games. They just can't understand why me and my best friend get so caught up with them. Anyway, I thought this new game might help them see the point 'cause it really is something that people of different ages can get into. You pick a car, then set off on a drive round the world, deciding your route and which mysteries you want to solve along the way. They loved it and spent ages discussing which car to go for and where to head first. I'm just hoping they'il stop all the nagging now.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 C（It gives players some interesting choices to make.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q22",
+        "qnum": 22,
+        "type": "mcq4",
+        "stem": "Speaker 4 is talking about a new video game. Which opinion does the speaker express?",
+        "options": [
+          "A. It's less exciting than a previous version of the same game.",
+          "B. The special effects were what made me interested in it.",
+          "C. It gives players some interesting choices to make.",
+          "D. My friend's better at it than I am."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：It gives players some interesting choices to make."
+      }
+    ]
+  },
+  {
+    "id": "t3_p3_s5",
+    "test_id": 3,
+    "part": 3,
+    "clip_no": 5,
+    "ord": 56,
+    "title": "Test 3 · Part 3 · Speaker 5（a new video game）",
+    "source_audio": "3/listening_p3.m4a",
+    "start_sec": 213.87,
+    "end_sec": 249.52,
+    "duration_sec": 36,
+    "transcript": "Speaker 5: My friend's just lent me the latest version of our favourite football game. It's fun and very exciting to play. But then so are earlier versions. This one's got some interesting new features - once you work out how to operate them - though that's not as straightforward as it should be, in my opinion. The graphics are certainly impressive, but the visual element's not the main thing for me. Anyway, I don't think I'll bother buying this version myselt, l just keep on playing the older game, which I don't think 'll ever get tired of. Especially since I usually manage to beat my friend when we play it!",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（At first, it's difficult to understand what you have to do.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q23",
+        "qnum": 23,
+        "type": "mcq4",
+        "stem": "Speaker 5 is talking about a new video game. Which opinion does the speaker express?",
+        "options": [
+          "A. The special effects were what made me interested in it.",
+          "B. The pace of it is rather slow.",
+          "C. It gives players some interesting choices to make.",
+          "D. At first, it's difficult to understand what you have to do."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：At first, it's difficult to understand what you have to do."
+      }
+    ]
+  },
+  {
+    "id": "t3_p4_c1",
+    "test_id": 3,
+    "part": 4,
+    "clip_no": 1,
+    "ord": 57,
+    "title": "Test 3 · Part 4 · 片段 1（Q24-25）：青年钢琴家 Jack 访谈",
+    "source_audio": "3/listening_p4.m4a",
+    "start_sec": 81.44,
+    "end_sec": 157.56,
+    "duration_sec": 76,
+    "transcript": "Interviewer: Hi there. On today's programme, I'm talking to teenage concert pianist, Jack Herbert. Jack, tell us when and how you first started playing.\nJack: Well, my Gran played quite well - when I was a little kid, I'd drop off to sleep at night to the sound of her playing in the distance. It wasn't long before I was asking to have a go myself. Gran didn't fancy the idea of teaching me so she arranged for me to have lessons with a proper teacher. And wow - was he strict! But she was always there for me - making sure I kept going whenever things got tough and, you know, she'd find me interesting things to play, stuff like that.\nInterviewer: Do you come from a very musical family?\nJack: My older sister's just graduated from music college and she's desperate to find a permanent position in an orchestra. She plays for a local theatre company from time to time, but it doesn't pay the bills so she's taken a job in a music store till she gets sorted out. And my brother's quite a talented guitarist who used to do gigs with a band but he's given it all up. Mum played in a national symphony orchestra before she married Dad. They've always been a great support to me. So I've been lucky really.",
+    "answer_spans": [
+      "And my brother's quite a talented guitarist who used to do gigs with a band but he's given it all up."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q24",
+        "qnum": 24,
+        "type": "mcq3",
+        "stem": "When Jack was a child, his grandmother",
+        "options": [
+          "A. gave him his first lessons on the piano.",
+          "B. sometimes disagreed with his piano teacher.",
+          "C. helped him when he found learning the piano difficult."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：helped him when he found learning the piano difficult."
+      },
+      {
+        "id": "q25",
+        "qnum": 25,
+        "type": "mcq3",
+        "stem": "What does Jack say about other members of his family?",
+        "options": [
+          "A. His brother no longer performs in public.",
+          "B. His parents have both played professionally.",
+          "C. His sister makes her living as a musician."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：His brother no longer performs in public."
+      }
+    ]
+  },
+  {
+    "id": "t3_p4_c2",
+    "test_id": 3,
+    "part": 4,
+    "clip_no": 2,
+    "ord": 58,
+    "title": "Test 3 · Part 4 · 片段 2（Q26-27）：青年钢琴家 Jack 访谈",
+    "source_audio": "3/listening_p4.m4a",
+    "start_sec": 157.56,
+    "end_sec": 219.01,
+    "duration_sec": 61,
+    "transcript": "Interviewer: Now, at the age of twelve, you got a scholarship to the National Music School. What was it like there?\nJack: Well, obviously it was a huge privilege to play with the greatest young musicians in the country, though I didn't really appreciate it at the time. The thing was I didn't feel at home among all those talented people. I thought I'd never be good enough for my teachers there, though I really wanted to do my best. I had to do what were called 'performance platforms' - I'd play on a small stage in the hallway of the college. And the music they'd given me to play always seemed much too challenging. But I can see now that I needed to be pushed so I'm grateful to them.\nInterviewer: Practising must take up a lot of your time.\nJack: It does - practice will always be part of my life, even if there's other stuff I'd rather be doing sometimes because you can't get to the top without putting the hours in. But of course, there's more to being a good concert pianist than just hours of endless practice.",
+    "answer_spans": [
+      "I thought I'd never be good enough for my teachers there, though I really wanted to do my best."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q26",
+        "qnum": 26,
+        "type": "mcq3",
+        "stem": "How did Jack feel during his time at the National Music School?",
+        "options": [
+          "A. pleased to have the opportunity to be there",
+          "B. worried that he wouldn't live up to expectations",
+          "C. frustrated that he couldn't choose which pieces to play"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：worried that he wouldn't live up to expectations"
+      },
+      {
+        "id": "q27",
+        "qnum": 27,
+        "type": "mcq3",
+        "stem": "What is Jack's attitude to practising?",
+        "options": [
+          "A. He doesn't take it as seriously as he used to.",
+          "B. He feels it's essential for good performance.",
+          "C. He wishes he didn't have to do so much of it."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：He feels it's essential for good performance."
+      }
+    ]
+  },
+  {
+    "id": "t3_p4_c3",
+    "test_id": 3,
+    "part": 4,
+    "clip_no": 3,
+    "ord": 59,
+    "title": "Test 3 · Part 4 · 片段 3（Q28-29）：青年钢琴家 Jack 访谈",
+    "source_audio": "3/listening_p4.m4a",
+    "start_sec": 219.01,
+    "end_sec": 279.19,
+    "duration_sec": 60,
+    "transcript": "Interviewer: What's important for you when you're actually performing?\nJack: Well, at school they encourage you to put your stamp on a performance, you know, make it into something personal. But when I'm actually on stage, I forget about all that. And I don't try for perfection either. I just try to get the audience to appreciate the music as much as I do. For me, that's what it's all about.\nInterviewer: And what makes you different from other young pianists?\nJack: I'm not sure. There's loads of very talented young pianists out there and what's exciting is that because we're young, other teenagers are starting to take an interest in what we do. We're definitely seeing more of them coming to concerts. Some young musicians get popular by sort of jazzing up traditional pieces, giving them a modern trendy feel, which I don't actually do. And many of them stick to classical stuff whereas I'm prepared to branch out - there's no type of music I'm not willing to try.",
+    "answer_spans": [
+      "I just try to get the audience to appreciate the music as much as I do."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q28",
+        "qnum": 28,
+        "type": "mcq3",
+        "stem": "When he's performing in a live concert, Jack aims to",
+        "options": [
+          "A. interpret the music in his own way.",
+          "B. share his enjoyment of the music with others.",
+          "C. play the music better than he's ever done before."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：share his enjoyment of the music with others."
+      },
+      {
+        "id": "q29",
+        "qnum": 29,
+        "type": "mcq3",
+        "stem": "Jack thinks that he's different to other pianists of his age because",
+        "options": [
+          "A. he plays a wider range of musical styles.",
+          "B. Be he brings classical music up to date.",
+          "C. he appeals to a young audience."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：he plays a wider range of musical styles."
+      }
+    ]
+  },
+  {
+    "id": "t3_p4_c4",
+    "test_id": 3,
+    "part": 4,
+    "clip_no": 4,
+    "ord": 60,
+    "title": "Test 3 · Part 4 · 片段 4（Q30）：青年钢琴家 Jack 访谈",
+    "source_audio": "3/listening_p4.m4a",
+    "start_sec": 279.19,
+    "end_sec": 308.99,
+    "duration_sec": 30,
+    "transcript": "Interviewer: So Jack, what are your plans for the future?\nJack: Well, for the time being, I'm happy doing what I'm doing. I'm headed for Germany later this month, though, 'cause I'm taking part in an international competition there. I need to go in for more of these if I want to get better known. My teachers have encouraged me to try writing pieces of my own, and I've done a bit of that, but it's pretty obvious that's not where my strengths lie.\nInterviewer: Well, Jack - thanks very much for talking to us today.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q30",
+        "qnum": 30,
+        "type": "mcq3",
+        "stem": "What does Jack plan to do in the future?",
+        "options": [
+          "A. travel more widely",
+          "B. compose more of his own music",
+          "C. enter big music competitions"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：enter big music competitions"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q1",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 1,
+    "ord": 61,
+    "title": "Test 4 · Part 1 · Q1：two friends talking about a lesson they ha",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 80.35,
+    "end_sec": 118.14,
+    "duration_sec": 38,
+    "transcript": "Girl: That was a brilliant science lesson, wasn't it?\nBoy: Yes, but I find it hard to get my head round some of those facts that astronomers have recently discovered. You know, like they think that it's fifty thousand degrees Celsius on that star they're researching. How can that be?\nGirl: I know what you mean. Or like it's a hundred and fifty times bigger than our sun. No wonder scientists are keen to find out more about it.\nBoy: That's right. They want to discover why it's on its own rather than in a cluster of other stars, like they usually are. It's very curious, isn't it?\nGirl: Sure is. I'd love to know the answer.",
+    "answer_spans": [
+      "Boy: Yes, but I find it hard to get my head round some of those facts that astronomers have recently discovered."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（how astronomers are able to research distant stars）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q1",
+        "qnum": 1,
+        "type": "mcq3",
+        "stem": "You overhear two friends talking about a lesson they had at school. What surprised them in the lesson?",
+        "options": [
+          "A. how astronomers are able to research distant stars",
+          "B. the reason for the particular location of a star",
+          "C. the temperature and size of the sun"
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：how astronomers are able to research distant stars。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q2",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 2,
+    "ord": 62,
+    "title": "Test 4 · Part 1 · Q2：two friends talking about buying a card ga",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 173.25,
+    "end_sec": 205.65,
+    "duration_sec": 32,
+    "transcript": "Boy: Shall I get this card game for my sister's birthday?\nGirl: How old is she? Seven?\nBoy: That's right. Do you think it's too old for her?\nGirl: Well, I didn't get it till I was ten, but I played it with my younger brother and he sometimes managed to beat me. It's quite easy once you get the hang of it, though it's hard at first to remember all the rules.\nBoy: So you need a bit of patience? My sister hasn't got any!\nGirl: That could be a problem then. Look, this board game here might be better.\nBoy: Thanks. That's certainly the sort of thing she'd enjoy.",
+    "answer_spans": [
+      "Boy: Shall I get this card game for my sister's birthday?"
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（It doesn't suit his sister's character.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q2",
+        "qnum": 2,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about buying a card game for the boy's sister. What is the girl's opinion of it?",
+        "options": [
+          "A. It doesn't suit his sister's character.",
+          "B. It's not appropriate for someone of his sister's age.",
+          "C. It's a game that's better for boys than girls."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：It doesn't suit his sister's character.。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q3",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 3,
+    "ord": 63,
+    "title": "Test 4 · Part 1 · Q3：part of an interview on the radio with a w",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 255.65,
+    "end_sec": 290.81,
+    "duration_sec": 35,
+    "transcript": "Interviewer: Do you think films and TV have made storybooks less important for children today? Writer: I don't think anything will ever replace books. They're the most intimate form of entertainment'cause they make strange worlds and characters come alive for you. You can experience everything in your own way - thrills, fear, sadness - and you feel as if you're part of the story yourself. Films are, somehow, much more of a shared experience. You see and feel exactly what everyone else sees and feels. I'm not saying films aren't powerful too. A good film will stay with you forever just as a good book will. [The recording is repeated.J",
+    "answer_spans": [
+      "You can experience everything in your own way - thrills, fear, sadness - and you feel as if you're part of the story yourself."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（they affect you in a very personal and vivid way.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q3",
+        "qnum": 3,
+        "type": "mcq3",
+        "stem": "You hear part of an interview on the radio with a writer of children's books. The writer thinks that books are more powerful than films because",
+        "options": [
+          "A. they affect you in a very personal and vivid way.",
+          "B. they allow you to share the characters' inner thoughts.",
+          "C. they stay in your memory longer than films do."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：they affect you in a very personal and vivid way.。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q4",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 4,
+    "ord": 64,
+    "title": "Test 4 · Part 1 · Q4：a guide speaking to tourists",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 341.33,
+    "end_sec": 377.84,
+    "duration_sec": 37,
+    "transcript": "Guide: There are many fascinating things to see and people to talk to here at Barrow Hill Living Museum. The museum covers a large site and you'll find different exhibits open on different days and at different times of year. But whenever you choose to visit, you're sure to see an excellent range of exhibits and demonstrations, some indoors, others outside. It's up to you which order you see them in and how long you spend in each area. Some exhibits are simple displays for you to enjoy, others are staffed by actors who'll help to bring the past to life and answer any questions you may have. [The recording is repeated.J",
+    "answer_spans": [
+      "Some exhibits are simple displays for you to enjoy, others are staffed by actors who'll help to bring the past to life and answer any questions you may have."
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 B（what's on display in the exhibitions）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q4",
+        "qnum": 4,
+        "type": "mcq3",
+        "stem": "You hear a guide speaking to tourists. What is the guide talking about?",
+        "options": [
+          "A. when different exhibitions are on",
+          "B. what's on display in the exhibitions",
+          "C. the best way to go round the exhibitions"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确选项为 B：what's on display in the exhibitions。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q5",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 5,
+    "ord": 65,
+    "title": "Test 4 · Part 1 · Q5：two friends talking about a musical festiv",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 431.62,
+    "end_sec": 472.32,
+    "duration_sec": 41,
+    "transcript": "Man: I think it should be a great festival this year, don't you? Even better than last year's.\nWoman: You're right! There are gonna be the same brilliant people there. There's that group, South Redemption. They were just amazing last year.\nMan: Yes, I didn't see them but I like their songs. And as well as all the people they've already announced, they're promising an appearance by someone really famous.\nWoman: I wonder who that could be. Well, they've said someone fantastic's going to be performing with Fatima Wheatley, someone she's never worked with before. I can't wait to find out who that'll be. And Fatima's got a great voice, of course - I did get to see her perform last year.\nWoman: Yes, me too.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（learning who the surprise performer will be）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q5",
+        "qnum": 5,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a musical festival they are going to attend. What is the boy looking forward to most?",
+        "options": [
+          "A. learning who the surprise performer will be",
+          "B. having the chance to see new performers",
+          "C. hearing some performers he liked last year"
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：learning who the surprise performer will be。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q6",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 6,
+    "ord": 66,
+    "title": "Test 4 · Part 1 · Q6：two friends talking about a movie",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 528.72,
+    "end_sec": 566.42,
+    "duration_sec": 38,
+    "transcript": "Man: Did you enjoy the movie, Melissa?\nWoman: I actually liked it even more than the book it was based on - which I loved. The actors were brilliant - perfect for their roles.\nMan: Well, some were. I've read the book too and I thought the hero should've been someone a bit taller and darker. But the others were OK. And at least the director didn't mess around with the story.\nWoman: No, thank goodness. It would've spoilt things if he had. I was a bit disappointed by some of the visual effects - especially in the car chase - but otherwise it was great.\nMan: Oh? I was actually quite impressed by that chase!",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "正确答案 A（The plot was handled appropriately.）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q6",
+        "qnum": 6,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a movie. What do they agree about?",
+        "options": [
+          "A. The plot was handled appropriately.",
+          "B. The visual effects were stunning.",
+          "C. The actors were well chosen."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确选项为 A：The plot was handled appropriately.。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q7",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 7,
+    "ord": 67,
+    "title": "Test 4 · Part 1 · Q7：two friends talking about a news story abo",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 621.9,
+    "end_sec": 656.15,
+    "duration_sec": 34,
+    "transcript": "Man: Did you see that news item about that really unusual monkey?\nWoman: You mean the baby one born in the French zoo? It was the cutest thing I've ever seen! I wish I was the zookeeper looking after it!\nMan: I don't know about that. But it's such a pity that there's only a thousand of them left in the world.\nWoman: It is a shame, but at least this one's getting well cared for.\nMan: Yes, but it would be better off in the wild where it belongs.\nWoman: I'm not so sure. It's safe and it's got plenty to eat where it is!\nMan: It's not the same, though, as having a forest to roam around in, is it? Ipause",
+    "answer_spans": [
+      "Man: Did you see that news item about that really unusual monkey?"
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（that it is sad this species of monkey is endangered）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q7",
+        "qnum": 7,
+        "type": "mcq3",
+        "stem": "You hear two friends talking about a news story about a baby monkey. What do they agree about?",
+        "options": [
+          "A. that the monkey is in the best environment for it",
+          "B. that the monkey deserves better treatment",
+          "C. that it is sad this species of monkey is endangered"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：that it is sad this species of monkey is endangered。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p1_q8",
+    "test_id": 4,
+    "part": 1,
+    "clip_no": 8,
+    "ord": 68,
+    "title": "Test 4 · Part 1 · Q8：two friends talking about their holidays",
+    "source_audio": "4/listening_p1.m4a",
+    "start_sec": 706.4,
+    "end_sec": 741.54,
+    "duration_sec": 35,
+    "transcript": "Girl: How was your holiday, Ben? You went to New York, didn't you?\nBoy: Actually, my dad decided against that in the end. We went to the mountains instead. My parents said they wanted some fresh air and a more active holiday.\nGirl: Well, that sounds good too.\nBoy: Mm. I was quite disappointed at first but I came round to it a bit when they said I could have some skiing lessons if I wanted. And now I'm so glad we went. I can't wait to go again.\nGirl: Oh, I didn't know you could ski.\nBoy: I couldn't. But I can now. My instructor was great.",
+    "answer_spans": [
+      "You went to New York, didn't you?"
+    ],
+    "trap_spans": [],
+    "trap_note": "正确答案 C（pleased that he was able to learn a new skill）。听 Part 1 时注意转折词（but / though / actually）后才是说话人的真实态度，避免被原词复现的干扰项带偏。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q8",
+        "qnum": 8,
+        "type": "mcq3",
+        "stem": "You overhear two friends talking about their holidays. How does the boy feel about his holiday?",
+        "options": [
+          "A. surprised about how much he enjoyed his holiday",
+          "B. disappointed that the family's plans had to change",
+          "C. pleased that he was able to learn a new skill"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确选项为 C：pleased that he was able to learn a new skill。"
+      }
+    ]
+  },
+  {
+    "id": "t4_p2_c1",
+    "test_id": 4,
+    "part": 2,
+    "clip_no": 1,
+    "ord": 69,
+    "title": "Test 4 · Part 2 · 片段 1（Q9-11）：Greenwood Wildlife Centre（非洲野生动物中心）",
+    "source_audio": "4/listening_p2.m4a",
+    "start_sec": 72.85,
+    "end_sec": 150.37,
+    "duration_sec": 78,
+    "transcript": "Shirley: Hi, everyone. Most of you know my name's Shirley. What you may not know is that I'm completely mad about animals and I wanted to work with them last summer. I've helped out at a horse riding school quite a bit, so I fancied something more exotic and I thought about the zoo. Fortunately, there's one close to where my Gran lives. When I enquired though, they'd already taken on their holiday staff, so I searched the Internet and found a wildlife centre called Greenwood in Namibia, which for those of you who aren't great at geography, like me, is in southern Africa. I applied and spent six fantastic weeks there. Greenwood don't only look after animals - they also train volunteer students like me and talk to the farmers about the benefits of conservation and the fact that tourists now are so keen to pay to see wildlife. So protecting the animals can actually bring in money, which is very much needed when the crops don't do well. The main job of a volunteer is, of course, to care for the animals, but I did do other things too, like doing repairs round the place, which was the most difficult thing because of the heat.",
+    "answer_spans": [
+      "I've helped out at a horse riding school quite a bit, so I fancied something more exotic and I thought about the zoo.",
+      "Greenwood don't only look after animals - they also train volunteer students like me and talk to the farmers about the benefits of conservation and the fact that tourists now are so keen to pay to see wildlife.",
+      "The main job of a volunteer is, of course, to care for the animals, but I did do other things too, like doing repairs round the place, which was the most difficult thing because of the heat."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q9",
+        "qnum": 9,
+        "type": "gapFill",
+        "stem": "Greenwood Wildlife Centre When looking for a place to work, Shirley first asked at a (_____) near a relative's home.",
+        "options": [],
+        "hints": [],
+        "answer": "zoo",
+        "explain": "参考答案：zoo"
+      },
+      {
+        "id": "q10",
+        "qnum": 10,
+        "type": "gapFill",
+        "stem": "Shirley explains that Greenwood informs (_____) about earning extra income from protecting wildlife.",
+        "options": [],
+        "hints": [],
+        "answer": "farmers",
+        "explain": "参考答案：farmers"
+      },
+      {
+        "id": "q11",
+        "qnum": 11,
+        "type": "gapFill",
+        "stem": "Shirley found dealing with (_____) was the hardest task she had to do at Greenwood.",
+        "options": [],
+        "hints": [],
+        "answer": "repairs",
+        "explain": "参考答案：repairs"
+      }
+    ]
+  },
+  {
+    "id": "t4_p2_c2",
+    "test_id": 4,
+    "part": 2,
+    "clip_no": 2,
+    "ord": 70,
+    "title": "Test 4 · Part 2 · 片段 2（Q12-15）：Greenwood Wildlife Centre（非洲野生动物中心）",
+    "source_audio": "4/listening_p2.m4a",
+    "start_sec": 150.37,
+    "end_sec": 241.14,
+    "duration_sec": 91,
+    "transcript": "I also did more laid-back tasks, like showing visitors round and answering loads of questions. My daily routine included feeding the animals, which was great fun, and cleaning out their enclosures - a horribly dirty job, as you'd expect. We also had a schedule for night work with the babies.I thought I'd hate it as generally I need my sleep! Staying awake the next day was certainly tricky, but / was amazed that I actually looked forward to watching over the little ones and holding them if they woke up. Over the past thirty years, Greenwood has been involved in the care of orphaned animals, including wild cats such as lions, leopards and cheetahs. But I was lucky enough to be working on what they referred to as the Wild Dog project, which involved identifying animals that need help, looking at family patterns of behaviour and recording their eating habits. I really loved it! Greenwood has developed really great systems for getting animals back to health. The aim, then, is to move them on from the centre if they can. It would be wonderful to set them free into their natural habitat, though that hardly ever happens, as they've become too used to being helped by humans. So they are usually moved to animal reserves, where they can be checked up on from time to time. Volunteers pay a weekly contribution to the centre in advance to cover accommodation and food, local transport and so on. You have to add flights on top, of course, but there really isn't much else to budget for once you're Ż£3##KEТ/PЕТ/FŒE¿š*‡,‡З59½šb0#x1Ë :iq•kpf here except Internet use - as there aren't any shops selling souvenirs and that sort of thing nearby. While you're at Greenwood, you stay in basic wooden cabins with three other volunteers.",
+    "answer_spans": [
+      "We also had a schedule for night work with the babies.I thought I'd hate it as generally I need my sleep!",
+      "But I was lucky enough to be working on what they referred to as the Wild Dog project, which involved identifying animals that need help, looking at family patterns of behaviour and recording their eating habits.",
+      "So they are usually moved to animal reserves, where they can be checked up on from time to time.",
+      "You have to add flights on top, of course, but there really isn't much else to budget for once you're Ż£3##KEТ/PЕТ/FŒE¿š*‡,‡З59½šb0#x1Ë :iq•kpf here except Internet use - as there aren't any shops selling souvenirs and that sort of thing nearby."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q12",
+        "qnum": 12,
+        "type": "gapFill",
+        "stem": "Shirley was surprised how much she enjoyed doing (_____) with certain animals.",
+        "options": [],
+        "hints": [],
+        "answer": "night work",
+        "explain": "参考答案：night work"
+      },
+      {
+        "id": "q13",
+        "qnum": 13,
+        "type": "gapFill",
+        "stem": "Shirley worked on what was called the (_____) project.",
+        "options": [],
+        "hints": [],
+        "answer": "wild dog / Wild Dog",
+        "explain": "参考答案：wild dog / Wild Dog"
+      },
+      {
+        "id": "q14",
+        "qnum": 14,
+        "type": "gapFill",
+        "stem": "Shirley explains that, generally, animals are put into (_____) when they are well enough to leave the zoo.",
+        "options": [],
+        "hints": [],
+        "answer": "(animal) reserves",
+        "explain": "参考答案：(animal) reserves"
+      },
+      {
+        "id": "q15",
+        "qnum": 15,
+        "type": "gapFill",
+        "stem": "Shirley found that (_____) was her only regular expense after she had arrived at Greenwood.",
+        "options": [],
+        "hints": [],
+        "answer": "the Internet OR Internet use",
+        "explain": "参考答案：the Internet OR Internet use"
+      }
+    ]
+  },
+  {
+    "id": "t4_p2_c3",
+    "test_id": 4,
+    "part": 2,
+    "clip_no": 3,
+    "ord": 71,
+    "title": "Test 4 · Part 2 · 片段 3（Q16-18）：Greenwood Wildlife Centre（非洲野生动物中心）",
+    "source_audio": "4/listening_p2.m4a",
+    "start_sec": 241.14,
+    "end_sec": 301.96,
+    "duration_sec": 61,
+    "transcript": "There's a sort of wooden balcony with armchairs, where we relaxed in the evening. What's great is that the cabins overlook a lake, so you can see different wild creatures coming to drink there in the evenings. It made a change after long days working at the centre. So what about the stuff we had to take? I mainly packed shorts and T-shirts because it's very hot in the daytime. I thought initially that sandals would be useful, though we were told to bring heavy boots for protection when we were dealing with large animals. The management also insisted that we wore gloves during our work time, which they always had a large supply of at the centre. That was very sensible, as was the instruction to bring a torch as the sun sets very quickly and it's so dark without street lights. Fortunately, I found a very powerful small one online and stuck that in my rucksack. It was so useful. Now let me show you some pictures of the animals I liked best ...",
+    "answer_spans": [
+      "What's great is that the cabins overlook a lake, so you can see different wild creatures coming to drink there in the evenings.",
+      "I thought initially that sandals would be useful, though we were told to bring heavy boots for protection when we were dealing with large animals.",
+      "The management also insisted that we wore gloves during our work time, which they always had a large supply of at the centre."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 2 填空题要求写下听到的原词（1~3 个词），不需要改写词形；注意先扫一眼空前空后的词性提示（名词单复数/数字/形容词）。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q16",
+        "qnum": 16,
+        "type": "gapFill",
+        "stem": "Shirley says that the best thing about her accommodation was its location near to the (_____) The centre advised volunteers to wear",
+        "options": [],
+        "hints": [],
+        "answer": "lake",
+        "explain": "参考答案：lake"
+      },
+      {
+        "id": "q17",
+        "qnum": 17,
+        "type": "gapFill",
+        "stem": "The centre advised volunteers to wear (_____) while they were working.",
+        "options": [],
+        "hints": [],
+        "answer": "(heavy) boots",
+        "explain": "参考答案：(heavy) boots"
+      },
+      {
+        "id": "q18",
+        "qnum": 18,
+        "type": "gapFill",
+        "stem": "Greenwood provided the volunteers with (_____) to use.",
+        "options": [],
+        "hints": [],
+        "answer": "gloves",
+        "explain": "参考答案：gloves"
+      }
+    ]
+  },
+  {
+    "id": "t4_p3_s1",
+    "test_id": 4,
+    "part": 3,
+    "clip_no": 1,
+    "ord": 72,
+    "title": "Test 4 · Part 3 · Speaker 1（the sports they take part in）",
+    "source_audio": "4/listening_p3.m4a",
+    "start_sec": 63.19,
+    "end_sec": 100.07,
+    "duration_sec": 37,
+    "transcript": "Speaker 1: I've always loved all kinds of sport. Two years ago, I decided to join a local running club. That meant buying stuff like running shorts, of course, and proper running shoes, which are different from ordinary trainers. It's a good thing I enjoy running because I didn't realise quite what a commitment being in a club would be. A competition can last anything from an afternoon to a whole weekend - then there's several nights' training every week too. What's great now is that my brother and some of my friends have joined the club as well. We have such a great time that we don't even mind if the weather's not brilliant.",
+    "answer_spans": [
+      "We have such a great time that we don't even mind if the weather's not brilliant."
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 C（I was surprised how much time I needed for it.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q19",
+        "qnum": 19,
+        "type": "mcq4",
+        "stem": "Speaker 1 is talking about the sports they take part in. Which opinion does the speaker express?",
+        "options": [
+          "A. An injury stopped me doing it for a while.",
+          "B. I'm going to take a special course to improve my skills.",
+          "C. I was surprised how much time I needed for it.",
+          "D. I enjoy competitions more than training."
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：I was surprised how much time I needed for it."
+      }
+    ]
+  },
+  {
+    "id": "t4_p3_s2",
+    "test_id": 4,
+    "part": 3,
+    "clip_no": 2,
+    "ord": 73,
+    "title": "Test 4 · Part 3 · Speaker 2（the sports they take part in）",
+    "source_audio": "4/listening_p3.m4a",
+    "start_sec": 101.85,
+    "end_sec": 141.58,
+    "duration_sec": 40,
+    "transcript": "Speaker 2: I joined a hockey club near where we live. I love it, even though I'm usually pretty tired after a game 'cause it involves lots of running. You get really dirty too, but I don't mind that. My aunt got me into it and even lent me some kit, you know the stick, special boots and padding. The ball's quite hard so you need to be protected against injury. I'm quite glad I'm not in goal 'cause the keeper has to wear a helmet and even more padding. We practise for one or two hours each week, then play against other teams most weekends.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（A member of my family encouraged me to take it up.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q20",
+        "qnum": 20,
+        "type": "mcq4",
+        "stem": "Speaker 2 is talking about the sports they take part in. Which opinion does the speaker express?",
+        "options": [
+          "A. I was surprised how much time I needed for it.",
+          "B. I enjoy competitions more than training.",
+          "C. It has helped me make a lot of new friends.",
+          "D. A member of my family encouraged me to take it up."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：A member of my family encouraged me to take it up."
+      }
+    ]
+  },
+  {
+    "id": "t4_p3_s3",
+    "test_id": 4,
+    "part": 3,
+    "clip_no": 3,
+    "ord": 74,
+    "title": "Test 4 · Part 3 · Speaker 3（the sports they take part in）",
+    "source_audio": "4/listening_p3.m4a",
+    "start_sec": 143.38,
+    "end_sec": 173.38,
+    "duration_sec": 30,
+    "transcript": "Speaker 3: When I was younger, I played tennis with my cousin. We went to a kids' summer course and had great fun, soI decided to take it up seriously and I joined a club. I really improved, but I was worried when my coach suggested I was ready to do competitions. I found I liked them more than I expected to, though. Then I twisted my ankle during training and I couldn't play for several weeks. I was upset about that, but I'm back to playing now and it's great because the club has recently built a couple of new courts for us to use.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 A（An injury stopped me doing it for a while.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q21",
+        "qnum": 21,
+        "type": "mcq4",
+        "stem": "Speaker 3 is talking about the sports they take part in. Which opinion does the speaker express?",
+        "options": [
+          "A. An injury stopped me doing it for a while.",
+          "B. The weather sometimes spoils my enjoyment.",
+          "C. A member of my family encouraged me to take it up.",
+          "D. My club provides all the equipment I need."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：An injury stopped me doing it for a while."
+      }
+    ]
+  },
+  {
+    "id": "t4_p3_s4",
+    "test_id": 4,
+    "part": 3,
+    "clip_no": 4,
+    "ord": 75,
+    "title": "Test 4 · Part 3 · Speaker 4（the sports they take part in）",
+    "source_audio": "4/listening_p3.m4a",
+    "start_sec": 175.18,
+    "end_sec": 211.63,
+    "duration_sec": 36,
+    "transcript": "Speaker 4: I've got a basketball hoop at home and I'm always practising and trying out new moves with my best friend. So it was great when our school decided to get a basketball team together. We were given our team shirts, but not trainers, and we all had to buy a mouthguard to protect our teeth as well. We practise about three hours every week and have to do running and keep-fit exercises too. Mum's booked me into the basketball camp for the school holidays next month. They've got great coaches and I should be able to make some progress with my ball-handling techniques for competitions against other schools next year.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 B（I'm going to take a special course to improve my skills.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q22",
+        "qnum": 22,
+        "type": "mcq4",
+        "stem": "Speaker 4 is talking about the sports they take part in. Which opinion does the speaker express?",
+        "options": [
+          "A. An injury stopped me doing it for a while.",
+          "B. I'm going to take a special course to improve my skills.",
+          "C. I was surprised how much time I needed for it.",
+          "D. My club provides all the equipment I need."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：I'm going to take a special course to improve my skills."
+      }
+    ]
+  },
+  {
+    "id": "t4_p3_s5",
+    "test_id": 4,
+    "part": 3,
+    "clip_no": 5,
+    "ord": 76,
+    "title": "Test 4 · Part 3 · Speaker 5（the sports they take part in）",
+    "source_audio": "4/listening_p3.m4a",
+    "start_sec": 213.39,
+    "end_sec": 247.4,
+    "duration_sec": 34,
+    "transcript": "Speaker 5: I love riding my bike. So when a cycling club for teenagers started in my area, I couldn't wait to sign up and Dad eventually agreed to pay for it. Now I race both on roads and on a special track. I really enjoy the training sessions as well as the competitions we sometimes do. And I don't mind how long I spend out on my bike, except when it's wet - that can make things a bit miserable. Some of my friends have joined the club too. Of course, you can get problems with your bike when you're racing, so we've all had to do a course in how to do bike repairs.",
+    "answer_spans": [
+      "I really enjoy the training sessions as well as the competitions we sometimes do."
+    ],
+    "trap_spans": [],
+    "trap_note": "本段精选 4 选 1，正确答案 D（The weather sometimes spoils my enjoyment.）。Part 3 很少照搬选项原词，重点抓说话人用同义表达总结的真实感受。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q23",
+        "qnum": 23,
+        "type": "mcq4",
+        "stem": "Speaker 5 is talking about the sports they take part in. Which opinion does the speaker express?",
+        "options": [
+          "A. I'm going to take a special course to improve my skills.",
+          "B. I was surprised how much time I needed for it.",
+          "C. I enjoy competitions more than training.",
+          "D. The weather sometimes spoils my enjoyment."
+        ],
+        "hints": [],
+        "answer": "D",
+        "explain": "正确答案 D：The weather sometimes spoils my enjoyment."
+      }
+    ]
+  },
+  {
+    "id": "t4_p4_c1",
+    "test_id": 4,
+    "part": 4,
+    "clip_no": 1,
+    "ord": 77,
+    "title": "Test 4 · Part 4 · 片段 1（Q24-25）：青年大厨 Roberto 访谈",
+    "source_audio": "4/listening_p4.m4a",
+    "start_sec": 80.18,
+    "end_sec": 157.36,
+    "duration_sec": 77,
+    "transcript": "Interviewer: Today in the studio we have twenty-five year-old Roberto Gianni, who's one of the country's youngest successful fashion designers. Roberto's going to answer questions sent in by teenage listeners. First up, Rachel, who's fifteen, asks: 'What made you want to design clothes?'\nRoberto: I used to go to a youth club which had a fashion workshop. It was basically a lot of teenagers customising clothes. That is, they'd take fairly boring jeans or T-shirts and sew stuff on or cut bits out and stitch other bits on. I went with friends. We wanted to make our clothes stand out in a crowd, but I got a bit bored after a while 'cause I wanted to follow my own designs and do things from scratch. So I decided to make something to prove to my mates that I could do that.\nInterviewer: So what happened then? Jamie, from Edinburgh, asks how you broke into the fashion industry.\nRoberto: Well, the people at the youth club were quite impressed with what I'd made, but actually I was still at college and had no real interest in fashion at all at that stage. Anyway, the leaders at the youth club put me in for a competition. It was sponsored by a well-known fashion magazine. I ended up with first prize for the things I'd done and doors started opening pretty soon after that!",
+    "answer_spans": [
+      "I went with friends.",
+      "Interviewer: Today in the studio we have twenty-five year-old Roberto Gianni, who's one of the country's youngest successful fashion designers."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q24",
+        "qnum": 24,
+        "type": "mcq3",
+        "stem": "When Roberto was a teenager, he felt he needed",
+        "options": [
+          "A. to show his friends he was capable of originality.",
+          "B. to prove he was better at design than his friends.",
+          "C. to help his friends create good-looking clothes."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：to show his friends he was capable of originality."
+      },
+      {
+        "id": "q25",
+        "qnum": 25,
+        "type": "mcq3",
+        "stem": "What gave Roberto his big chance to break into the fashion industry?",
+        "options": [
+          "A. going to college to study design",
+          "B. coming up with an award-winning design",
+          "C. being interviewed by a fashion magazine"
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：coming up with an award-winning design"
+      }
+    ]
+  },
+  {
+    "id": "t4_p4_c2",
+    "test_id": 4,
+    "part": 4,
+    "clip_no": 2,
+    "ord": 78,
+    "title": "Test 4 · Part 4 · 片段 2（Q26-27）：青年大厨 Roberto 访谈",
+    "source_audio": "4/listening_p4.m4a",
+    "start_sec": 157.36,
+    "end_sec": 220.62,
+    "duration_sec": 63,
+    "transcript": "Interviewer: Next, Irina, who's sixteen, asks: 'How do you feel about your current designs?' My very first creation at the youth club was an evening dress for my sister. It\nRoberto: took me some time 'cause I'd never sewn before. Amazingly, what I produced wasn't too bad. I then did some kids' clothes for my nephews and nieces. They seemed pleased with the result. So I branched out a bit and did some menswear, which came in for a lot of praise. But I knew I could do even better. These days I'm managing to create a modern urban look. It appeals to me anyway!\nInterviewer: Next, Graham asks: 'What or who is your biggest influence when it comes to fashion?'\nRoberto: That's a tricky one. I guess most people would say that it's someone really well-known - designers like Paul Smith or Alexander MacQueen. I'm nostalgic about the style of clothes in the 1950s that's reflected in my work. Of course, I go to all the big fashion shows, but I try to make sure that what I see there doesn't change what I'm doing too much.",
+    "answer_spans": [
+      "I then did some kids' clothes for my nephews and nieces."
+    ],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q26",
+        "qnum": 26,
+        "type": "mcq3",
+        "stem": "How does Roberto feel about the clothes he designs now?",
+        "options": [
+          "A. Hethinks they are more glamorous than his early designs.",
+          "B. He's making clothes that match his own personal taste.",
+          "C. He believes his designs appeal to different age groups."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：He's making clothes that match his own personal taste."
+      },
+      {
+        "id": "q27",
+        "qnum": 27,
+        "type": "mcq3",
+        "stem": "What does Roberto regard as the biggest influence on his work?",
+        "options": [
+          "A. other more famous designers",
+          "B. fashion shows he's attended",
+          "C. the fashions of the past"
+        ],
+        "hints": [],
+        "answer": "C",
+        "explain": "正确答案 C：the fashions of the past"
+      }
+    ]
+  },
+  {
+    "id": "t4_p4_c3",
+    "test_id": 4,
+    "part": 4,
+    "clip_no": 3,
+    "ord": 79,
+    "title": "Test 4 · Part 4 · 片段 3（Q28-29）：青年大厨 Roberto 访谈",
+    "source_audio": "4/listening_p4.m4a",
+    "start_sec": 220.62,
+    "end_sec": 272.1,
+    "duration_sec": 51,
+    "transcript": "Interviewer: Now, your sister's quite a famous model. Mike asks if all your family's in the fashion business.\nRoberto: Not at all, no. When my parents found out I wanted to design clothes, they didn't know quite what to think. They'd assumed I'd go into education - they're both teachers - but they realised I was determined, so they backed me all the way. They knew once I'd made up my mind, that was it.\nInterviewer: Paul, from London, wants to know how you cope with criticism.\nRoberto: The public sometimes doesn't go for individuality and I try not to take any negative comments to heart - though that's tough sometimes. I just carry on regardless because I have a faith in what I do, and that's not easily shaken. There's always a feeling with some people that everyone has to look the same. That's not something I'm into, but I don't mind them being like that.",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q28",
+        "qnum": 28,
+        "type": "mcq3",
+        "stem": "How did Roberto's parents react to his choice of career?",
+        "options": [
+          "A. They gave him their support.",
+          "B. They tried to change his mind.",
+          "C. They didn't think he was serious."
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：They gave him their support."
+      },
+      {
+        "id": "q29",
+        "qnum": 29,
+        "type": "mcq3",
+        "stem": "How does Roberto feel when people are critical of his work?",
+        "options": [
+          "A. He gets upset that they don't understand what he's trying to do.",
+          "B. He remains confident about what he's doing.",
+          "C. He is determined to use their feedback constructively."
+        ],
+        "hints": [],
+        "answer": "B",
+        "explain": "正确答案 B：He remains confident about what he's doing."
+      }
+    ]
+  },
+  {
+    "id": "t4_p4_c4",
+    "test_id": 4,
+    "part": 4,
+    "clip_no": 4,
+    "ord": 80,
+    "title": "Test 4 · Part 4 · 片段 4（Q30）：青年大厨 Roberto 访谈",
+    "source_audio": "4/listening_p4.m4a",
+    "start_sec": 272.1,
+    "end_sec": 305.37,
+    "duration_sec": 33,
+    "transcript": "Interviewer: Finally, a number of people have asked if you have any advice for young people trying to get into the fashion industry today.\nRoberto: I guess, know yourself. This industry can crush you, change your views and change you. This can happen, especially if you do a traditional college course, even a good one. I'd say, get a job where you're also going to get some training, like with a photographer or on a magazine. Put together a portfolio which shows a few of your ideas, don't go over the top on this though.\nInterviewer: Roberto, many thanks for coming ...",
+    "answer_spans": [],
+    "trap_spans": [],
+    "trap_note": "Part 4 访谈题按主持人的问题严格顺序出题；每听到一个新问题就立刻把视线移到下一题，重点防范「先提干扰项再否定/转折」的陷阱。",
+    "paraphrases": [],
+    "questions": [
+      {
+        "id": "q30",
+        "qnum": 30,
+        "type": "mcq3",
+        "stem": "What advice does Roberto have for teenagers who want to become designers?",
+        "options": [
+          "A. find work to gain experience in the business",
+          "B. study fashion seriously and remain open to new ideas",
+          "C. create a wide range of designs to show professionals"
+        ],
+        "hints": [],
+        "answer": "A",
+        "explain": "正确答案 A：find work to gain experience in the business"
       }
     ]
   }

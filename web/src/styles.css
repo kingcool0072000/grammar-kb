@@ -4227,3 +4227,6 @@ button.tt-task {
 
 .ml-relisten-card { padding: 16px 20px; margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-color: #2e7d4f44; background: #f8fdf9; }
 .ml-relisten-card h3 { margin: 0; font-size: 15px; }
+.ml-gap-row { margin-top: 8px; }
+.ml-gap-input { width: 100%; max-width: 340px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14.5px; background: var(--surface); color: var(--text); }
+.ml-gap-input:focus { outline: none; border-color: var(--brand); }

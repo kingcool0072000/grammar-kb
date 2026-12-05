@@ -105,17 +105,35 @@ def _normalize_questions(raw_qs) -> list[dict]:
         if not isinstance(q, dict):
             continue
         stem = str(q.get("stem") or "").strip()
+        qtype = str(q.get("type") or "").strip()[:16]
         opts = [str(o).strip() for o in (q.get("options") or []) if str(o).strip()]
         hints = [str(h).strip() for h in (q.get("hints") or []) if str(h).strip()]
+        if not stem:
+            continue
+        if qtype == "gapFill" or not opts:
+            ans = str(q.get("answer") or "").strip()[:160]
+            if not ans:
+                continue
+            out.append({
+                "id": str(q.get("id") or f"q{i}")[:16],
+                "qnum": int(q.get("qnum") or i),
+                "type": "gapFill",
+                "stem": stem,
+                "options": [],
+                "hints": hints[:4],
+                "answer": ans,
+                "explain": str(q.get("explain") or "").strip(),
+            })
+            continue
+        if len(opts) < 2:
+            continue
         ans = str(q.get("answer") or "A").strip()[:1].upper()
         if ans not in ("A", "B", "C", "D"):
             ans = "A"
-        if not stem or len(opts) < 2:
-            continue
         out.append({
             "id": str(q.get("id") or f"q{i}")[:16],
             "qnum": int(q.get("qnum") or i),
-            "type": str(q.get("type") or ("mcq4" if len(opts) == 4 else "mcq3"))[:16],
+            "type": qtype or ("mcq4" if len(opts) == 4 else "mcq3"),
             "stem": stem,
             "options": opts[:4],
             "hints": hints[:4],
@@ -123,6 +141,32 @@ def _normalize_questions(raw_qs) -> list[dict]:
             "explain": str(q.get("explain") or "").strip(),
         })
     return out
+
+
+def _gap_match(got_raw: str, exp_raw: str) -> bool:
+    """FCE Part 2 填空判分：忽略大小写/多余空格，支持斜杠多解与括号可选词。"""
+    import re as _re
+
+    def _norm(s: str) -> str:
+        s = _re.sub(r"[^a-z0-9\s'-]+", " ", str(s or "").lower())
+        return " ".join(s.split())
+
+    got = _norm(got_raw)
+    if not got:
+        return False
+    accepted = set()
+    for part in str(exp_raw or "").split("/"):
+        p = part.strip()
+        if not p:
+            continue
+        # 带括号完整写法（去括号）与省略括号内容写法均判对
+        with_opt = _norm(_re.sub(r"[()]", "", p))
+        without_opt = _norm(_re.sub(r"\([^)]*\)", "", p))
+        if with_opt:
+            accepted.add(with_opt)
+        if without_opt:
+            accepted.add(without_opt)
+    return got in accepted
 
 
 def _normalize_paraphrases(raw_ps) -> list[dict]:
@@ -188,9 +232,7 @@ class FceMicroListenStore:
 
     @staticmethod
     def _seed_if_empty(conn: sqlite3.Connection) -> None:
-        n = conn.execute("SELECT COUNT(*) FROM fce_listen_clips").fetchone()[0]
-        if n > 0:
-            return
+        """幂等补种 clips.json 中新增的片段（INSERT OR IGNORE，不覆盖教师已编辑项）。"""
         p = _seed_path()
         if not p.exists():
             return
@@ -392,9 +434,14 @@ class FceMicroListenStore:
         details = []
         for q in qs:
             qid = str(q["id"])
-            got = str(ans_map.get(qid, "") or "").strip()[:1].upper()
-            exp = str(q.get("answer", "")).strip()[:1].upper()
-            ok = bool(got) and got == exp
+            if q.get("type") == "gapFill":
+                got = str(ans_map.get(qid, "") or "").strip()
+                exp = str(q.get("answer", "")).strip()
+                ok = _gap_match(got, exp)
+            else:
+                got = str(ans_map.get(qid, "") or "").strip()[:1].upper()
+                exp = str(q.get("answer", "")).strip()[:1].upper()
+                ok = bool(got) and got == exp
             if ok:
                 correct_n += 1
             details.append({**q, "user_answer": got, "correct": ok})

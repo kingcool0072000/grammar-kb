@@ -33,14 +33,25 @@ def _assign_clips(db: str, user: str, clip_ids: list[str]):
         )
 
 
-def test_seed_loads_17_test1_clips(tmp_path):
-    store, _ = _make_store(tmp_path)
+def test_seed_loads_all_80_clips_and_gapfill_grading(tmp_path):
+    store, db = _make_store(tmp_path)
     res = store.list_clips("teacher", role="teacher")
-    assert res["total"] == 17
-    parts = {c["part"] for c in res["items"]}
-    assert parts == {1, 3, 4}
+    assert res["total"] == 80
+    assert {c["test_id"] for c in res["items"]} == {1, 2, 3, 4}
+    assert {c["part"] for c in res["items"]} == {1, 2, 3, 4}
     for c in res["items"]:
-        assert 25 <= c["duration_sec"] <= 90
+        assert 20 <= c["duration_sec"] <= 100
+
+    # Part 2 gapFill 多解与括号可选词判分
+    _assign_clips(db, "malin", ["t1_p2_c1"])
+    sub = store.submit(
+        "malin", "t1_p2_c1",
+        answers={"q9": "Movie", "q10": "guide", "q11": "mountain"},
+        duration_sec=60, role="student",
+    )
+    assert sub["correct_n"] == 3
+    assert sub["total_n"] == 3
+    assert sub["score"] == 100
 
 
 def test_student_gating_and_blind_mode(tmp_path):
