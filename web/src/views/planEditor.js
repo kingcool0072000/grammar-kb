@@ -1067,6 +1067,8 @@ export async function openWeekEditor({
     if (row.label) item.label = row.label
     if (row.paper_id) item.paper_id = row.paper_id
     if (row.article_id) item.article_id = row.article_id
+    if (row.clip_id) item.clip_id = row.clip_id
+    if (row.set_id) item.set_id = row.set_id
     if (row.book_id != null) item.book_id = row.book_id
     tasks = removePlanItem(tasks, item)
     if (openKey === key) openKey = null
