@@ -101,7 +101,7 @@ async function bootstrap() {
     const ok = await prepareStudent()
     if (!ok) return
     greetPromise = api.birthday().catch(() => null)
-    weekPlanPromise = api.planWeekView({}).catch(() => null)
+    weekPlanPromise = api.planMyWeek().catch(() => null)
     fbPromise = api.feedbackRecent({ days: 7 }).catch(() => null)
   }
 
@@ -131,7 +131,10 @@ async function bootstrap() {
       }
       headerInner.querySelectorAll('#tabs .tab').forEach((btn) => {
         const k = btn.dataset.view
-        if (k in has) btn.hidden = !has[k]
+        if (k in has) {
+          btn.hidden = !has[k]
+          btn.style.display = has[k] ? '' : 'none'
+        }
       })
     }
     const fbBtn = headerInner.querySelector('#tabs .tab[data-view="feedback"]')
