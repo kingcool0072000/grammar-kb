@@ -202,13 +202,12 @@ class SopStore:
                 r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
             }
 
-            # 1) FCE 真题提交
-            if "fce_submission" in tables and "fce_section" in tables:
+            # 1) FCE 真题提交（fce_submission 自带 paper / part / created_at）
+            if "fce_submission" in tables:
                 rows = conn.execute(
-                    "SELECT s.paper, s.part, sub.auto_score, sub.total, sub.submitted_at"
-                    " FROM fce_submission sub"
-                    " JOIN fce_section s ON s.id = sub.section_id"
-                    " WHERE sub.user = ? AND sub.submitted_at >= ? AND sub.total > 0",
+                    "SELECT paper, part, auto_score, total, created_at"
+                    " FROM fce_submission"
+                    " WHERE user = ? AND created_at >= ? AND total > 0",
                     (user, since_date),
                 ).fetchall()
                 for r in rows:
@@ -337,4 +336,137 @@ class SopStore:
             ),
             "top_diagnosis": top_diagnosis,
             "recent_tags": recent_tags,
+        }
+
+    def recent_feedback(self, user: str, days: int = 7) -> dict:
+        """汇总近 N 天内所有教师批改反馈（瀑布流时间线），保留原模块直达路径。"""
+        days = max(1, min(90, int(days or 7)))
+        since_date = (now_cn() - timedelta(days=days)).isoformat(timespec="seconds")[:10]
+        items: list[dict] = []
+
+        with self._connect() as conn:
+            tables = {
+                r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            }
+
+            # 1) 视频复述 & 句型复述
+            if "video_retell" in tables:
+                v_titles = {}
+                if "video_item" in tables:
+                    for vr in conn.execute("SELECT vid, title FROM video_item"):
+                        v_titles[str(vr["vid"])] = vr["title"] or str(vr["vid"])
+                p_titles = {}
+                if "pattern_item" in tables:
+                    for pr in conn.execute("SELECT id, lecture, sentence FROM pattern_item"):
+                        p_titles[str(pr["id"])] = f"第{pr['lecture']}讲 · {(pr['sentence'] or '')[:36]}"
+                rows = conn.execute(
+                    "SELECT id, vid, status, teacher_score, teacher_comment, graded_at, created_at, ref_kind"
+                    " FROM video_retell"
+                    " WHERE user = ? AND (status = 'graded' OR COALESCE(teacher_comment, '') != '' OR teacher_score IS NOT NULL)"
+                    " AND COALESCE(NULLIF(graded_at, ''), created_at) >= ?",
+                    (user, since_date),
+                ).fetchall()
+                for r in rows:
+                    rk = str(r["ref_kind"] or "")
+                    ts = r["graded_at"] or r["created_at"] or ""
+                    if rk == "pattern":
+                        pid = str(r["vid"] or "").replace("pattern:", "")
+                        items.append({
+                            "id": f"pat:{r['id']}",
+                            "source": "pattern_retell",
+                            "category": "句型复述",
+                            "title": p_titles.get(pid) or f"句型复述 #{pid}",
+                            "score": r["teacher_score"],
+                            "comment": (r["teacher_comment"] or "").strip(),
+                            "graded_at": ts,
+                            "href": "#/timetable",
+                        })
+                    else:
+                        vid = str(r["vid"] or "")
+                        items.append({
+                            "id": f"vid:{r['id']}",
+                            "source": "video_retell",
+                            "category": "视频复述",
+                            "title": v_titles.get(vid) or vid,
+                            "score": r["teacher_score"],
+                            "comment": (r["teacher_comment"] or "").strip(),
+                            "graded_at": ts,
+                            "href": "#/videoStudy",
+                        })
+
+            # 2) NCE2 听力跟读批改
+            if "nce2_submission" in tables:
+                rows = conn.execute(
+                    "SELECT id, lesson_id, kind, status, teacher_score, teacher_comment, graded_at, created_at"
+                    " FROM nce2_submission"
+                    " WHERE user = ? AND (status = 'graded' OR COALESCE(teacher_comment, '') != '' OR teacher_score IS NOT NULL)"
+                    " AND COALESCE(NULLIF(graded_at, ''), created_at) >= ?",
+                    (user, since_date),
+                ).fetchall()
+                for r in rows:
+                    ts = r["graded_at"] or r["created_at"] or ""
+                    items.append({
+                        "id": f"nce2:{r['id']}",
+                        "source": "nce2",
+                        "category": "NCE2跟读",
+                        "title": f"NCE2 第 {r['lesson_id']} 课（{'跟读' if r['kind'] == 'shadow' else '精听'}）",
+                        "score": r["teacher_score"],
+                        "comment": (r["teacher_comment"] or "").strip(),
+                        "graded_at": ts,
+                        "href": "#/nce2",
+                    })
+
+            # 3) FCE 真题教师批改/评语
+            if "fce_submission" in tables:
+                rows = conn.execute(
+                    "SELECT id, test_id, paper, part, auto_score, total, status, teacher_score, teacher_comment, created_at"
+                    " FROM fce_submission"
+                    " WHERE user = ? AND (status = 'graded' OR COALESCE(teacher_comment, '') != '' OR teacher_score IS NOT NULL)"
+                    " AND created_at >= ?",
+                    (user, since_date),
+                ).fetchall()
+                for r in rows:
+                    score_val = r["teacher_score"] if r["teacher_score"] is not None else (
+                        f"{r['auto_score']}/{r['total']}" if r["total"] else None
+                    )
+                    items.append({
+                        "id": f"fce:{r['id']}",
+                        "source": "fce",
+                        "category": "FCE真题",
+                        "title": f"Test {r['test_id']} · {r['paper']} Part {r['part']}",
+                        "score": score_val,
+                        "comment": (r["teacher_comment"] or "").strip(),
+                        "graded_at": r["created_at"] or "",
+                        "href": "#/fcePapers",
+                    })
+
+            # 4) 朗读录音批改（如有）
+            if "reading_recordings" in tables:
+                rows = conn.execute(
+                    "SELECT id, article_id, status, teacher_score, teacher_comment, graded_at, created_at"
+                    " FROM reading_recordings"
+                    " WHERE user = ? AND (status = 'graded' OR COALESCE(teacher_comment, '') != '' OR teacher_score IS NOT NULL)"
+                    " AND COALESCE(NULLIF(graded_at, ''), created_at) >= ?",
+                    (user, since_date),
+                ).fetchall()
+                for r in rows:
+                    ts = r["graded_at"] or r["created_at"] or ""
+                    items.append({
+                        "id": f"read:{r['id']}",
+                        "source": "reading_rec",
+                        "category": "朗读批改",
+                        "title": f"朗读作品 #{r['article_id']}",
+                        "score": r["teacher_score"],
+                        "comment": (r["teacher_comment"] or "").strip(),
+                        "graded_at": ts,
+                        "href": "#/timetable",
+                    })
+
+        items.sort(key=lambda x: str(x.get("graded_at") or ""), reverse=True)
+        return {
+            "user": user,
+            "days": days,
+            "since": since_date,
+            "total": len(items),
+            "items": items[:60],
         }

@@ -50,3 +50,14 @@ def register_sop(app, ctx):
     ):
         _require_teacher(request)
         return _ok(sop.audit(user or "malin", days=days))
+
+    @app.get("/feedback/recent")
+    def feedback_recent(
+        request: "fastapi.Request",
+        user: Optional[str] = None,
+        days: int = 7,
+    ):
+        """近 N 天老师批改反馈瀑布流（学生看自己；教师可指定学生）。"""
+        role = request.state.role
+        u = user if (role == "teacher" and user) else request.state.user
+        return _ok(sop.recent_feedback(u, days=days))

@@ -516,19 +516,19 @@ export function removePlanItem(tasks, item) {
 }
 
 export const PLAN_ADD_TYPES = [
-  { id: 'lecture', label: '语法课程', hint: '排进本周，哪天学完都算' },
-  { id: 'hw_paper', label: '作业卷', hint: '按讲次，登记作业卷成绩才算完成' },
-  { id: 'vocab', label: '词汇目标', hint: '本周在某一级新掌握多少个词' },
-  { id: 'video', label: '视频学习', hint: '2 个一组；这一周哪天看完都算' },
-  { id: 'nce2', label: '🎧 NCE2 听力', hint: '1–5 课一组；这一周哪天做完都算' },
-  { id: 'reading', label: '泛读书目', hint: '按章加入，这一周读完即可' },
-  { id: 'fce', label: 'FCE 大题', hint: '排进本周，这一周哪天交都算' },
-  { id: 'paper', label: '单词试卷', hint: '排进本周，这一周哪天登记都算' },
-  { id: 'micro', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
-  { id: 'nonfiction', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
-  { id: 'micro_listen', label: '听力微精听', hint: '每周 3~5 段 1~2 分钟真题短音频拆坑；排入周计划后对学生开放' },
-  { id: 'uoe_drill', label: '语用微操（搭配/词形）', hint: '固定搭配与词形变形高频微训练；排入周计划后对学生开放' },
-  { id: 'focus_kp', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
+  { id: 'lecture', skill: '写/词法', label: '语法课程', hint: '排进本周，哪天学完都算' },
+  { id: 'hw_paper', skill: '写/词法', label: '作业卷', hint: '按讲次，登记作业卷成绩才算完成' },
+  { id: 'vocab', skill: '写/词法', label: '词汇目标', hint: '本周在某一级新掌握多少个词' },
+  { id: 'video', skill: '听/说', label: '视频学习', hint: '2 个一组；这一周哪天看完都算' },
+  { id: 'nce2', skill: '听/说', label: 'NCE2 听力', hint: '1–5 课一组；这一周哪天做完都算' },
+  { id: 'reading', skill: '读', label: '泛读书目', hint: '按章加入，这一周读完即可' },
+  { id: 'fce', skill: '综合', label: 'FCE 大题', hint: '排进本周，这一周哪天交都算' },
+  { id: 'paper', skill: '写/词法', label: '单词试卷', hint: '排进本周，这一周哪天登记都算' },
+  { id: 'micro', skill: '写/词法', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
+  { id: 'nonfiction', skill: '读', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
+  { id: 'micro_listen', skill: '听', label: '听力微精听', hint: '每周 3~5 段 1~2 分钟真题短音频拆坑；排入周计划后对学生开放' },
+  { id: 'uoe_drill', skill: '写/词法', label: '语用微操（搭配/词形）', hint: '固定搭配与词形变形高频微训练；排入周计划后对学生开放' },
+  { id: 'focus_kp', skill: '写/词法', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
 
 /**

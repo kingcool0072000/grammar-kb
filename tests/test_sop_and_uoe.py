@@ -110,3 +110,41 @@ def test_league_next_week_future_preview(tmp_path):
     lin = next(e for e in b["entries"] if e["name"] == "林子轩")
     assert lin["hw_points"] == 600
     assert lin["exam_score"] is not None
+
+
+def test_sop_audit_with_prod_fce_submission_schema_and_recent_feedback(tmp_path):
+    db, _, sop = _setup_db(tmp_path)
+    today = now_cn().isoformat(timespec="seconds")
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            "CREATE TABLE fce_submission ("
+            " id INTEGER PRIMARY KEY, user TEXT, test_id INT, paper TEXT, part INT,"
+            " auto_score INT, total INT, status TEXT, teacher_score INT,"
+            " teacher_comment TEXT, created_at TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO fce_submission VALUES"
+            " (1, 'malin', 1, 'Listening', 3, 0, 5, 'graded', NULL, '注意同义替换', ?)",
+            (today,),
+        )
+        conn.execute(
+            "CREATE TABLE nce2_submission ("
+            " id INTEGER PRIMARY KEY, user TEXT, lesson_id INT, kind TEXT,"
+            " status TEXT, teacher_score INT, teacher_comment TEXT, graded_at TEXT, created_at TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO nce2_submission VALUES"
+            " (1, 'malin', 15, 'shadow', 'graded', 92, '连读很自然', ?, ?)",
+            (today, today),
+        )
+
+    aud = sop.audit("malin", days=28)
+    para = next(s for s in aud["skills"] if s["id"] == "paraphrase")
+    assert para["total_q"] == 5
+    assert para["wrong_q"] == 5
+    assert para["status"] == "alert"
+
+    fb = sop.recent_feedback("malin", days=7)
+    assert fb["total"] == 2
+    cats = {x["category"] for x in fb["items"]}
+    assert cats == {"FCE真题", "NCE2跟读"}

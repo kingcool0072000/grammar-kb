@@ -64,6 +64,10 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/sopAudit.js').then(({ mountSopAudit }) =>
       mountSopAudit(container))
   }
+  if (route === 'feedback') {
+    return import('../views/feedback.js').then(({ mountFeedback }) =>
+      mountFeedback(container, { role }))
+  }
   if (route === 'conquered') return mountConquered(container, { role })
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>

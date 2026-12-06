@@ -334,6 +334,13 @@ export const api = {
         days,
       },
     }),
+  feedbackRecent: ({ user, days = 7 } = {}) =>
+    req('/feedback/recent', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        days,
+      },
+    }),
 
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),

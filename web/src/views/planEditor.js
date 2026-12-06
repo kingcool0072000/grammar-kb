@@ -463,6 +463,48 @@ export async function openWeekEditor({
     paint()
   }
 
+  function skillMixHtml(list) {
+    if (!list.length) return ''
+    const c = { listen: 0, speak: 0, read: 0, write: 0 }
+    for (const r of list) {
+      if (r.type === 'micro_listen') c.listen += 1
+      else if (r.type === 'nce2') { c.listen += 0.5; c.speak += 0.5 }
+      else if (r.type === 'video') { c.listen += 0.5; c.speak += 0.5 }
+      else if (r.type === 'reading' || r.type === 'nonfiction') c.read += 1
+      else if (r.type === 'fce') {
+        const lb = String(r.label || '').toLowerCase()
+        if (lb.includes('listening') || lb.includes('听力')) c.listen += 1
+        else if (lb.includes('speaking') || lb.includes('口语')) c.speak += 1
+        else if (lb.includes('writing') || lb.includes('写作')) c.write += 1
+        else c.read += 1
+      } else {
+        c.write += 1
+      }
+    }
+    const tot = c.listen + c.speak + c.read + c.write || 1
+    const pct = (v) => Math.round((100 * v) / tot)
+    const pL = pct(c.listen), pS = pct(c.speak), pR = pct(c.read)
+    const pW = Math.max(0, 100 - pL - pS - pR)
+    return `
+      <div class="pe-skill-mix">
+        <div class="pe-skill-mix-head">
+          <b>本周听说读写比例</b>
+          <span>
+            <i class="sk-dot sk-l"></i>听 ${pL}% ·
+            <i class="sk-dot sk-s"></i>说 ${pS}% ·
+            <i class="sk-dot sk-r"></i>读 ${pR}% ·
+            <i class="sk-dot sk-w"></i>写/词法 ${pW}%
+          </span>
+        </div>
+        <div class="pe-skill-bar">
+          ${pL ? `<span class="sk-seg sk-l" style="width:${pL}%"></span>` : ''}
+          ${pS ? `<span class="sk-seg sk-s" style="width:${pS}%"></span>` : ''}
+          ${pR ? `<span class="sk-seg sk-r" style="width:${pR}%"></span>` : ''}
+          ${pW ? `<span class="sk-seg sk-w" style="width:${pW}%"></span>` : ''}
+        </div>
+      </div>`
+  }
+
   function paint() {
     const prev = dlg.querySelector('.plan-editor-body')
     const sc = prev?.scrollTop || 0
@@ -479,6 +521,7 @@ export async function openWeekEditor({
         </div>
         <div class="pe-layout">
           <div class="pe-main">
+            ${skillMixHtml(list)}
             <div class="pe-list">
               ${list.length
                 ? list.map(rowHtml).join('')
@@ -601,7 +644,7 @@ export async function openWeekEditor({
         <button class="chip" id="pe-add-close" type="button">收起</button>
       </div>
       <div class="pe-type-grid">${PLAN_ADD_TYPES.map((t) =>
-        `<button type="button" class="pe-type ${addType === t.id ? 'on' : ''}" data-type="${t.id}"><b>${escapeHtml(t.label)}</b><i>${escapeHtml(t.hint)}</i></button>`).join('')}</div>
+        `<button type="button" class="pe-type ${addType === t.id ? 'on' : ''}" data-type="${t.id}"><b>${escapeHtml(t.label)} ${t.skill ? `<span class="pe-type-sk">${escapeHtml(t.skill)}</span>` : ''}</b><i>${escapeHtml(t.hint)}</i></button>`).join('')}</div>
       <div id="pe-add-pick">${addType ? addPickHtml() : '<p class="pe-wiz-hint">先选一种。点具体内容就会进左边的清单，这时还没保存。</p>'}</div>
     </div>`
   }

@@ -287,9 +287,10 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         # FCE 语用微操（固定搭配 + 词形变形）
         ("GET", "/uoe-drills/sets"),
         ("POST", "/uoe-drills/sets/"),
-        # 做题 SOP 错题 10 秒断点贴标
+        # 做题 SOP 错题 10 秒断点贴标 + 近 7 天老师批改反馈瀑布流
         ("GET", "/sop/error-tags"),
         ("POST", "/sop/error-tags"),
+        ("GET", "/feedback/recent"),
     )
 
     @app.middleware("http")

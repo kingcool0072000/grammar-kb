@@ -76,7 +76,7 @@ async function mountContent(el) {
       <!-- ================= 1 · 哈1 语法 ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>📚 哈1 语法</h2>
+          <h2>哈1 语法 <span class="skill-pill skill-write">写/词法</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>📖 初中语法课</h3>
@@ -101,7 +101,7 @@ async function mountContent(el) {
       <!-- ================= 2 · 背单词（词库级别 + 已攻克 + 单词考试） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>🔤 背单词 <span class="prep-qbadge" data-qbadge="vocab" hidden></span></h2>
+          <h2>背单词 <span class="skill-pill skill-write">词法</span> <span class="prep-qbadge" data-qbadge="vocab" hidden></span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>📚 分级词库 · 已攻克 · 单词考试</h3>
@@ -125,7 +125,7 @@ async function mountContent(el) {
       <!-- ================= 4c · Non-Fiction 阅读（FCE 短文素材管理） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>Non-Fiction 阅读</h2>
+          <h2>Non-Fiction 阅读 <span class="skill-pill skill-read">读</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>FCE 风格短文 · 排课后对学生开放</h3>
@@ -144,7 +144,7 @@ async function mountContent(el) {
       <!-- ================= 4d · FCE 听力微精听（40~90 秒片段拆坑） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>FCE 听力微精听</h2>
+          <h2>FCE 听力微精听 <span class="skill-pill skill-listen">听</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>每日 1~2 分钟真题短切片 · 排课后对学生开放</h3>
@@ -163,7 +163,7 @@ async function mountContent(el) {
       <!-- ================= 4e · FCE 固定搭配与短语动词 ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>固定搭配与短语动词</h2>
+          <h2>固定搭配与短语动词 <span class="skill-pill skill-write">写/词法</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>专攻 FCE UOE Part 1 / 2 / 4 高频动词搭配、介词与短语动词</h3>
@@ -182,7 +182,7 @@ async function mountContent(el) {
       <!-- ================= 4f · 词形变形高频微训练 ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>词形变形高频微训练</h2>
+          <h2>词形变形高频微训练 <span class="skill-pill skill-write">写/词法</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>专攻词根词缀、否定前缀（un-/im-/dis-/ir-）与单复数必查坑</h3>
@@ -209,6 +209,9 @@ async function mountContent(el) {
             <button class="prep-card" data-go="sopAudit">
               <b>SOP 体检看板</b><span>5 大能力错题占比预警 · 流程/盲区/陷阱三类断点</span>
             </button>
+            <button class="prep-card" data-go="feedback">
+              <b>近 7 天批改反馈流</b><span>瀑布流汇总近期全部评语与打分</span>
+            </button>
           </div>
           <p class="reading-hint">自动聚合 FCE 真题、Non-Fiction、听力微精听与语用微操数据，哪项错题超 30% 或零覆盖自动提示打补丁。</p>
         </div>
@@ -217,7 +220,7 @@ async function mountContent(el) {
       <!-- ================= 4 · 视频学习（清单 · 复述成绩 · 学生进度 + 待批复述队列） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>🎬 视频学习 <span class="prep-qbadge" data-qbadge="video" hidden></span></h2>
+          <h2>视频学习 <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-speak">说</span> <span class="prep-qbadge" data-qbadge="video" hidden></span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>🎞 看视频 + 复述</h3>
@@ -240,7 +243,7 @@ async function mountContent(el) {
       <!-- ================= 4b · NCE2 听力跟读（课程预览 · 成绩记录 + 待批听力队列） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>🎧 听力跟读（NCE2） <span class="prep-qbadge" data-qbadge="nce2" hidden></span></h2>
+          <h2>听力跟读（NCE2） <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-speak">说</span> <span class="prep-qbadge" data-qbadge="nce2" hidden></span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>📻 新概念二 · 96 课精听 + 跟读</h3>
@@ -260,7 +263,7 @@ async function mountContent(el) {
       <!-- ================= 5 · FCE 听说读写（真题听力 + 待批作文队列） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>🎧 FCE 听说读写 <span class="prep-qbadge" data-qbadge="fce" hidden></span></h2>
+          <h2>FCE 真题 <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-read">读</span> <span class="skill-pill skill-write">写</span> <span class="prep-qbadge" data-qbadge="fce" hidden></span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>🧬 真题与知识</h3>
@@ -280,7 +283,7 @@ async function mountContent(el) {
       <!-- ================= 6 · 微练习（每日3题 + 提升档素材 + 完成度） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>✏️ 微练习</h2>
+          <h2>微练习 <span class="skill-pill skill-write">写/词法</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>📝 题库 · 句型 · 完成度</h3>
@@ -302,7 +305,7 @@ async function mountContent(el) {
       <!-- ================= 7 · 专题学习（错题歼灭手册等自学专题） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>🧩 专题学习</h2>
+          <h2>专题学习 <span class="skill-pill skill-write">写/词法</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>🎯 自学专题手册</h3>
@@ -321,7 +324,7 @@ async function mountContent(el) {
       <!-- ================= 8 · 泛读馆（整体收进备课中心） ================= -->
       <section class="gd-section">
         <header class="gd-section-head">
-          <h2>📚 泛读馆</h2>
+          <h2>泛读馆 <span class="skill-pill skill-read">读</span></h2>
         </header>
         <div class="gd-subgroup">
           <h3>📖 书架与管理</h3>

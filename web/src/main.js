@@ -92,6 +92,8 @@ async function bootstrap() {
   state.vocabPromise = api.vocabulary().catch(() => [])
   // 学生生日与词卡并行拉。教师不请求、不渲染，避免教师端出现祝福。
   let greetPromise = Promise.resolve(null)
+  let weekPlanPromise = Promise.resolve(null)
+  let fbPromise = Promise.resolve(null)
   if (role === 'teacher') {
     const ok = await prepareTeacher(state, boot, signalCtx)
     if (!ok) return
@@ -99,12 +101,43 @@ async function bootstrap() {
     const ok = await prepareStudent()
     if (!ok) return
     greetPromise = api.birthday().catch(() => null)
+    weekPlanPromise = api.planWeekView({}).catch(() => null)
+    fbPromise = api.feedbackRecent({ days: 7 }).catch(() => null)
   }
 
   try { await cardsReady } catch { /* 词卡开关读不到时用默认 */ }
-  const greet = await greetPromise
+  const [greet, weekPlan, fbRecent] = await Promise.all([greetPromise, weekPlanPromise, fbPromise])
   boot.remove()
   if (role !== 'teacher') {
+    // 学生版顶栏随本周安排的作业动态显隐：未安排的板块自动隐藏
+    const tasks = weekPlan && weekPlan.tasks
+    if (tasks && typeof tasks === 'object' && Object.keys(tasks).length > 0) {
+      const has = {
+        timetable: true,
+        leaderboard: true,
+        feedback: true,
+        recite: tasks.vocab_goal != null || tasks.vocab_new != null || (tasks.vocab_papers || []).length > 0,
+        micro: tasks.micro != null,
+        topics: (tasks.lectures || []).length > 0 || (tasks.hw_papers || []).length > 0
+          || (tasks.focus_kps || []).length > 0
+          || (tasks.boost_items || []).some((b) => b && b.type === 'memory'),
+        nonfiction: (tasks.nonfiction_ids || []).length > 0,
+        microListen: (tasks.micro_listen_ids || []).length > 0,
+        uoeDrill: (tasks.uoe_drill_ids || []).length > 0,
+        library: Object.keys(tasks.reading || {}).length > 0,
+        videoStudy: (tasks.video_units || []).length > 0 || (tasks.videos || []).length > 0,
+        nce2: (tasks.nce2_units || []).length > 0,
+        fcePapers: (tasks.fce || []).length > 0,
+      }
+      headerInner.querySelectorAll('#tabs .tab').forEach((btn) => {
+        const k = btn.dataset.view
+        if (k in has) btn.hidden = !has[k]
+      })
+    }
+    const fbBtn = headerInner.querySelector('#tabs .tab[data-view="feedback"]')
+    if (fbBtn && fbRecent && fbRecent.total > 0) {
+      fbBtn.textContent = `批改反馈 (${fbRecent.total})`
+    }
     mountBirthdayGreeting(greet, {
       root: app,
       localStorage: window.localStorage,
