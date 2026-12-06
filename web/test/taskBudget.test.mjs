@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import {
+  WEEKLY_BUDGET_MIN,
+  buildDailyCandidates,
+  defaultDailyTarget,
+  estimateItemMinutes,
+  estimateWeeklyPlanMinutes,
+  isWeekendIso,
+  itemHref,
+  presetsForDate,
+  suggestDailyPick,
+} from '../src/views/taskBudget.js'
+
+test('工作日默认 20 分钟，周末默认 45 分钟', () => {
+  assert.equal(isWeekendIso('2026-12-07'), false) // 周一
+  assert.equal(defaultDailyTarget('2026-12-07'), 20)
+  assert.deepEqual(presetsForDate('2026-12-07'), [15, 20, 30])
+
+  assert.equal(isWeekendIso('2026-12-12'), true) // 周六
+  assert.equal(isWeekendIso('2026-12-13'), true) // 周日
+  assert.equal(defaultDailyTarget('2026-12-12'), 45)
+  assert.deepEqual(presetsForDate('2026-12-12'), [20, 45, 90])
+})
+
+test('单项耗时与跳转链接映射准确', () => {
+  assert.equal(estimateItemMinutes({ type: 'micro' }), 5)
+  assert.equal(estimateItemMinutes({ type: 'micro_listen' }), 6)
+  assert.equal(estimateItemMinutes({ type: 'uoe_drill' }), 8)
+  assert.equal(estimateItemMinutes({ type: 'nonfiction' }), 12)
+  assert.equal(estimateItemMinutes({ type: 'fce' }), 20)
+  assert.equal(estimateItemMinutes({ type: 'lecture' }), 25)
+  assert.equal(estimateItemMinutes({ type: 'boost', boost: { kind: 'retell' } }), 6)
+  assert.equal(estimateItemMinutes({ type: 'boost', boost: { kind: 'memory' } }), 4)
+
+  assert.equal(itemHref({ type: 'micro_listen' }), '#/microListen')
+  assert.equal(itemHref({ type: 'uoe_drill' }), '#/uoeDrill')
+  assert.equal(itemHref({ type: 'nonfiction' }), '#/nonfiction')
+  assert.equal(itemHref({ type: 'video', video_id: 'abc123' }), '#/videoStudy?vid=abc123')
+  assert.equal(itemHref({ type: 'nce2', lesson_id: 19 }), '#/nce2?lid=19')
+  assert.equal(itemHref({ type: 'lecture' }), '#/topics')
+})
+
+test('今日自选推荐：优先当日必清与短任务，不强塞课余泛读，凑齐约 20 分钟', () => {
+  const candidates = buildDailyCandidates({
+    loop: {
+      recite: { due: 16, overdue: 4, clear: false },
+      micro: { slot: true, done: false, answered: 0, total: 3 },
+    },
+    weekPool: [
+      { key: 'reading:1', type: 'reading', text: '泛读 Percy Jackson', done: false },
+      { key: 'ml:t1p1q1', type: 'micro_listen', text: '听力微精听 · T1 P1 Q1', done: false },
+      { key: 'nf:nf-1', type: 'nonfiction', text: 'Non-Fiction《Robots》', done: false },
+      { key: 'lecture:32', type: 'lecture', text: '第32讲 学+测', done: false },
+    ],
+  })
+
+  const keys = suggestDailyPick(candidates, 20)
+  assert.ok(keys.includes('daily:vocab_review'))
+  assert.ok(keys.includes('daily:micro'))
+  assert.ok(keys.includes('ml:t1p1q1'))
+  assert.equal(keys.includes('reading:1'), false)
+  assert.equal(keys.includes('lecture:32'), false)
+
+  const pickedMin = keys.reduce((s, k) => s + candidates.find((c) => c.key === k).minutes, 0)
+  assert.ok(pickedMin >= 15 && pickedMin <= 25, `pickedMin=${pickedMin}`)
+})
+
+test('仅剩大任务时保底选中 1 项，保留已完成 fixedKeys', () => {
+  const candidates = buildDailyCandidates({
+    weekPool: [
+      { key: 'ml:done', type: 'micro_listen', text: '已完成微精听', done: true },
+      { key: 'lecture:32', type: 'lecture', text: '第32讲 学+测', done: false },
+    ],
+  })
+  const keys = suggestDailyPick(candidates, 15, { fixedKeys: ['ml:done'] })
+  assert.deepEqual(keys, ['ml:done'])
+
+  const fresh = suggestDailyPick([
+    { key: 'lecture:32', type: 'lecture', text: '第32讲', minutes: 25, done: false },
+  ], 15)
+  assert.deepEqual(fresh, ['lecture:32'])
+})
+
+test('教师周耗时预算条：区分结构化耗时与课余泛读，超过 190 分钟预警', () => {
+  const light = estimateWeeklyPlanMinutes({
+    micro: 1,
+    vocab_goal: 100,
+    vocab_new: 100,
+    micro_listen_ids: ['c1', 'c2', 'c3'],
+    uoe_drill_ids: ['u1', 'u2'],
+    nonfiction_ids: ['n1', 'n2'],
+    nce2_units: [{ lessons: [1, 2], task_mode: 'shadow' }],
+    fce: ['Test 1 · RUE P5'],
+    reading: { '1': [20, 21, 22] },
+  }, 100)
+  assert.equal(light.budgetMin, WEEKLY_BUDGET_MIN)
+  assert.equal(light.overBudget, false)
+  assert.ok(light.readingMin > 0)
+
+  const heavy = estimateWeeklyPlanMinutes({
+    micro: 1,
+    vocab_goal: 140,
+    vocab_new: 140,
+    lectures: [32, 33],
+    hw_papers: [32],
+    nce2_units: [{ lessons: [1, 2, 3, 4, 5], task_mode: 'shadow' }],
+    nonfiction_ids: ['n1', 'n2', 'n3'],
+    fce: ['Test 1 · RUE P5', 'Test 1 · RUE P6'],
+    video_units: [{ vids: ['v1', 'v2'] }],
+  }, 140)
+  assert.equal(heavy.overBudget, true)
+  assert.ok(heavy.structuredMin > WEEKLY_BUDGET_MIN)
+})

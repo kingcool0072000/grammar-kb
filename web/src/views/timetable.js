@@ -7,6 +7,10 @@ import {
 } from './boostNav.js'
 import { mountVocabCalendar } from './recite/calendar.js'
 import { mountLeaguePanel } from './leaderboard.js'
+import {
+  buildDailyCandidates, defaultDailyTarget, estimateItemMinutes,
+  itemHref, presetsForDate, suggestDailyPick,
+} from './taskBudget.js'
 
 // 学生版 · 课程表：教师计划看板-周计划的只读镜像（/plan/my-week，
 // week_view 同源数据）。只看自己 + 本周；展示周拆解汇总 + 周一至周日
@@ -180,6 +184,7 @@ export async function mountTimetable(el) {
       <p>本周（${d.week_start || ''} 起）${studentWeekRate(d.completion)} · 这一周哪天做完都算，过了周日夜里就定了；微练习要当天打卡</p>
     </div>
     <div id="tt-league"></div>
+    <div id="tt-daily-pick"></div>
     ${loop ? loopCardHtml(loop) : ''}
     <div id="tt-micro"></div>
     <div id="tt-loop"></div>
@@ -200,6 +205,16 @@ export async function mountTimetable(el) {
   // 周计划 notes 仍由接口返回、教师保存时原样写回。学生课程表不再画这一块。
   if (loop) bindLoopCard(el, loop, boostRows)
   bindBoostRows(el, boostRows)
+  mountDailyPicker(el.querySelector('#tt-daily-pick'), {
+    weekStart: d.week_start || '',
+    date: loopDate,
+    weekPool: d.week_pool || [],
+    loop,
+    microCheckins: d.micro_checkins || [],
+    boostRows,
+    rootEl: el,
+  })
+  bindPoolLinks(el, boostRows)
   mountLeaguePanel(el.querySelector('#tt-league'), { role: 'student' })
   renderReviewStrip(el.querySelector('#tt-loop'))
   renderMicroCard(el.querySelector('#tt-micro'), d.micro_enabled, d.micro_checkins)
@@ -359,14 +374,14 @@ function launchBoost(el, boostRows, itemRef, kind) {
     navigate: (hash) => { location.hash = hash },
     openRetell: (opts) => openBoostRetell({
       ...opts,
-      onSubmitted: () => markBoostDone(el),
+      onSubmitted: () => markBoostDone(el, itemRef),
     }),
   })
 }
 
 // 句型复述提交成功后，把本页提升档的格子和今天的任务行就地翻成完成态
 // （后端口径「当日有提交即完成」，刷新后与服务器状态一致）
-function markBoostDone(el) {
+function markBoostDone(el, itemRef = '') {
   el.querySelectorAll('[data-boost-cell]').forEach((c) => {
     c.classList.remove('todo', 'na')
     c.classList.add('done')
@@ -375,6 +390,7 @@ function markBoostDone(el) {
     const go = c.querySelector('[data-boost-go]')
     if (go) go.remove()
   })
+  if (el._onDailyBoostDone && itemRef) el._onDailyBoostDone(itemRef)
   // 只翻今天格子里的行：未来提升日的行不受今天提交影响
   const todayCell = el.querySelector('.tt-day.today')
   if (!todayCell) return
@@ -498,16 +514,267 @@ function checkinStripHtml(rows) {
 
 function weekPoolHtml(pool) {
   if (!Array.isArray(pool) || !pool.length) return ''
-  const rows = pool.map((t) => `
-    <div class="tt-pool-item ${t.done ? 'ok' : ''}">
-      <span>${escapeHtml(t.text || t.key || '')}</span>
-      ${t.done ? '<b>✓</b>' : '<b class="wait">未完成</b>'}
-    </div>`).join('')
+  const rows = pool.map((t) => {
+    const mins = estimateItemMinutes(t)
+    const minTag = t.type === 'reading'
+      ? '<i class="tt-min-pill casual">课余泛读</i>'
+      : `<i class="tt-min-pill">${mins}分钟</i>`
+    const href = itemHref(t)
+    const isBoost = Boolean(t.boost && t.boost.configured)
+    const status = t.done ? '<b>✓</b>' : '<b class="wait">未完成</b>'
+    const inner = `<span>${escapeHtml(t.text || t.key || '')}</span>${minTag}${status}`
+    if (isBoost) {
+      return `<button type="button" class="tt-pool-item link ${t.done ? 'ok' : ''}" data-boost-ref="${escAttr(t.boost.item_ref || '')}" data-boost-kind="${escAttr(t.boost.kind || '')}">${inner}</button>`
+    }
+    if (href) {
+      return `<a class="tt-pool-item link ${t.done ? 'ok' : ''}" href="${escAttr(href)}">${inner}</a>`
+    }
+    return `<div class="tt-pool-item ${t.done ? 'ok' : ''}">${inner}</div>`
+  }).join('')
   return `
     <section class="tt-pool card">
       <h3>本周作业 <small>这一周哪一天做完都算；过了周日夜里，进度就定了</small></h3>
       <div class="tt-pool-list">${rows}</div>
     </section>`
+}
+
+function bindPoolLinks(el, boostRows) {
+  if (!el || !el.querySelectorAll) return
+  el.querySelectorAll('.tt-pool-item[data-boost-ref]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      launchBoost(el, boostRows, btn.dataset.boostRef, btn.dataset.boostKind)
+    })
+  })
+}
+
+// ---------- 今日自选清单（按预计耗时自选今日短任务，做完准点收工） ----------
+function readDailyPickState(storageKey, defaultTarget) {
+  try {
+    const raw = globalThis.localStorage?.getItem(storageKey)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || !Array.isArray(parsed.keys)) return null
+    return {
+      target: Number(parsed.target) > 0 ? Number(parsed.target) : defaultTarget,
+      keys: parsed.keys.map(String),
+      customized: Boolean(parsed.customized),
+    }
+  } catch {
+    return null
+  }
+}
+
+function writeDailyPickState(storageKey, state) {
+  try {
+    globalThis.localStorage?.setItem(storageKey, JSON.stringify(state))
+  } catch { /* 无痕/测试环境静默忽略 */ }
+}
+
+function mountDailyPicker(host, {
+  weekStart, date, weekPool, loop, microCheckins, boostRows, rootEl,
+}) {
+  if (!host) return
+  const candidates = buildDailyCandidates({ weekPool, loop, microCheckins })
+  if (!candidates.length) {
+    host.innerHTML = ''
+    return
+  }
+
+  const byKey = new Map(candidates.map((c) => [c.key, c]))
+  const storageKey = `gkb-daily-pick:${weekStart || 'w'}:${date || 'd'}`
+  const defTarget = defaultDailyTarget(date)
+  const presets = presetsForDate(date)
+
+  let state = readDailyPickState(storageKey, defTarget)
+  if (!state) {
+    state = {
+      target: defTarget,
+      keys: suggestDailyPick(candidates, defTarget),
+      customized: false,
+    }
+    writeDailyPickState(storageKey, state)
+  } else {
+    // 清理已从本周计划移除的旧 key
+    state.keys = state.keys.filter((k) => byKey.has(k))
+    if (!state.keys.length && !state.customized) {
+      state.keys = suggestDailyPick(candidates, state.target)
+    }
+  }
+
+  let poolOpen = false
+
+  const goItem = (item) => {
+    if (!item) return
+    if (item.boost && item.boost.configured) {
+      launchBoost(rootEl, boostRows, item.boost.item_ref, item.boost.kind)
+      return
+    }
+    if (item.type === 'vocab_review') {
+      try {
+        sessionStorage.setItem('gkb-recite-review', item.reviewMode || 'due')
+      } catch { /* ignore */ }
+      location.hash = '/recite'
+      return
+    }
+    if (item.type === 'vocab') {
+      try { sessionStorage.removeItem('gkb-recite-review') } catch { /* ignore */ }
+      location.hash = '/recite'
+      return
+    }
+    if (item.href) location.hash = item.href.replace(/^#/, '')
+  }
+
+  const render = () => {
+    const picked = state.keys.map((k) => byKey.get(k)).filter(Boolean)
+    const pickedSet = new Set(picked.map((c) => c.key))
+    const totalMin = picked.reduce((s, c) => s + Number(c.minutes || 0), 0)
+    const doneMin = picked.filter((c) => c.done).reduce((s, c) => s + Number(c.minutes || 0), 0)
+    const doneCnt = picked.filter((c) => c.done).length
+    const allDone = picked.length > 0 && doneCnt === picked.length
+    const pct = totalMin > 0 ? Math.min(100, Math.round((doneMin / totalMin) * 100)) : 0
+    const unpickedTodo = candidates
+      .filter((c) => !c.done && !pickedSet.has(c.key))
+      .sort((a, b) => {
+        if (Boolean(a.daily) !== Boolean(b.daily)) return a.daily ? -1 : 1
+        if (Boolean(a.casual) !== Boolean(b.casual)) return a.casual ? 1 : -1
+        return Number(a.minutes || 0) - Number(b.minutes || 0)
+      })
+
+    const presetBtns = presets.map((m) => `
+      <button type="button" class="tt-pick-preset ${state.target === m ? 'on' : ''}" data-pick-target="${m}">${m}分钟</button>
+    `).join('')
+
+    const pickedRows = picked.length
+      ? picked.map((c) => `
+          <div class="tt-pick-row ${c.done ? 'done' : ''}">
+            <div class="tt-pick-main">
+              <span class="tt-pick-title">${escapeHtml(c.text || c.key)}</span>
+              <span class="tt-pick-tags">
+                ${c.daily ? '<i class="tt-pick-tag daily">今日必清</i>' : ''}
+                ${c.casual ? '<i class="tt-pick-tag casual">课余泛读</i>' : `<i class="tt-pick-tag min">${c.minutes}分钟</i>`}
+              </span>
+            </div>
+            <div class="tt-pick-actions">
+              ${c.done
+                ? '<span class="tt-pick-done">已完成 ✓</span>'
+                : `<button type="button" class="tt-pick-go" data-pick-go="${escAttr(c.key)}">去完成 →</button>
+                   <button type="button" class="tt-pick-rm" data-pick-rm="${escAttr(c.key)}" title="移出今日清单">移出</button>`}
+            </div>
+          </div>`).join('')
+      : '<p class="tt-pick-empty">今天还没挑任务，点「帮我凑一套」或在下面选 1–2 个短任务开始。</p>'
+
+    const availHtml = unpickedTodo.length
+      ? `
+        <div class="tt-pick-pool-wrap">
+          <button type="button" class="tt-pick-pool-toggle" data-pick-toggle>
+            ${poolOpen ? '收起可选任务' : `从本周作业里再挑一项（还有 ${unpickedTodo.length} 项未完成）`}
+          </button>
+          ${poolOpen ? `
+            <div class="tt-pick-pool">
+              ${unpickedTodo.map((c) => `
+                <button type="button" class="tt-pick-chip" data-pick-add="${escAttr(c.key)}">
+                  <span>＋ ${escapeHtml(c.text || c.key)}</span>
+                  <i class="tt-min-pill ${c.casual ? 'casual' : ''}">${c.casual ? '课余泛读' : `${c.minutes}分钟`}</i>
+                </button>`).join('')}
+            </div>` : ''}
+        </div>`
+      : ''
+
+    host.innerHTML = `
+      <section class="tt-pickcard card ${allDone ? 'all-done' : ''}">
+        <div class="tt-pick-head">
+          <div>
+            <h3>今日自选清单</h3>
+            <p class="tt-pick-sub">${state.customized ? '按你选的节奏走，做完准点收工' : `已按今日 ${state.target} 分钟预选，可随时增减或换一套`}</p>
+          </div>
+          <div class="tt-pick-ctrl">
+            <div class="tt-pick-presets" role="group" aria-label="今日学习时长">${presetBtns}</div>
+            <button type="button" class="tt-pick-auto" data-pick-auto>帮我凑一套</button>
+          </div>
+        </div>
+        <div class="tt-pick-meter">
+          <div class="tt-pick-meter-txt">
+            <span>已选 <b>${totalMin}</b> 分钟 / 目标 ${state.target} 分钟</span>
+            <span>已完成 <b>${doneCnt}/${picked.length}</b> 项（${doneMin} 分钟）</span>
+          </div>
+          <div class="tt-pick-bar"><i style="width:${pct}%"></i></div>
+        </div>
+        ${allDone ? `<div class="tt-pick-banner">今日自选已通关 · 已完成 ${doneMin} 分钟</div>` : ''}
+        <div class="tt-pick-list">${pickedRows}</div>
+        ${availHtml}
+      </section>`
+
+    host.querySelectorAll('[data-pick-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTarget = Number(btn.dataset.pickTarget) || defTarget
+        state.target = nextTarget
+        if (!state.customized) {
+          const doneKeys = state.keys.filter((k) => byKey.get(k)?.done)
+          state.keys = suggestDailyPick(candidates, nextTarget, { fixedKeys: doneKeys })
+        }
+        writeDailyPickState(storageKey, state)
+        render()
+      })
+    })
+    const autoBtn = host.querySelector('[data-pick-auto]')
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        const doneKeys = state.keys.filter((k) => byKey.get(k)?.done)
+        const prevTodo = state.keys.filter((k) => !byKey.get(k)?.done)
+        let nextKeys = suggestDailyPick(candidates, state.target, {
+          fixedKeys: doneKeys,
+          excludeKeys: prevTodo,
+        })
+        // 如果排除当前项后挑不出新的，回退到全量重选
+        if (nextKeys.length <= doneKeys.length) {
+          nextKeys = suggestDailyPick(candidates, state.target, { fixedKeys: doneKeys })
+        }
+        state.keys = nextKeys
+        state.customized = true
+        writeDailyPickState(storageKey, state)
+        render()
+      })
+    }
+    host.querySelectorAll('[data-pick-go]').forEach((btn) => {
+      btn.addEventListener('click', () => goItem(byKey.get(btn.dataset.pickGo)))
+    })
+    host.querySelectorAll('[data-pick-rm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pickRm
+        state.keys = state.keys.filter((k) => k !== key)
+        state.customized = true
+        writeDailyPickState(storageKey, state)
+        render()
+      })
+    })
+    host.querySelectorAll('[data-pick-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pickAdd
+        if (!state.keys.includes(key)) state.keys.push(key)
+        state.customized = true
+        writeDailyPickState(storageKey, state)
+        render()
+      })
+    })
+    const toggleBtn = host.querySelector('[data-pick-toggle]')
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        poolOpen = !poolOpen
+        render()
+      })
+    }
+  }
+
+  if (rootEl) {
+    rootEl._onDailyBoostDone = (itemRef) => {
+      const hit = candidates.find((c) => c.boost && c.boost.item_ref === itemRef)
+      if (hit) {
+        hit.done = true
+        render()
+      }
+    }
+  }
+  render()
 }
 
 function round1(n) {

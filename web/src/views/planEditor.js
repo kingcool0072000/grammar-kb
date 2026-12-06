@@ -1,6 +1,7 @@
 import { api } from '../api.js'
 import { escapeHtml, escAttr } from '../render.js'
 import { vocabPaperShort } from '../fmt.js'
+import { estimateWeeklyPlanMinutes } from './taskBudget.js'
 import {
   PLAN_ADD_TYPES, appendPlanItem, removePlanItem, applyVocabTarget,
   vocabRowTitle, hwMismatchWarning, completionLine, copyTasks,
@@ -491,6 +492,9 @@ export async function openWeekEditor({
     const pct = (v) => Math.round((100 * v) / tot)
     const pL = pct(c.listen), pS = pct(c.speak), pR = pct(c.read)
     const pW = Math.max(0, 100 - pL - pS - pR)
+    const bud = estimateWeeklyPlanMinutes(tasks, vocabCountFor())
+    const budPct = Math.min(100, Math.round((bud.structuredMin / bud.budgetMin) * 100))
+    const overDiff = bud.structuredMin - bud.budgetMin
     return `
       <div class="pe-skill-mix">
         <div class="pe-skill-mix-head">
@@ -507,6 +511,13 @@ export async function openWeekEditor({
           ${pS ? `<span class="sk-seg sk-s" style="width:${pS}%"></span>` : ''}
           ${pR ? `<span class="sk-seg sk-r" style="width:${pR}%"></span>` : ''}
           ${pW ? `<span class="sk-seg sk-w" style="width:${pW}%"></span>` : ''}
+        </div>
+        <div class="pe-budget-row ${bud.overBudget ? 'over' : ''}">
+          <div class="pe-budget-head">
+            <span>结构化预计耗时 <b>${bud.structuredMin} 分钟</b> / 建议 ≤${bud.budgetMin} 分钟${bud.readingMin ? `（另含课余泛读约 ${bud.readingMin} 分钟）` : ''}</span>
+            ${bud.overBudget ? `<i class="pe-budget-warn">超出约 ${overDiff} 分钟，可适当减频</i>` : '<i class="pe-budget-ok">节奏合适（早 20×5 + 周末 90）</i>'}
+          </div>
+          <div class="pe-budget-bar"><i style="width:${budPct}%"></i></div>
         </div>
       </div>`
   }
