@@ -160,20 +160,20 @@ export function nce2UnitLessons(tasks) {
 /** 视频加一组：vids 必须正好 2 个；组内和本周已有的不重复。不再写工作日/周末摊法。 */
 export function appendVideoUnit(tasks, vids) {
   const t = copyTasks(tasks)
-  const list = [...new Set((vids || []).map(String))]
-  if (list.length !== 2) return t
+  const list = [...new Set((vids || []).map(String).filter(Boolean))]
+  if (list.length < 1) return t
   const taken = videoUnitVids(t)
   if (list.some((v) => taken.includes(v))) return t
   t.video_units = [...(t.video_units || []), { vids: list }]
   return t
 }
 
-/** NCE2 听力加一组：1–5 课；防重跨组同课；lessons 升序；task_mode 缺省 shadow（跟读）。 */
+/** NCE2 听力加一组：1 课或多课（不限上限）；防重跨组同课；lessons 升序；task_mode 缺省 shadow（跟读）。 */
 export function appendNce2Unit(tasks, lessonIds, _mode, taskMode) {
   const t = copyTasks(tasks)
   const list = [...new Set((lessonIds || []).map(Number).filter((n) => Number.isFinite(n)))]
     .sort((a, b) => a - b)
-  if (list.length < 1 || list.length > 5) return t
+  if (list.length < 1) return t
   const taken = nce2UnitLessons(t)
   if (list.some((n) => taken.includes(n))) return t
   t.nce2_units = [
@@ -519,8 +519,8 @@ export const PLAN_ADD_TYPES = [
   { id: 'lecture', skill: '写/词法', label: '语法课程', hint: '排进本周，哪天学完都算' },
   { id: 'hw_paper', skill: '写/词法', label: '作业卷', hint: '按讲次，登记作业卷成绩才算完成' },
   { id: 'vocab', skill: '写/词法', label: '词汇目标', hint: '本周在某一级新掌握多少个词' },
-  { id: 'video', skill: '听/说', label: '视频学习', hint: '2 个一组；这一周哪天看完都算' },
-  { id: 'nce2', skill: '听/说', label: 'NCE2 听力', hint: '1–5 课一组；这一周哪天做完都算' },
+  { id: 'video', skill: '听/说', label: '视频学习', hint: '可勾选 1 个或多个视频；这一周哪天看完都算' },
+  { id: 'nce2', skill: '听/说', label: 'NCE2 听力', hint: '可勾选 1 课或多课；这一周哪天做完都算' },
   { id: 'reading', skill: '读', label: '泛读书目', hint: '按章加入，这一周读完即可' },
   { id: 'fce', skill: '综合', label: 'FCE 大题', hint: '排进本周，这一周哪天交都算' },
   { id: 'paper', skill: '写/词法', label: '单词试卷', hint: '排进本周，这一周哪天登记都算' },

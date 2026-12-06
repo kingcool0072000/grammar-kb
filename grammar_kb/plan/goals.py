@@ -142,7 +142,10 @@ class GoalsMixin:
         """
         done: dict[str, list] = {"lectures": [], "fce_parts": [],
                                  "articles": [], "vocab_levels": [],
-                                 "books": [], "hw_papers": []}
+                                 "books": [], "hw_papers": [],
+                                 "videos": [], "nce2": [],
+                                 "nonfiction": [], "micro_listen": [],
+                                 "uoe_drills": []}
         # 讲次/作业卷走统一判定内核（成绩 ∪ 专题，按学生过滤）
         done["lectures"] = sorted(self.lecture_done(None, None, user, "lecture"))
         done["hw_papers"] = sorted(self.lecture_done(None, None, user, "hw"))
@@ -167,6 +170,32 @@ class GoalsMixin:
                         "SELECT DISTINCT level FROM vocab_exams"
                         " WHERE user = ? AND score >= ?", (user, PASS_SCORE)):
                         done["vocab_levels"].append(r[0])
+                if "video_retell" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT vid FROM video_retell"
+                        " WHERE user = ? AND COALESCE(ref_kind, '') != 'pattern'"
+                        " AND vid IS NOT NULL", (user,)):
+                        done["videos"].append(str(r[0]))
+                if "nce2_submission" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT lesson_id FROM nce2_submission"
+                        " WHERE user = ? AND lesson_id IS NOT NULL", (user,)):
+                        done["nce2"].append(int(r[0]))
+                if "nonfiction_attempts" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT article_id FROM nonfiction_attempts"
+                        " WHERE user = ?", (user,)):
+                        done["nonfiction"].append(str(r[0]))
+                if "fce_listen_attempts" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT clip_id FROM fce_listen_attempts"
+                        " WHERE user = ?", (user,)):
+                        done["micro_listen"].append(str(r[0]))
+                if "uoe_drill_attempts" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT set_id FROM uoe_drill_attempts"
+                        " WHERE user = ?", (user,)):
+                        done["uoe_drills"].append(str(r[0]))
         except sqlite3.Error:
             pass
         conn2 = self._lib_connect()

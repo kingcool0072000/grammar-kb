@@ -331,33 +331,39 @@ export async function openWeekEditor({
       })
     }
     if (type === 'nonfiction') {
+      const doneNf = new Set((done.nonfiction || []).map(String))
       return nonfictionList.map((a) => ({
         value: String(a.id),
         label: `第${a.week}组 · ${a.title}（${a.word_count}词）`,
         title: `${a.topic} · ${a.title}`,
         taken: takenOf('nonfiction', a.id),
-        goalish: true,
-        mark: a.topic,
+        learned: doneNf.has(String(a.id)),
+        goalish: !doneNf.has(String(a.id)),
+        mark: doneNf.has(String(a.id)) ? '已学' : a.topic,
       }))
     }
     if (type === 'micro_listen') {
+      const doneMl = new Set((done.micro_listen || []).map(String))
       return microListenList.map((c) => ({
         value: String(c.id),
         label: `${c.title}（${c.duration_sec}s）`,
         title: c.title,
         taken: takenOf('micro_listen', c.id),
-        goalish: true,
-        mark: `T${c.test_id} P${c.part}`,
+        learned: doneMl.has(String(c.id)),
+        goalish: !doneMl.has(String(c.id)),
+        mark: doneMl.has(String(c.id)) ? '已学' : `T${c.test_id} P${c.part}`,
       }))
     }
     if (type === 'uoe_drill') {
+      const doneUoe = new Set((done.uoe_drills || []).map(String))
       return uoeDrillList.map((u) => ({
         value: String(u.id),
         label: u.title,
         title: `${u.title} ${u.subtitle || ''}`,
         taken: takenOf('uoe_drill', u.id),
-        goalish: true,
-        mark: u.category === 'wordform' ? '词形' : '搭配',
+        learned: doneUoe.has(String(u.id)),
+        goalish: !doneUoe.has(String(u.id)),
+        mark: doneUoe.has(String(u.id)) ? '已学' : (u.category === 'wordform' ? '词形' : '搭配'),
       }))
     }
     return []
@@ -508,6 +514,8 @@ export async function openWeekEditor({
   function paint() {
     const prev = dlg.querySelector('.plan-editor-body')
     const sc = prev?.scrollTop || 0
+    const prevPicks = dlg.querySelector('.pe-wiz-picks')
+    const picksSc = prevPicks?.scrollTop || 0
     const list = rows()
     const warn = warnText()
     const danger = !!vocabLevelWarning(tasks, vocabWeek)
@@ -549,6 +557,8 @@ export async function openWeekEditor({
       </div>`
     const next = dlg.querySelector('.plan-editor-body')
     if (next) next.scrollTop = sc
+    const nextPicks = dlg.querySelector('.pe-wiz-picks')
+    if (nextPicks) nextPicks.scrollTop = picksSc
     bind()
     schedulePreview()
   }
@@ -667,9 +677,15 @@ export async function openWeekEditor({
       ? '<p class="pe-wiz-hint">总目标里没有还没完成的，下面先列出全部。</p>' : ''
     if (!items.length) return '<p class="muted">没有可选项。先到备课里准备内容。</p>'
     return `${note}
-      <label class="pe-speak"><input type="checkbox" id="pe-show-all" ${showAll ? 'checked' : ''}/> 显示全部（含已完成、总目标以外）</label>
-      <div class="pe-wiz-picks">${use.map((it) =>
-        `<button type="button" class="pe-pick ${it.taken ? 'taken' : ''}" data-pick="${escAttr(it.value)}" title="${escAttr(it.title || it.label)}" ${it.taken ? 'disabled' : ''}>${escapeHtml(it.label)}${it.taken ? ' · 已在本周' : ''}${it.mark ? ` · ${escapeHtml(it.mark)}` : ''}</button>`).join('')}</div>`
+      <label class="pe-speak"><input type="checkbox" id="pe-show-all" ${showAll ? 'checked' : ''}/> 显示全部（含已学、总目标以外）</label>
+      <div class="pe-wiz-picks">${use.map((it) => {
+        const isDone = Boolean(it.learned || /已学过|卷已考过|已做过|已学/.test(it.mark || ''))
+        return `<label class="pe-chk-item ${it.taken ? 'taken' : (isDone ? 'learned' : 'unlearned')}" title="${escAttr(it.title || it.label)}">
+          <input type="checkbox" data-pick="${escAttr(it.value)}" ${it.taken ? 'checked disabled' : ''}/>
+          <span class="pe-chk-txt">${escapeHtml(it.label)}</span>
+          ${it.taken ? '<em class="pe-tag-taken">已在本周</em>' : (isDone ? '<em class="pe-tag-learned">已学</em>' : (it.mark ? `<em class="pe-tag-meta">${escapeHtml(it.mark)}</em>` : '<em class="pe-tag-new">未学</em>'))}
+        </label>`
+      }).join('')}</div>`
   }
 
   function readingAddHtml() {
@@ -687,34 +703,44 @@ export async function openWeekEditor({
 
   function videoAddHtml() {
     if (!videos.length) return '<p class="muted">还没有上架视频。先到备课里添加。</p>'
+    const doneVids = new Set((done.videos || []).map(String))
     const list = showAll ? videos : videos.filter((v) => !takenOf('video', v.vid))
     return `<label class="pe-speak"><input type="checkbox" id="pe-show-all" ${showAll ? 'checked' : ''}/> 连本周已有的视频一起显示</label>
-      <p class="pe-wiz-hint">勾 2 个为一组再放。这一周哪天看完都算，过了周日夜里再交记在下一周。</p>
-      ${pickNote ? `<p class="pe-wiz-hint">${escapeHtml(pickNote)}</p>` : ''}
+      <p class="pe-wiz-hint">可勾选 1 个或多个视频加入本周（绿底 = 已学过，白底 = 未学）。</p>
       <div class="pe-wiz-picks">${(list.length ? list : videos).map((v) => {
         const on = videoPick.includes(v.vid)
         const taken = takenOf('video', v.vid)
-        return `<button type="button" class="pe-pick ${on ? 'on' : ''} ${taken ? 'taken' : ''}" data-vid-pick="${escAttr(v.vid)}" ${taken ? 'disabled' : ''}>${escapeHtml(String(v.title || v.vid).slice(0, 42))}${taken ? ' · 已在本周' : ''}</button>`
+        const learned = doneVids.has(String(v.vid))
+        return `<label class="pe-chk-item ${on ? 'on' : ''} ${taken ? 'taken' : (learned ? 'learned' : 'unlearned')}">
+          <input type="checkbox" data-vid-pick="${escAttr(v.vid)}" ${on || taken ? 'checked' : ''} ${taken ? 'disabled' : ''}/>
+          <span class="pe-chk-txt">${escapeHtml(String(v.title || v.vid).slice(0, 42))}</span>
+          ${taken ? '<em class="pe-tag-taken">已在本周</em>' : (learned ? '<em class="pe-tag-learned">已学</em>' : '<em class="pe-tag-new">未学</em>')}
+        </label>`
       }).join('')}</div>
-      <div><button class="btn-primary" id="pe-vid-add" type="button" ${videoPick.length === 2 ? '' : 'disabled'}>放入清单（一组，已勾 ${videoPick.length}/2 个）</button></div>`
+      <div><button class="btn-primary" id="pe-vid-add" type="button" ${videoPick.length >= 1 ? '' : 'disabled'}>放入清单（已勾 ${videoPick.length} 个）</button></div>`
   }
 
-  /** NCE2 听力：勾 1–5 课 + 摊法 + 完成方式（跟读默认），就能放入。 */
+  /** NCE2 听力：可勾选 1 课或多课（不限上限）+ 完成方式（跟读默认），区分已学/未学颜色。 */
   function nce2AddHtml() {
     if (!nce2Lessons.length) return '<p class="muted">还没有可布置的 NCE2 听力课（有音频的课才会出现在这里）。</p>'
+    const doneNce2 = new Set((done.nce2 || []).map(Number))
     const list = showAll ? nce2Lessons : nce2Lessons.filter((l) => !takenOf('nce2', l.id))
     return `<label class="pe-speak"><input type="checkbox" id="pe-show-all" ${showAll ? 'checked' : ''}/> 连本周已有的课一起显示</label>
-      <p class="pe-wiz-hint">勾 1–5 课为一组再放。这一周哪天做完都算。跟读 = 听一句跟一句读，精听 = 只听不跟读。</p>
-      ${pickNote ? `<p class="pe-wiz-hint">${escapeHtml(pickNote)}</p>` : ''}
+      <p class="pe-wiz-hint">可勾选 1 课或多课加入本周（绿底 = 已学过，白底 = 未学）。跟读 = 听一句跟一句读，精听 = 只听不跟读。</p>
       <div class="pe-wiz-picks">${(list.length ? list : nce2Lessons).map((l) => {
         const on = nce2Pick.includes(Number(l.id))
         const taken = takenOf('nce2', l.id)
+        const learned = doneNce2.has(Number(l.id))
         const words = Number(l.n_words) > 0 ? ` · ${Number(l.n_words)} 词` : ''
-        return `<button type="button" class="pe-pick ${on ? 'on' : ''} ${taken ? 'taken' : ''}" data-nce2-pick="${Number(l.id)}" ${taken ? 'disabled' : ''}>第${l.id}课 ${escapeHtml(String(l.title || '').slice(0, 30))}${words}${taken ? ' · 已在本周' : ''}</button>`
+        return `<label class="pe-chk-item ${on ? 'on' : ''} ${taken ? 'taken' : (learned ? 'learned' : 'unlearned')}">
+          <input type="checkbox" data-nce2-pick="${Number(l.id)}" ${on || taken ? 'checked' : ''} ${taken ? 'disabled' : ''}/>
+          <span class="pe-chk-txt">第${l.id}课 ${escapeHtml(String(l.title || '').slice(0, 30))}${words}</span>
+          ${taken ? '<em class="pe-tag-taken">已在本周</em>' : (learned ? '<em class="pe-tag-learned">已学</em>' : '<em class="pe-tag-new">未学</em>')}
+        </label>`
       }).join('')}</div>
       <label class="pe-speak"><input type="radio" name="pe-nce2-task" value="shadow" ${nce2Task === 'shadow' ? 'checked' : ''}/> 听力跟读（默认）</label>
       <label class="pe-speak"><input type="radio" name="pe-nce2-task" value="listen" ${nce2Task === 'listen' ? 'checked' : ''}/> 仅精听</label>
-      <div><button class="btn-primary" id="pe-nce2-add" type="button" ${nce2Pick.length >= 1 && nce2Pick.length <= 5 ? '' : 'disabled'}>放入清单（一组，已勾 ${nce2Pick.length}/5 课）</button></div>`
+      <div><button class="btn-primary" id="pe-nce2-add" type="button" ${nce2Pick.length >= 1 ? '' : 'disabled'}>放入清单（已勾 ${nce2Pick.length} 课）</button></div>`
   }
 
   function microAddHtml() {
@@ -782,8 +808,10 @@ export async function openWeekEditor({
     })
     const show = dlg.querySelector('#pe-show-all')
     if (show) show.addEventListener('change', () => { showAll = show.checked; paint() })
-    dlg.querySelectorAll('[data-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => { if (!btn.disabled) applyPick(btn.dataset.pick) })
+    dlg.querySelectorAll('[data-pick]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        if (!inp.disabled && inp.checked) applyPick(inp.dataset.pick)
+      })
     })
     bindVocab('pe-v', true)
     bindVocab('pe-add', false)
@@ -826,26 +854,22 @@ export async function openWeekEditor({
       addOpen = false
       paint()
     })
-    dlg.querySelectorAll('[data-vid-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const vid = btn.dataset.vidPick
+    const vidAdd = dlg.querySelector('#pe-vid-add')
+    dlg.querySelectorAll('[data-vid-pick]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const vid = inp.dataset.vidPick
         const i = videoPick.indexOf(vid)
-        if (i >= 0) {
-          videoPick.splice(i, 1)
-          pickNote = ''
-        } else if (videoPick.length >= 2) {
-          // 最小单元 = 2：勾第 3 个时拒绝并提示
-          pickNote = '一组最多勾 2 个：先取消一个勾选再换。'
-        } else {
-          videoPick.push(vid)
-          pickNote = ''
+        if (inp.checked && i < 0) videoPick.push(vid)
+        else if (!inp.checked && i >= 0) videoPick.splice(i, 1)
+        inp.closest('.pe-chk-item')?.classList.toggle('on', inp.checked)
+        if (vidAdd) {
+          vidAdd.disabled = videoPick.length < 1
+          vidAdd.textContent = `放入清单（已勾 ${videoPick.length} 个）`
         }
-        paint()
       })
     })
-    const vidAdd = dlg.querySelector('#pe-vid-add')
     if (vidAdd) vidAdd.addEventListener('click', () => {
-      if (videoPick.length !== 2) return
+      if (videoPick.length < 1) return
       tasks = appendVideoUnit(tasks, videoPick)
       openKey = `video-unit:${(tasks.video_units || []).length - 1}`
       videoPick = []
@@ -853,26 +877,22 @@ export async function openWeekEditor({
       addOpen = false
       paint()
     })
-    dlg.querySelectorAll('[data-nce2-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const no = Number(btn.dataset.nce2Pick)
+    const nce2Add = dlg.querySelector('#pe-nce2-add')
+    dlg.querySelectorAll('[data-nce2-pick]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        const no = Number(inp.dataset.nce2Pick)
         const i = nce2Pick.indexOf(no)
-        if (i >= 0) {
-          nce2Pick.splice(i, 1)
-          pickNote = ''
-        } else if (nce2Pick.length >= 5) {
-          // 最小单元 = 1–5 课：勾第 6 课时拒绝并提示
-          pickNote = '一组最多勾 5 课：先取消一个勾选再换。'
-        } else {
-          nce2Pick.push(no)
-          pickNote = ''
+        if (inp.checked && i < 0) nce2Pick.push(no)
+        else if (!inp.checked && i >= 0) nce2Pick.splice(i, 1)
+        inp.closest('.pe-chk-item')?.classList.toggle('on', inp.checked)
+        if (nce2Add) {
+          nce2Add.disabled = nce2Pick.length < 1
+          nce2Add.textContent = `放入清单（已勾 ${nce2Pick.length} 课）`
         }
-        paint()
       })
     })
-    const nce2Add = dlg.querySelector('#pe-nce2-add')
     if (nce2Add) nce2Add.addEventListener('click', () => {
-      if (nce2Pick.length < 1 || nce2Pick.length > 5) return
+      if (nce2Pick.length < 1) return
       tasks = appendNce2Unit(tasks, nce2Pick, undefined, nce2Task)
       openKey = `nce2-unit:${(tasks.nce2_units || []).length - 1}`
       nce2Pick = []
