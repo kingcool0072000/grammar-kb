@@ -22,8 +22,9 @@ def register_league(app, ctx):
     ):
         """本周或历史周排行榜。学生只能看自己的小组榜；教师可指定学生。"""
         u = user if (request.state.role == "teacher" and user) else request.state.user
-        data = league.board(plan, recite, u, week_start=week_start)
-        if request.state.role != "teacher":
+        is_teacher = request.state.role == "teacher"
+        data = league.board(plan, recite, u, week_start=week_start, preview_future=is_teacher)
+        if not is_teacher:
             data = {k: v for k, v in data.items() if k != "daily_schedule"}
         return _ok(data)
 
@@ -85,7 +86,7 @@ def register_league(app, ctx):
         u = str(p.get("user") or "malin")
         ws = p.get("week_start")
         league.regenerate_schedule(u, week_start=ws)
-        return _ok(league.board(plan, recite, u, week_start=ws))
+        return _ok(league.board(plan, recite, u, week_start=ws, preview_future=True))
 
     @app.get("/league/settings")
     def league_settings_get(request: "fastapi.Request"):

@@ -21,7 +21,9 @@ from .http import _ok
 from .routes_analytics import register_analytics
 from .routes_atlas import register_atlas
 from .routes_fce_micro import register_fce_micro_listen
+from .routes_fce_uoe import register_fce_uoe_drill
 from .routes_league import register_league
+from .routes_sop import register_sop
 from .routes_library import register_library
 from .routes_micro import register_micro
 from .routes_nce2 import register_nce2
@@ -83,6 +85,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     from ..league import LeagueStore
     from ..nonfiction import NonFictionStore
     from ..fce_micro_listen import FceMicroListenStore
+    from ..fce_uoe_drill import UoeDrillStore
+    from ..sop import SopStore
 
     # exam 库路径在此先落定：显式传 None 时解析为环境变量/默认路径，
     # 避免下游 store 拿到 None 落错文件。fce 系 store 均内部解析默认（无此风险）。
@@ -125,6 +129,10 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     nonfiction = NonFictionStore(fce_db_path)
     # FCE 听力微精听（40~90 秒短音频切片 + 拆坑原文 + 复听打卡）
     fce_micro_listen = FceMicroListenStore(fce_db_path)
+    # FCE 语用微操（固定搭配与短语动词 + 词形变形高频微训练）
+    uoe_drill = UoeDrillStore(fce_db_path)
+    # 做题 SOP 错题断点贴标 + 教师端 5 大原子能力审计
+    sop = SopStore(fce_db_path)
     # 泛读馆（整本书英文泛读）：路径解析沿 fce_query 模式
     # （GRAMMAR_KB_LIBRARY_DB/GRAMMAR_KB_LIBRARY_DIR → data/）
     library = LibraryStore()
@@ -276,6 +284,12 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         # FCE 听力微精听（学生排课门控片段列表、音频、交卷拆坑、复听打卡）
         ("GET", "/fce-micro-listen/clips"),
         ("POST", "/fce-micro-listen/clips/"),
+        # FCE 语用微操（固定搭配 + 词形变形）
+        ("GET", "/uoe-drills/sets"),
+        ("POST", "/uoe-drills/sets/"),
+        # 做题 SOP 错题 10 秒断点贴标
+        ("GET", "/sop/error-tags"),
+        ("POST", "/sop/error-tags"),
     )
 
     @app.middleware("http")
@@ -388,6 +402,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         vocab_paper=vocab_paper, micro=micro,
         league=league, nonfiction=nonfiction,
         fce_micro_listen=fce_micro_listen,
+        uoe_drill=uoe_drill, sop=sop,
         library=library, audio_dir=audio_dir,
     )
     # 注册顺序与拆分前 create_app 内的定义顺序一致（路径重叠时先注册者优先）
@@ -411,6 +426,10 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     register_nonfiction(app, ctx)
     # FCE 听力微精听
     register_fce_micro_listen(app, ctx)
+    # FCE 语用微操（固定搭配 / 词形变形）
+    register_fce_uoe_drill(app, ctx)
+    # 做题 SOP 错题断点贴标与教师审计
+    register_sop(app, ctx)
 
     # ---- 静态前端（可选）：web/dist 构建产物由本进程直接服务 ----
     # 前端以 /api 调后端；开发期走 Vite 代理（剥前缀），部署期由下面

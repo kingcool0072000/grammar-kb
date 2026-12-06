@@ -25,6 +25,7 @@ function copyTasks(tasks) {
   if (Array.isArray(t.vocab_papers)) t.vocab_papers = [...t.vocab_papers]
   if (Array.isArray(t.nonfiction_ids)) t.nonfiction_ids = [...t.nonfiction_ids].map(String)
   if (Array.isArray(t.micro_listen_ids)) t.micro_listen_ids = [...t.micro_listen_ids].map(String)
+  if (Array.isArray(t.uoe_drill_ids)) t.uoe_drill_ids = [...t.uoe_drill_ids].map(String)
   if (Array.isArray(t.article_units)) {
     t.article_units = t.article_units.map((u) => keptMode(
       { ids: (u?.ids || []).map(Number) }, u, true))
@@ -456,6 +457,9 @@ export function appendPlanItem(tasks, item) {
     case 'micro_listen':
       t.micro_listen_ids = pushUnique(t.micro_listen_ids, String(item.clip_id), false)
       break
+    case 'uoe_drill':
+      t.uoe_drill_ids = pushUnique(t.uoe_drill_ids, String(item.set_id), false)
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -502,6 +506,9 @@ export function removePlanItem(tasks, item) {
     case 'micro_listen':
       dropStr(t, 'micro_listen_ids', String(item.clip_id))
       break
+    case 'uoe_drill':
+      dropStr(t, 'uoe_drill_ids', String(item.set_id))
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -520,6 +527,7 @@ export const PLAN_ADD_TYPES = [
   { id: 'micro', label: '微练习', hint: '周一到周日各打一次卡，过了当天不能补' },
   { id: 'nonfiction', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
   { id: 'micro_listen', label: '听力微精听', hint: '每周 3~5 段 1~2 分钟真题短音频拆坑；排入周计划后对学生开放' },
+  { id: 'uoe_drill', label: '语用微操（搭配/词形）', hint: '固定搭配与词形变形高频微训练；排入周计划后对学生开放' },
   { id: 'focus_kp', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
 
@@ -616,6 +624,19 @@ export function buildStandardFceWeekTasks({ tasks, ed, recentWeeks, ws } = {}) {
     const pick4 = mlPool.filter((c) => !usedMl.has(String(c.id))).slice(0, 4)
     for (const c of pick4) {
       next = appendPlanItem(next, { type: 'micro_listen', clip_id: c.id })
+    }
+  }
+
+  // 8) 语用微操：顺延各挑 1 组固定搭配 + 1 组词形变形
+  const uoePool = (ed && ed.uoe_drills) || []
+  if (!(next.uoe_drill_ids || []).length && uoePool.length) {
+    const usedUoe = new Set()
+    for (const rw of recentWeeks || []) {
+      for (const id of rw?.tasks?.uoe_drill_ids || []) usedUoe.add(String(id))
+    }
+    for (const cat of ['collocation', 'wordform']) {
+      const pick = uoePool.find((u) => u.category === cat && !usedUoe.has(String(u.id)))
+      if (pick) next = appendPlanItem(next, { type: 'uoe_drill', set_id: pick.id })
     }
   }
 

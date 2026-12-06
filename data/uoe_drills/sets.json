@@ -1,0 +1,722 @@
+[
+  {
+    "id": "col_01",
+    "category": "collocation",
+    "ord": 1,
+    "title": "固定搭配 01：make / do / take / have 核心动词搭配",
+    "subtitle": "FCE UOE Part 1 最高频动词与名词固定组合",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "We should _______ advantage of the sunny weather and go for a bike ride.",
+        "options": ["A. make", "B. take", "C. do", "D. get"],
+        "answer": "B",
+        "explain": "固定搭配 take advantage of（利用）。注意不能说 make advantage of。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "Scientists are _______ research into how dolphins communicate underwater.",
+        "options": ["A. making", "B. taking", "C. doing", "D. having"],
+        "answer": "C",
+        "explain": "固定搭配 do research (into)（做研究）。make research 为中式常见错误。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "She has _______ a lot of progress in English listening this term.",
+        "options": ["A. done", "B. taken", "C. got", "D. made"],
+        "answer": "D",
+        "explain": "固定搭配 make progress（取得进步），progress 为不可数名词。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "Over fifty students _______ part in the charity running race.",
+        "options": ["A. took", "B. made", "C. did", "D. joined"],
+        "answer": "A",
+        "explain": "固定搭配 take part in（参加活动）；join 直接加活动/组织，不与 part in 连用。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "Could you _______ me a favour and check my spelling?",
+        "options": ["A. make", "B. do", "C. give", "D. take"],
+        "answer": "B",
+        "explain": "固定搭配 do sb a favour（帮某人一个忙）。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "After thinking carefully, the class finally _______ a decision.",
+        "options": ["A. did", "B. took", "C. made", "D. had"],
+        "answer": "C",
+        "explain": "固定搭配 make a decision（做决定），FCE 高频搭配。"
+      }
+    ]
+  },
+  {
+    "id": "col_02",
+    "category": "collocation",
+    "ord": 2,
+    "title": "固定搭配 02：高频形容词 / 动词 + 介词",
+    "subtitle": "防 UOE Part 1 & Part 2 介词失分",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "My brother is really keen _______ skateboarding and practises every afternoon.",
+        "options": ["A. in", "B. at", "C. on", "D. with"],
+        "answer": "C",
+        "explain": "固定搭配 be keen on（热衷于/喜欢）。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "Who is responsible _______ feeding the animals at the wildlife centre?",
+        "options": ["A. for", "B. of", "C. to", "D. about"],
+        "answer": "A",
+        "explain": "固定搭配 be responsible for (doing) sth（对……负责）。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "Whether we go camping this weekend depends _______ the weather.",
+        "options": ["A. in", "B. at", "C. from", "D. on"],
+        "answer": "D",
+        "explain": "固定搭配 depend on（取决于）。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "She succeeded _______ solving the maths puzzle in less than two minutes.",
+        "options": ["A. on", "B. in", "C. at", "D. to"],
+        "answer": "B",
+        "explain": "固定搭配 succeed in doing sth（成功做到某事）。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "I am quite fond _______ classical music, especially piano pieces.",
+        "options": ["A. of", "B. with", "C. on", "D. for"],
+        "answer": "A",
+        "explain": "固定搭配 be fond of（喜爱）。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "This young swimmer is capable _______ breaking the school record.",
+        "options": ["A. to", "B. for", "C. of", "D. in"],
+        "answer": "C",
+        "explain": "固定搭配 be capable of doing sth（有能力做某事），注意 able 用 to，capable 用 of。"
+      }
+    ]
+  },
+  {
+    "id": "col_03",
+    "category": "collocation",
+    "ord": 3,
+    "title": "固定搭配 03：FCE 核心短语动词（上）",
+    "subtitle": "put off / turn down / run out of / come across / look forward to",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "The football match had to be _______ off because of the heavy rain.",
+        "options": ["A. put", "B. given", "C. taken", "D. turned"],
+        "answer": "A",
+        "explain": "短语动词 put off = postpone（推迟）。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "He _______ down the invitation because he had to revise for an exam.",
+        "options": ["A. put", "B. turned", "C. took", "D. broke"],
+        "answer": "B",
+        "explain": "短语动词 turn down = refuse（拒绝邀请/提议）。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "While cleaning the attic, I _______ across an old photo album.",
+        "options": ["A. went", "B. ran", "C. came", "D. looked"],
+        "answer": "C",
+        "explain": "短语动词 come across = find by chance（偶然发现）。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "We need to buy some milk because we have _______ out of it.",
+        "options": ["A. gone", "B. run", "C. put", "D. made"],
+        "answer": "B",
+        "explain": "短语动词 run out of（用完/耗尽）。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "I'm really looking forward _______ seeing my cousins in the summer.",
+        "options": ["A. for", "B. at", "C. on", "D. to"],
+        "answer": "D",
+        "explain": "固定短语 look forward to doing sth（期待做某事），to 是介词，后接动名词。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "The climb was tough, but she refused to _______ up.",
+        "options": ["A. give", "B. put", "C. take", "D. make"],
+        "answer": "A",
+        "explain": "短语动词 give up（放弃）。"
+      }
+    ]
+  },
+  {
+    "id": "col_04",
+    "category": "collocation",
+    "ord": 4,
+    "title": "固定搭配 04：FCE 核心短语动词（下）",
+    "subtitle": "carry out / take up / make up / get on with / set off",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "The university team will _______ out a series of experiments next month.",
+        "options": ["A. take", "B. carry", "C. bring", "D. put"],
+        "answer": "B",
+        "explain": "短语动词 carry out（开展/执行实验、调查或计划）。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "My dad decided to _______ up cycling to keep fit.",
+        "options": ["A. make", "B. put", "C. take", "D. set"],
+        "answer": "C",
+        "explain": "短语动词 take up（开始从事一项新爱好/运动）。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "Clare used to _______ up funny stories to entertain her little brother.",
+        "options": ["A. make", "B. do", "C. take", "D. turn"],
+        "answer": "A",
+        "explain": "短语动词 make up（编造故事/借口）。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "We _______ off early in the morning to avoid the traffic.",
+        "options": ["A. put", "B. got", "C. gave", "D. set"],
+        "answer": "D",
+        "explain": "短语动词 set off（出发/启程）。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "Luckily, I _______ on really well with all my classmates.",
+        "options": ["A. get", "B. take", "C. make", "D. go"],
+        "answer": "A",
+        "explain": "短语动词 get on (well) with sb（与某人相处融洽）。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "She was _______ up by her grandparents in a small coastal village.",
+        "options": ["A. grown", "B. brought", "C. taken", "D. put"],
+        "answer": "B",
+        "explain": "短语动词 bring up（抚养长大）；grow up 是不及物动词，不用被动。"
+      }
+    ]
+  },
+  {
+    "id": "col_05",
+    "category": "collocation",
+    "ord": 5,
+    "title": "固定搭配 05：UOE Part 1 易混近义词辨析",
+    "subtitle": "borrow/lend · remind/remember · win/beat · fit/suit",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "Can you _______ me your dictionary? I left mine at home.",
+        "options": ["A. borrow", "B. lend", "C. rent", "D. hire"],
+        "answer": "B",
+        "explain": "lend sb sth = 借出给某人；borrow sth from sb = 向某人借入。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "This song always _______ me of our summer holiday in Greece.",
+        "options": ["A. remembers", "B. recalls", "C. reminds", "D. mentions"],
+        "answer": "C",
+        "explain": "固定搭配 remind sb of sth（使某人想起……）。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "Our school team _______ the champions 3-1 in the final match.",
+        "options": ["A. won", "B. earned", "C. gained", "D. beat"],
+        "answer": "D",
+        "explain": "beat + 对手（打败某人/某队）；win + 比赛/奖牌。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "That blue jacket really _______ you — the colour matches your eyes.",
+        "options": ["A. suits", "B. fits", "C. agrees", "D. equals"],
+        "answer": "A",
+        "explain": "suit 指颜色/款式适合；fit 指尺码大小合身。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "We couldn't _______ to buy the expensive concert tickets.",
+        "options": ["A. pay", "B. spend", "C. afford", "D. cost"],
+        "answer": "C",
+        "explain": "固定搭配 afford to do sth（负担得起做某事）。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "The teacher _______ the class that the project was due on Friday.",
+        "options": ["A. said", "B. spoke", "C. talked", "D. told"],
+        "answer": "D",
+        "explain": "tell sb that... 直接接宾语；say 后面不能直接跟人（要说 say to sb）。"
+      }
+    ]
+  },
+  {
+    "id": "col_06",
+    "category": "collocation",
+    "ord": 6,
+    "title": "固定搭配 06：UOE Part 4 高频固定结构",
+    "subtitle": "in spite of / prevent...from / as long as / would rather",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq4",
+        "stem": "_______ spite of the cold wind, everyone enjoyed the charity race.",
+        "options": ["A. On", "B. In", "C. At", "D. With"],
+        "answer": "B",
+        "explain": "固定结构 in spite of + 名词/动名词 = despite（尽管）。"
+      },
+      {
+        "id": "q2",
+        "type": "mcq4",
+        "stem": "The heavy snow prevented the bus _______ reaching the village.",
+        "options": ["A. to", "B. of", "C. from", "D. off"],
+        "answer": "C",
+        "explain": "固定结构 prevent sb/sth from doing sth（阻止……做某事）。"
+      },
+      {
+        "id": "q3",
+        "type": "mcq4",
+        "stem": "You can borrow my bike as _______ as you return it before six.",
+        "options": ["A. soon", "B. far", "C. much", "D. long"],
+        "answer": "D",
+        "explain": "固定连词结构 as long as（只要）。"
+      },
+      {
+        "id": "q4",
+        "type": "mcq4",
+        "stem": "I would _______ stay at home and read than go to the noisy mall.",
+        "options": ["A. prefer", "B. rather", "C. better", "D. like"],
+        "answer": "B",
+        "explain": "固定结构 would rather do A than do B（宁愿做 A 也不愿做 B）。"
+      },
+      {
+        "id": "q5",
+        "type": "mcq4",
+        "stem": "It's high _______ we started revising for the final test.",
+        "options": ["A. time", "B. moment", "C. hour", "D. day"],
+        "answer": "A",
+        "explain": "固定句型 It's (high) time + 主语 + 过去式（该做某事了）。"
+      },
+      {
+        "id": "q6",
+        "type": "mcq4",
+        "stem": "She isn't used _______ waking up at six o'clock every morning.",
+        "options": ["A. for", "B. with", "C. to", "D. at"],
+        "answer": "C",
+        "explain": "固定结构 be used to doing sth（习惯于做某事），注意与 used to do（过去常常）区分。"
+      }
+    ]
+  },
+  {
+    "id": "wf_01",
+    "category": "wordform",
+    "ord": 1,
+    "title": "词形变形 01：否定前缀高频陷阱（un- / in- / im- / dis- / ir-）",
+    "subtitle": "FCE UOE Part 3 必考坑：先判句意要不要加否定前缀！",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "USUAL",
+        "stem": "It is very (_____) to see an all-white kiwi bird in the wild.",
+        "options": [],
+        "answer": "unusual",
+        "explain": "语境表示「罕见」，加否定前缀 un- → unusual。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "POSSIBLE",
+        "stem": "Without a map, it was almost (_____) to find the hidden path.",
+        "options": [],
+        "answer": "impossible",
+        "explain": "p 开头形容词常用否定前缀 im- → impossible。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "APPEAR",
+        "stem": "The dark clouds soon started to (_____) and the sun came out.",
+        "options": [],
+        "answer": "disappear",
+        "explain": "动词「消失」用前缀 dis- → disappear（注意不要多写 s）。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "PATIENT",
+        "stem": "Kids waiting in a long queue can quickly become (_____).",
+        "options": [],
+        "answer": "impatient",
+        "explain": "p 开头加 im- → impatient（不耐烦的）。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "RESPONSIBLE",
+        "stem": "Leaving rubbish in the national park is completely (_____).",
+        "options": [],
+        "answer": "irresponsible",
+        "explain": "r 开头形容词否定前缀用 ir- → irresponsible（不负责任的）。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "HONEST",
+        "stem": "Copying someone else's homework is (_____) and unfair.",
+        "options": [],
+        "answer": "dishonest",
+        "explain": "honest 的否定形式为 dishonest（不诚实的）。"
+      }
+    ]
+  },
+  {
+    "id": "wf_02",
+    "category": "wordform",
+    "ord": 2,
+    "title": "词形变形 02：动词 → 名词高频后缀（-th / -tion / -ment / -ance）",
+    "subtitle": "空前有 the / a / 形容词时，大概率要变成名词",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "GROW",
+        "stem": "The students studied how sunlight encourages the (_____) of plants.",
+        "options": [],
+        "answer": "growth",
+        "explain": "FCE Test 1 原题考点：the ___ of 结构需名词，grow → growth。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "BEHAVE",
+        "stem": "Scientists found that this strange animal (_____) is actually very clever.",
+        "options": [],
+        "answer": "behaviour / behavior",
+        "explain": "FCE Test 1 原题考点：behave → behaviour（英式）/ behavior（美式）。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "INVENT",
+        "stem": "Their eco-friendly bike won first prize for the best (_____).",
+        "options": [],
+        "answer": "invention",
+        "explain": "invent（动词）→ invention（名词：发明）。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "DECIDE",
+        "stem": "Moving to another country was a difficult (_____) for the family.",
+        "options": [],
+        "answer": "decision",
+        "explain": "decide → decision（注意 de 变 si，高频拼写易错词）。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "PERFORM",
+        "stem": "Everyone clapped loudly after the band's brilliant (_____).",
+        "options": [],
+        "answer": "performance",
+        "explain": "perform → performance（后缀 -ance）。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "DEVELOP",
+        "stem": "The rapid (_____) of clean energy has helped protect the oceans.",
+        "options": [],
+        "answer": "development",
+        "explain": "develop → development（后缀 -ment，注意不加 e）。"
+      }
+    ]
+  },
+  {
+    "id": "wf_03",
+    "category": "wordform",
+    "ord": 3,
+    "title": "词形变形 03：名词/动词 → 形容词高频后缀",
+    "subtitle": "-ful / -less / -ous / -able / -al / -ic",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "SUCCESS",
+        "stem": "Clare has written over twenty extremely (_____) novels for teenagers.",
+        "options": [],
+        "answer": "successful",
+        "explain": "修饰名词 novels 需形容词：success → successful（双 c 双 s 单 l）。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "TRADITION",
+        "stem": "Winning stories usually follow a (_____) structure with a clear ending.",
+        "options": [],
+        "answer": "traditional",
+        "explain": "tradition → traditional（后缀 -al）。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "DANGER",
+        "stem": "Swimming alone in deep water can be very (_____).",
+        "options": [],
+        "answer": "dangerous",
+        "explain": "danger → dangerous（后缀 -ous）。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "COMFORT",
+        "stem": "Make sure you wear (_____) shoes for the long walk.",
+        "options": [],
+        "answer": "comfortable",
+        "explain": "comfort → comfortable（后缀 -able）。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "CARE",
+        "stem": "He lost five marks because of several (_____) spelling mistakes.",
+        "options": [],
+        "answer": "careless",
+        "explain": "语境为「粗心丢分」，不能填 careful，要填否定形容词 careless。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "SCIENCE",
+        "stem": "There is now strong (_____) evidence that whales use complex songs.",
+        "options": [],
+        "answer": "scientific",
+        "explain": "science → scientific（形容词：科学的）。"
+      }
+    ]
+  },
+  {
+    "id": "wf_04",
+    "category": "wordform",
+    "ord": 4,
+    "title": "词形变形 04：人物名词 + 单复数必查坑",
+    "subtitle": "看到 a group of / many / several / 复数谓语，千万别忘加 -s！",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "SCIENCE",
+        "stem": "A group of British (_____) have discovered a new way to save energy.",
+        "options": [],
+        "answer": "scientists",
+        "explain": "FCE Test 1 原题！两步变形：① 人名名词 scientist；② a group of + have → 必须加复数 s → scientists。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "COMPETE",
+        "stem": "All the (_____) in the talent show practised for weeks.",
+        "options": [],
+        "answer": "competitors",
+        "explain": "All the + 复数人物名词：compete → competitors。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "TOUR",
+        "stem": "Thousands of (_____) visit the ancient open-air theatre every summer.",
+        "options": [],
+        "answer": "tourists",
+        "explain": "Thousands of + 复数：tour → tourists。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "MUSIC",
+        "stem": "The (_____) at the jazz club played so well that I wanted to learn saxophone.",
+        "options": [],
+        "answer": "musicians",
+        "explain": "人物名词 music → musician，结合上下文多人演奏加复数 → musicians。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "VISIT",
+        "stem": "The wildlife centre welcomes over ten thousand (_____) a year.",
+        "options": [],
+        "answer": "visitors",
+        "explain": "ten thousand 后必用复数：visit → visitors（注意后缀是 -or 不是 -er）。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "PERFORM",
+        "stem": "The young (_____) were generally much better than in previous weeks.",
+        "options": [],
+        "answer": "performers",
+        "explain": "后面谓语是 were（复数），故 perform → performers。"
+      }
+    ]
+  },
+  {
+    "id": "wf_05",
+    "category": "wordform",
+    "ord": 5,
+    "title": "词形变形 05：副词变形与拼写规则（-ly / -ily / -ally）",
+    "subtitle": "修饰动词、形容词或整句话时，记得变副词",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "EASY",
+        "stem": "She (_____) finished the ten-kilometre race ahead of everyone else.",
+        "options": [],
+        "answer": "easily",
+        "explain": "辅音 + y 结尾变 i 加 ly：easy → easily。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "SURPRISE",
+        "stem": "The desert gets (_____) cold at night even in summer.",
+        "options": [],
+        "answer": "surprisingly",
+        "explain": "修饰形容词 cold 需副词：surprise → surprising → surprisingly。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "FORTUNATE",
+        "stem": "(_____), we caught the last train home just before the storm.",
+        "options": [],
+        "answer": "fortunately",
+        "explain": "句首修饰整句话需副词：fortunate → fortunately。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "CARE",
+        "stem": "Read the instructions (_____) before you start writing.",
+        "options": [],
+        "answer": "carefully",
+        "explain": "修饰动词 read 需副词：care → careful → carefully（双 l）。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "DRAMA",
+        "stem": "Sea temperatures have risen (_____) over the last fifty years.",
+        "options": [],
+        "answer": "dramatically",
+        "explain": "-ic 结尾形容词变副词加 -ally：drama → dramatic → dramatically。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "SPECIAL",
+        "stem": "I loved the whole trip, (_____) the boat ride to see the whales.",
+        "options": [],
+        "answer": "especially",
+        "explain": "表示「尤其是」用 especially（注意前缀 e-）。"
+      }
+    ]
+  },
+  {
+    "id": "wf_06",
+    "category": "wordform",
+    "ord": 6,
+    "title": "词形变形 06：综合双变形挑战（否定 + 词性/副词/复数）",
+    "subtitle": "FCE 压轴级考点：先定词性，再查否定和单复数",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "wordform",
+        "keyword": "FORTUNE",
+        "stem": "(_____), our flight was cancelled and we had to take the train.",
+        "options": [],
+        "answer": "unfortunately",
+        "explain": "三步变形：fortune → fortunate → unfortunate → unfortunately（不幸的是）。"
+      },
+      {
+        "id": "q2",
+        "type": "wordform",
+        "keyword": "COMFORT",
+        "stem": "The wooden seats were so (_____) that nobody could sit still.",
+        "options": [],
+        "answer": "uncomfortable",
+        "explain": "双变形：comfort → comfortable → uncomfortable（不舒服的）。"
+      },
+      {
+        "id": "q3",
+        "type": "wordform",
+        "keyword": "EXPECT",
+        "stem": "It started raining (_____) halfway through the outdoor concert.",
+        "options": [],
+        "answer": "unexpectedly",
+        "explain": "三步变形：expect → expected → unexpected → unexpectedly（出乎意料地）。"
+      },
+      {
+        "id": "q4",
+        "type": "wordform",
+        "keyword": "UNDERSTAND",
+        "stem": "Clear communication helps avoid silly (_____) between friends.",
+        "options": [],
+        "answer": "misunderstandings",
+        "explain": "三步变形：understand → misunderstanding（误解）→ 复数 misunderstandings。"
+      },
+      {
+        "id": "q5",
+        "type": "wordform",
+        "keyword": "DISAPPOINT",
+        "stem": "We were deeply (_____) when the museum closed early.",
+        "options": [],
+        "answer": "disappointed",
+        "explain": "形容人的感受用 -ed 结尾形容词：disappointed。"
+      },
+      {
+        "id": "q6",
+        "type": "wordform",
+        "keyword": "LUCK",
+        "stem": "She was (_____) enough to lose her ticket right outside the gate.",
+        "options": [],
+        "answer": "unlucky",
+        "explain": "语境是丢了票，需否定形容词：luck → lucky → unlucky。"
+      }
+    ]
+  }
+]

@@ -254,6 +254,30 @@ class GoalsEditorMixin:
                     ]
         except sqlite3.Error:
             micro_listen = []
+        # FCE 语用微操池（固定搭配 + 词形变形，排课后对学生开放）
+        uoe_drills = []
+        try:
+            with self._connect() as conn:
+                has = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='uoe_drill_sets'"
+                ).fetchone()
+                if has:
+                    rows = conn.execute(
+                        "SELECT id, category, ord, title, subtitle FROM uoe_drill_sets"
+                        " WHERE enabled = 1 ORDER BY category, ord, id"
+                    ).fetchall()
+                    uoe_drills = [
+                        {
+                            "id": r["id"],
+                            "category": r["category"] or "collocation",
+                            "ord": int(r["ord"] or 1),
+                            "title": (r["title"] or "")[:80],
+                            "subtitle": (r["subtitle"] or "")[:100],
+                        }
+                        for r in rows
+                    ]
+        except sqlite3.Error:
+            uoe_drills = []
         # ---- 目标管理选项源（六类，全部关联备课资产） ----
         goal_assets = self.goal_assets(lectures, fce_parts, books, articles,
                                        user=user)
@@ -264,7 +288,7 @@ class GoalsEditorMixin:
         return {"lectures": lectures, "fce_parts": fce_parts, "books": books,
                 "articles": articles, "vocab_mastered": mastered,
                 "videos": videos, "nce2": nce2, "nonfiction": nonfiction,
-                "micro_listen": micro_listen,
+                "micro_listen": micro_listen, "uoe_drills": uoe_drills,
                 "goal_assets": goal_assets, "goals": goals, "done": done,
                 "vocab_week": self.vocab_week_stats(user, week_start)}
 

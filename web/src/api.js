@@ -296,6 +296,45 @@ export const api = {
   fceMicroListenAdminDelete: (id) =>
     reqJson(`/fce-micro-listen-admin/clips/${encodeURIComponent(id)}`, 'DELETE'),
 
+  // FCE 语用微操（固定搭配与短语动词 + 词形变形高频微训练）
+  uoeDrillList: ({ user, category } = {}) =>
+    req('/uoe-drills/sets', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        ...(category ? { category } : {}),
+      },
+    }),
+  uoeDrillGet: (id, { user } = {}) =>
+    req(`/uoe-drills/sets/${encodeURIComponent(id)}`, { searchParams: user ? { user } : {} }),
+  uoeDrillSubmit: (id, { answers, durationSec }) =>
+    reqJson(`/uoe-drills/sets/${encodeURIComponent(id)}/submit`, 'POST', {
+      answers,
+      duration_sec: durationSec || 0,
+    }),
+  uoeDrillAdminCreate: (payload) => reqJson('/uoe-drills-admin/sets', 'POST', payload),
+  uoeDrillAdminUpdate: (id, payload) =>
+    reqJson(`/uoe-drills-admin/sets/${encodeURIComponent(id)}`, 'PUT', payload),
+  uoeDrillAdminDelete: (id) =>
+    reqJson(`/uoe-drills-admin/sets/${encodeURIComponent(id)}`, 'DELETE'),
+
+  // 做题 SOP 错题 10 秒断点贴标 + 教师端 5 大原子能力审计
+  sopSaveErrorTag: (payload) => reqJson('/sop/error-tags', 'POST', payload),
+  sopListErrorTags: ({ user, source, prefix } = {}) =>
+    req('/sop/error-tags', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        ...(source ? { source } : {}),
+        ...(prefix ? { prefix } : {}),
+      },
+    }),
+  sopAudit: ({ user, days = 28 } = {}) =>
+    req('/sop/audit', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        days,
+      },
+    }),
+
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),
   hwPaper: (lecture) => req(`/homework-admin/paper/${lecture}`),

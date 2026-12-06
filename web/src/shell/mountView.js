@@ -50,6 +50,20 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/fceMicroListenAdmin.js').then(({ mountFceMicroListenAdmin }) =>
       mountFceMicroListenAdmin(container))
   }
+  if (route === 'uoeDrill') {
+    const cat = new URLSearchParams(location.hash.split('?')[1] || '').get('cat') || 'all'
+    return import('../views/uoeDrill.js').then(({ mountUoeDrill }) =>
+      mountUoeDrill(container, { role, defaultCategory: cat }))
+  }
+  if (route === 'uoeDrillAdmin') {
+    const cat = new URLSearchParams(location.hash.split('?')[1] || '').get('cat') || 'all'
+    return import('../views/uoeDrillAdmin.js').then(({ mountUoeDrillAdmin }) =>
+      mountUoeDrillAdmin(container, { defaultCategory: cat }))
+  }
+  if (route === 'sopAudit') {
+    return import('../views/sopAudit.js').then(({ mountSopAudit }) =>
+      mountSopAudit(container))
+  }
   if (route === 'conquered') return mountConquered(container, { role })
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>

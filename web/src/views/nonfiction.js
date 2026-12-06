@@ -2,6 +2,7 @@ import { api } from '../api.js'
 import { escapeHtml, escAttr } from '../render.js'
 import { createLookupLayer } from './library/lookup.js'
 import { toast } from '../toast.js'
+import { qaMantraHtml, errorTagBarHtml, bindErrorTagBars, bindStrikeouts } from '../components/sopTools.js'
 
 /**
  * Non-Fiction FCE 短文精读（零 emoji）：
@@ -15,6 +16,7 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
   let answers = {}
   let startedAt = 0
   let lookup = null
+  let existingTags = new Map()
 
   function destroyLookup() {
     if (lookup) {
@@ -88,7 +90,12 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
     destroyLookup()
     el.innerHTML = '<div class="view-head"><h1>加载文章中…</h1></div>'
     try {
-      curArt = await api.nonfictionGet(id)
+      const [art, tags] = await Promise.all([
+        api.nonfictionGet(id),
+        api.sopListErrorTags({ source: 'nonfiction', prefix: `${id}:` }).catch(() => ({ items: [] })),
+      ])
+      curArt = art
+      existingTags = new Map((tags?.items || []).map((t) => [t.item_key, t]))
       answers = (curArt.attempt && curArt.attempt.answers) ? { ...curArt.attempt.answers } : {}
       startedAt = Date.now()
       renderArticle()
@@ -137,13 +144,22 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
                   const ch = picked === letter
                   return `<label class="lg-opt ${ch ? 'picked' : ''}">
                     <input type="radio" name="nf_${escAttr(q.id)}" value="${letter}" ${ch ? 'checked' : ''}/>
-                    <span>${escapeHtml(opt)}</span>
+                    <span style="flex:1">${escapeHtml(opt)}</span>
+                    <button type="button" class="sop-strike-btn" title="划掉此干扰项">✗</button>
                   </label>`
                 }).join('')}
               </div>
               ${done && q.explain ? `<p class="lg-q-exp">${isOk ? '回答正确 · ' : `正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain)}</p>` : ''}
+              ${done && !isOk ? errorTagBarHtml({
+                source: 'nonfiction',
+                itemKey: `${a.id}:${q.id}`,
+                atomicSkill: 'paraphrase',
+                promptText: q.stem || a.title,
+                existing: existingTags.get(`${a.id}:${q.id}`),
+              }) : ''}
             </div>`
         }).join('')}
+        ${!done ? qaMantraHtml('reading') : ''}
         <div class="chip-row" style="margin-top:14px">
           <button type="button" class="btn-primary" id="nf-submit">${done ? '重新提交核对' : '提交答案'}</button>
           <button type="button" class="chip" id="nf-back-2">返回列表</button>
@@ -155,6 +171,8 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
     if (passageEl) {
       lookup = createLookupLayer(passageEl, { directLookupOnDouble: true, feature: 'nonfiction' })
     }
+    bindStrikeouts(el)
+    bindErrorTagBars(el)
 
     el.querySelector('#nf-back')?.addEventListener('click', loadList)
     el.querySelector('#nf-back-2')?.addEventListener('click', loadList)

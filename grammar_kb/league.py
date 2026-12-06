@@ -582,12 +582,16 @@ class LeagueStore:
     def _simulate_bot_week(
         self, bot: dict, week_start: str, now_dt: datetime,
         wv: dict, difficulty: str, bot_plan: Optional[dict] = None,
+        preview_future: bool = False,
     ) -> tuple[dict, list[dict]]:
-        """按预置 7 天轨迹派生某虚拟同学截至 now_dt 的得分与动态事件。"""
+        """按预置 7 天轨迹派生某虚拟同学截至 now_dt 的得分与动态事件。
+        当 ``preview_future=True`` 且为未来周时，按周日收口全周模拟（供教师提前查看与微调下一周）。"""
         rng = _seed_rng(week_start, bot["id"])
         ws_d = date.fromisoformat(week_start)
         cur_monday = monday_of(now_dt.date()).isoformat()
         is_past = week_start < cur_monday
+        is_future = week_start > cur_monday
+        full_preview = is_past or (is_future and preview_future)
 
         if not bot_plan:
             bot_plan = self._build_week_schedule([bot], week_start, difficulty)["bots"][bot["id"]]
@@ -596,7 +600,7 @@ class LeagueStore:
         all_clear_flag = bool(bot_plan.get("all_clear"))
         ac_day = int(bot_plan.get("all_clear_day", -1))
 
-        if is_past:
+        if full_preview:
             day_idx = 6
             intra = 1.0
         elif now_dt.date() < ws_d:
@@ -629,7 +633,7 @@ class LeagueStore:
 
         ac_unlocked = bool(
             all_clear_flag and ac_day >= 0 and (
-                is_past or day_idx > ac_day or (day_idx == ac_day and intra >= 0.85)
+                full_preview or day_idx > ac_day or (day_idx == ac_day and intra >= 0.85)
             )
         )
         if ac_unlocked:
@@ -644,7 +648,7 @@ class LeagueStore:
         ex_dt = datetime(ws_d.year, ws_d.month, ws_d.day, 0, 0, tzinfo=CN_TZ) + timedelta(
             days=ex_day, hours=ex_hour, minutes=ex_min,
         )
-        exam_done = is_past or now_dt >= ex_dt
+        exam_done = full_preview or now_dt >= ex_dt
         raw_exam = int(bot_plan.get("exam_score", 85))
         exam_score = raw_exam if exam_done else None
         exam_points = (raw_exam * 4) if exam_done else 0
@@ -739,12 +743,15 @@ class LeagueStore:
 
     def board(self, plan_store, recite_store, user: str,
               week_start: Optional[str] = None,
-              use_snapshot: bool = True) -> dict:
+              use_snapshot: bool = True,
+              preview_future: bool = False) -> dict:
         """获取指定周的排行榜（含作业分项、周排位赛状态、动态流、总目标对标）。"""
         now_dt = now_cn()
         cur_monday = monday_of(now_dt.date()).isoformat()
+        next_monday = (date.fromisoformat(cur_monday) + timedelta(days=7)).isoformat()
         ws = (week_start or cur_monday)[:10]
         is_past = ws < cur_monday
+        is_future = ws > cur_monday
         cfg = self.get_settings()
 
         # 已结束周优先读快照（保证历史记录定格不变）
@@ -827,6 +834,7 @@ class LeagueStore:
             b_entry, b_feed = self._simulate_bot_week(
                 bot, ws, now_dt, wv, cfg["difficulty"],
                 bot_plan=bot_plans.get(bot["id"]),
+                preview_future=preview_future,
             )
             entries.append(b_entry)
             feed.extend(b_feed)
@@ -879,8 +887,11 @@ class LeagueStore:
             "difficulty": cfg.get("difficulty", "standard"),
             "week_start": ws,
             "week_end": _week_end_iso(ws),
+            "current_week_start": cur_monday,
+            "next_week_start": next_monday,
             "is_current_week": ws == cur_monday,
             "is_past": is_past,
+            "is_future": is_future,
             "my_rank": my_rank,
             "total_players": len(entries),
             "me": me,

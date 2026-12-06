@@ -2,6 +2,7 @@ import { api } from '../api.js'
 import { escapeHtml, escAttr } from '../render.js'
 import { createLookupLayer } from './library/lookup.js'
 import { toast } from '../toast.js'
+import { qaMantraHtml, errorTagBarHtml, bindErrorTagBars, bindStrikeouts } from '../components/sopTools.js'
 
 const PART_LABEL = {
   1: 'Part 1 · 短对话抓态度与转折',
@@ -84,6 +85,7 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
   let filterTest = 0
   let lookup = null
   let activeAudio = null
+  let existingTags = new Map()
 
   function cleanup() {
     if (lookup) {
@@ -183,7 +185,12 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     hideScriptForRelisten = false
     el.innerHTML = '<div class="view-head"><h1>加载片段中…</h1></div>'
     try {
-      curClip = await api.fceMicroListenGet(id)
+      const [clip, tags] = await Promise.all([
+        api.fceMicroListenGet(id),
+        api.sopListErrorTags({ source: 'micro_listen', prefix: `${id}:` }).catch(() => ({ items: [] })),
+      ])
+      curClip = clip
+      existingTags = new Map((tags?.items || []).map((t) => [t.item_key, t]))
       answers = (curClip.attempt && curClip.attempt.answers) ? { ...curClip.attempt.answers } : {}
       startedAt = Date.now()
       renderClip()
@@ -273,14 +280,23 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
                     const hint = (q.hints || [])[oi] || ''
                     return `<label class="lg-opt ${ch ? 'picked' : ''}">
                       <input type="radio" name="ml_${escAttr(q.id)}" value="${letter}" ${ch ? 'checked' : ''}/>
-                      <span>${escapeHtml(opt)}${showHints && hint ? `<em class="ml-opt-hint">（${escapeHtml(hint)}）</em>` : ''}</span>
+                      <span style="flex:1">${escapeHtml(opt)}${showHints && hint ? `<em class="ml-opt-hint">（${escapeHtml(hint)}）</em>` : ''}</span>
+                      <button type="button" class="sop-strike-btn" title="划掉此干扰项">✗</button>
                     </label>`
                   }).join('')}
                 </div>
               `}
               ${done && (q.explain || q.answer) ? `<p class="lg-q-exp">${isOk ? '回答正确 · ' : `正确答案 ${escapeHtml(q.answer || '')} · `}${escapeHtml(q.explain || '')}</p>` : ''}
+              ${done && !isOk ? errorTagBarHtml({
+                source: 'micro_listen',
+                itemKey: `${c.id}:${q.id}`,
+                atomicSkill: c.part === 2 ? 'listening_spell' : (c.part === 3 ? 'paraphrase' : 'cohesion'),
+                promptText: `${c.title} · ${q.stem || ''}`,
+                existing: existingTags.get(`${c.id}:${q.id}`),
+              }) : ''}
             </div>`
         }).join('')}
+        ${!done ? qaMantraHtml('listening') : ''}
         <div class="chip-row" style="margin-top:14px">
           <button type="button" class="btn-primary" id="ml-submit">${done ? '重新提交核对' : '提交答案并展开原文拆坑'}</button>
           <button type="button" class="chip" id="ml-back-2">返回列表</button>
@@ -404,6 +420,8 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     if (transcriptEl) {
       lookup = createLookupLayer(transcriptEl, { directLookupOnDouble: true, feature: 'fce_micro_listen' })
     }
+    bindStrikeouts(el)
+    bindErrorTagBars(el)
 
     el.querySelector('#ml-back')?.addEventListener('click', loadList)
     el.querySelector('#ml-back-2')?.addEventListener('click', loadList)

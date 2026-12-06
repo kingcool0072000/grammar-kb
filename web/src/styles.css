@@ -4230,3 +4230,35 @@ button.tt-task {
 .ml-gap-row { margin-top: 8px; }
 .ml-gap-input { width: 100%; max-width: 340px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14.5px; background: var(--surface); color: var(--text); }
 .ml-gap-input:focus { outline: none; border-color: var(--brand); }
+
+/* ================= 做题 SOP 工具 & 教师体检面板（零 emoji） ================= */
+.sop-qa-box { margin-top: 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; }
+.sop-qa-head b { font-size: 13px; color: var(--text); }
+.sop-mantra { margin: 6px 0 8px; font-size: 14.5px; font-weight: 600; color: #1e3a8a; letter-spacing: 0.3px; }
+.sop-qa-checks { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.sop-qa-chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+.sop-strike-btn { border: none; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+.sop-strike-btn:hover { background: #fee2e2; color: #b91c1c; }
+.lg-opt.struck span { text-decoration: line-through; opacity: 0.48; }
+
+.sop-tag-bar { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fff7ed; border: 1px solid #fed7aa; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+.sop-tag-lbl { font-weight: 600; color: #9a3412; }
+.sop-bt.active, .sop-tt.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.sop-tag-saved { color: #15803d; font-size: 12px; margin-left: auto; }
+.sop-trap-row { width: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+.uoe-kw-badge { display: inline-block; padding: 1px 7px; margin: 0 6px 0 4px; border-radius: 4px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-weight: 700; font-size: 12.5px; letter-spacing: 0.5px; }
+
+.sop-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.sop-badge-ok { background: #dcfce7; color: #166534; }
+.sop-badge-alert { background: #fee2e2; color: #991b1b; }
+.sop-badge-gap { background: #fef3c7; color: #92400e; }
+
+.sop-diag-box { padding: 10px 14px; border-radius: 8px; background: #f8fafc; border-left: 3px solid var(--brand); font-size: 13.5px; margin-bottom: 12px; }
+.sop-bp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 780px) { .sop-bp-grid { grid-template-columns: 1fr; } }
+.sop-bp-card { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.sop-bp-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.sop-bp-bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.sop-bp-fill { height: 100%; background: var(--brand); border-radius: 999px; }

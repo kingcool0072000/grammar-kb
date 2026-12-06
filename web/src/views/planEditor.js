@@ -25,6 +25,7 @@ function hasPlanItems(tasks) {
     || (t.fce || []).length || (t.vocab_papers || []).length
     || (t.nonfiction_ids || []).length
     || (t.micro_listen_ids || []).length
+    || (t.uoe_drill_ids || []).length
     || t.vocab_goal != null
     || Object.keys(t.reading || {}).length)
 }
@@ -80,6 +81,8 @@ export async function openWeekEditor({
   const nfTitles = new Map(nonfictionList.map((a) => [String(a.id), String(a.title || a.id)]))
   const microListenList = ed.micro_listen || []
   const mlTitles = new Map(microListenList.map((c) => [String(c.id), String(c.title || c.id)]))
+  const uoeDrillList = ed.uoe_drills || []
+  const uoeTitles = new Map(uoeDrillList.map((u) => [String(u.id), String(u.title || u.id)]))
   const videoTitles = new Map(videos.map((v) => [String(v.vid), String(v.title || v.vid)]))
   const nce2Titles = new Map(nce2Lessons.map((l) => [String(l.id), l.title || ('#' + l.id)]))
   const fceParts = ed.fce_parts || []
@@ -244,6 +247,13 @@ export async function openWeekEditor({
         title: `听力微精听 · ${title}`,
       })
     }
+    for (const id of tasks.uoe_drill_ids || []) {
+      const title = uoeTitles.get(String(id)) || String(id)
+      out.push({
+        key: `uoe:${id}`, type: 'uoe_drill', set_id: String(id),
+        title: `语用微操 · ${title}`,
+      })
+    }
     return out
   }
 
@@ -273,6 +283,7 @@ export async function openWeekEditor({
     if (type === 'micro') return tasks.micro != null
     if (type === 'nonfiction') return (tasks.nonfiction_ids || []).map(String).includes(String(value))
     if (type === 'micro_listen') return (tasks.micro_listen_ids || []).map(String).includes(String(value))
+    if (type === 'uoe_drill') return (tasks.uoe_drill_ids || []).map(String).includes(String(value))
     if (type === 'reading') return Object.prototype.hasOwnProperty.call(tasks.reading || {}, String(value))
     return false
   }
@@ -337,6 +348,16 @@ export async function openWeekEditor({
         taken: takenOf('micro_listen', c.id),
         goalish: true,
         mark: `T${c.test_id} P${c.part}`,
+      }))
+    }
+    if (type === 'uoe_drill') {
+      return uoeDrillList.map((u) => ({
+        value: String(u.id),
+        label: u.title,
+        title: `${u.title} ${u.subtitle || ''}`,
+        taken: takenOf('uoe_drill', u.id),
+        goalish: true,
+        mark: u.category === 'wordform' ? '词形' : '搭配',
       }))
     }
     return []
@@ -942,6 +963,8 @@ export async function openWeekEditor({
       tasks = appendPlanItem(tasks, { type: 'nonfiction', article_id: value })
     } else if (addType === 'micro_listen') {
       tasks = appendPlanItem(tasks, { type: 'micro_listen', clip_id: value })
+    } else if (addType === 'uoe_drill') {
+      tasks = appendPlanItem(tasks, { type: 'uoe_drill', set_id: value })
     }
     paint()
   }

@@ -373,6 +373,21 @@ class ViewsMixin:
                 done_ml = 0
             dim("", "听力微精听", done_ml, len(ml_ids))
 
+        uoe_ids = [str(x).strip() for x in (t.get("uoe_drill_ids") or []) if str(x).strip()]
+        if uoe_ids:
+            done_uoe = 0
+            try:
+                with self._connect() as conn:
+                    marks = ",".join("?" * len(uoe_ids))
+                    done_uoe = conn.execute(
+                        f"SELECT COUNT(DISTINCT set_id) FROM uoe_drill_attempts"
+                        f" WHERE user = ? AND set_id IN ({marks})",
+                        (user, *uoe_ids),
+                    ).fetchone()[0]
+            except sqlite3.Error:
+                done_uoe = 0
+            dim("", "语用微操", done_uoe, len(uoe_ids))
+
         from . import boost as plan_boost
         boost_refs = [plan_boost.item_ref_of(x) for x in (t.get("boost_items") or [])
                       if isinstance(x, dict)]

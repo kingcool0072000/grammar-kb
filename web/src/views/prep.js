@@ -17,20 +17,23 @@ async function mountContent(el) {
   // 已上架专题数（topics-admin/list；失败显示 — 不阻塞备课中心）
   let topicCount = '—'
   try { topicCount = (await api.topicsAdminList()).length } catch { /* 忽略 */ }
-  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null, mlData = null
+  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null, mlData = null, uoeData = null
   try {
-    ;[papers, lib, vlevels, topicsProg, nfData, mlData] = await Promise.all([
+    ;[papers, lib, vlevels, topicsProg, nfData, mlData, uoeData] = await Promise.all([
       api.fcePapers().catch(() => null),
       api.libraryBooks().catch(() => null),
       api.vocabLevels({ maxLevel: 7, countsOnly: true }).catch(() => null),
       api.topicsProgress().catch(() => null),
       api.nonfictionList().catch(() => null),
       api.fceMicroListenList().catch(() => null),
+      api.uoeDrillList().catch(() => null),
     ])
   } catch { /* FCE 数据不可用时仍展示哈1板块 */ }
   const libCount = lib?.books?.length ?? 0
   const nfCount = nfData?.total ?? '—'
   const mlCount = mlData?.total ?? '—'
+  const colCount = uoeData?.collocation_count ?? '—'
+  const wfCount = uoeData?.wordform_count ?? '—'
   const vocabCounts = vlevels?.counts || {}
   const vocabTotal = [0, 1, 2, 3, 4, 5, 6, 7].reduce(
     (s, lv) => s + (Number(vocabCounts[String(lv)]) || 0), 0)
@@ -154,6 +157,60 @@ async function mountContent(el) {
             </button>
           </div>
           <p class="reading-hint">每周在「计划表 → 编辑本周」排入 3~5 段微切片后，学生端自动开放；支持 0.85x/1.0x 变速、倒退 5 秒与原文双击查词。</p>
+        </div>
+      </section>
+
+      <!-- ================= 4e · FCE 固定搭配与短语动词 ================= -->
+      <section class="gd-section">
+        <header class="gd-section-head">
+          <h2>固定搭配与短语动词</h2>
+        </header>
+        <div class="gd-subgroup">
+          <h3>专攻 FCE UOE Part 1 / 2 / 4 高频动词搭配、介词与短语动词</h3>
+          <div class="prep-cards">
+            <button class="prep-card" data-go="uoeDrillAdmin?cat=collocation">
+              <b>${colCount}</b><span>组搭配题 · 内容管理（增删改）</span>
+            </button>
+            <button class="prep-card" data-go="uoeDrill?cat=collocation">
+              <b>学生视角预览</b><span>排除干扰项 · QA 口诀 · 错题 10 秒归因</span>
+            </button>
+          </div>
+          <p class="reading-hint">在「计划表 → 编辑本周」排入对应题组后对学生开放，自动计入 5 大原子能力覆盖率。</p>
+        </div>
+      </section>
+
+      <!-- ================= 4f · 词形变形高频微训练 ================= -->
+      <section class="gd-section">
+        <header class="gd-section-head">
+          <h2>词形变形高频微训练</h2>
+        </header>
+        <div class="gd-subgroup">
+          <h3>专攻词根词缀、否定前缀（un-/im-/dis-/ir-）与单复数必查坑</h3>
+          <div class="prep-cards">
+            <button class="prep-card" data-go="uoeDrillAdmin?cat=wordform">
+              <b>${wfCount}</b><span>组词形题 · 内容管理（增删改）</span>
+            </button>
+            <button class="prep-card" data-go="uoeDrill?cat=wordform">
+              <b>学生视角预览</b><span>FCE Part 3 词根变形填空 · 错题归因</span>
+            </button>
+          </div>
+          <p class="reading-hint">直接对应 FCE Use of English Part 3，高频强化词性判断、否定前缀与复数结尾。</p>
+        </div>
+      </section>
+
+      <!-- ================= 4g · 做题 SOP 与 5 大原子能力审计 ================= -->
+      <section class="gd-section">
+        <header class="gd-section-head">
+          <h2>做题 SOP 体检与覆盖率审计</h2>
+        </header>
+        <div class="gd-subgroup">
+          <h3>每 2~4 周自动盘点 5 大原子能力覆盖缺口与 3 类错题断点</h3>
+          <div class="prep-cards">
+            <button class="prep-card" data-go="sopAudit">
+              <b>SOP 体检看板</b><span>5 大能力错题占比预警 · 流程/盲区/陷阱三类断点</span>
+            </button>
+          </div>
+          <p class="reading-hint">自动聚合 FCE 真题、Non-Fiction、听力微精听与语用微操数据，哪项错题超 30% 或零覆盖自动提示打补丁。</p>
         </div>
       </section>
 

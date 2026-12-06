@@ -137,14 +137,19 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
     const entries = board.entries || []
     const dailySched = (role === 'teacher' && Array.isArray(board.daily_schedule)) ? board.daily_schedule : []
 
-    const weekTabs = historyWeeks.length > 1
+    const nextWs = board.next_week_start || ''
+    const hasNextTab = role === 'teacher' && Boolean(nextWs)
+    const weekTabs = (historyWeeks.length > 1 || hasNextTab)
       ? `<div class="chip-row lg-week-tabs">${historyWeeks.map((w) => {
           const active = w.week_start === board.week_start
           const label = w.is_current_week ? `本周（${w.week_start.slice(5)}）` : `${w.week_start.slice(5)} ~ ${w.week_end.slice(5)}`
           return `<button type="button" class="chip ${active ? 'primary' : ''}" data-week="${escAttr(w.week_start)}">
             ${escapeHtml(label)} · 第${w.my_rank}名
           </button>`
-        }).join('')}</div>`
+        }).join('')}${hasNextTab ? `
+          <button type="button" class="chip ${board.is_future ? 'primary' : ''}" data-week="${escAttr(nextWs)}">
+            下一周预演（${escapeHtml(nextWs.slice(5))}）
+          </button>` : ''}</div>`
       : ''
 
     const teacherBar = role === 'teacher' ? `
@@ -186,8 +191,8 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
 
     el.innerHTML = `
       <div class="view-head">
-        <h1>周排位榜</h1>
-        <p>周期 ${escapeHtml(board.week_start)} ~ ${escapeHtml(board.week_end)} · 总分 1000 = 平时作业 600（按本周模块等权 520 + 全清满贯奖 80）+ 线上周考 400</p>
+        <h1>周排位榜${board.is_future ? '（下一周模拟预演）' : ''}</h1>
+        <p>周期 ${escapeHtml(board.week_start)} ~ ${escapeHtml(board.week_end)}${board.is_future ? ' · 教师提前预演下一周 7 天推进与周日预计终值，点击下方「重新随机生成」可微调，下周一零点将沿用此预置轨迹' : ' · 总分 1000 = 平时作业 600（按本周模块等权 520 + 全清满贯奖 80）+ 线上周考 400'}</p>
       </div>
       ${teacherBar}
       ${weekTabs}
@@ -263,8 +268,8 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
       ${dailySched.length ? `
         <section class="card lg-sched-card">
           <div class="lg-goal-head">
-            <h3>本周 7 天预置作业推进表（教师专属 · 每日自动更新）</h3>
-            <button type="button" class="chip" id="lg-regen-sched">重新随机生成本周预置</button>
+            <h3>${board.is_future ? '下一周' : '本周'} 7 天预置作业推进表（教师专属 · 每日自动更新）</h3>
+            <button type="button" class="chip" id="lg-regen-sched">重新随机生成${board.is_future ? '下一周' : '本周'}预置</button>
           </div>
           <p class="muted" style="font-size:12px;margin:0 0 10px">第一名（林子轩）每周日常作业必满分 600，第二名（陈诺）偶尔满分 600；其余同学含随机赶工/拖拉日，每天动态更新。</p>
           <div class="lg-sched-wrap">
