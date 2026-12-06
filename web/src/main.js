@@ -102,7 +102,7 @@ async function bootstrap() {
     if (!ok) return
     greetPromise = api.birthday().catch(() => null)
     weekPlanPromise = api.planMyWeek().catch(() => null)
-    fbPromise = api.feedbackRecent({ days: 7 }).catch(() => null)
+    fbPromise = api.feedbackRecent({}).catch(() => null)
   }
 
   try { await cardsReady } catch { /* 词卡开关读不到时用默认 */ }

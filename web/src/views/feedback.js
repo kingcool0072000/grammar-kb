@@ -5,7 +5,6 @@ import { escapeHtml, escAttr } from '../render.js'
  * 老师批改反馈瀑布流（近 7 天新反馈汇总，原路径可看全量反馈；零 emoji）。
  */
 export async function mountFeedback(el, { role = 'student' } = {}) {
-  let days = 7
   let students = ['malin']
   let targetUser = ''
 
@@ -22,38 +21,35 @@ export async function mountFeedback(el, { role = 'student' } = {}) {
   }
 
   async function load() {
-    el.innerHTML = '<div class="view-head"><h1>老师批改反馈</h1><p>加载中…</p></div>'
+    el.innerHTML = '<div class="view-head"><h1>本周批改反馈</h1><p>加载中…</p></div>'
     try {
       const data = await api.feedbackRecent({
         user: role === 'teacher' ? targetUser : undefined,
-        days,
       })
       render(data)
     } catch (e) {
-      el.innerHTML = `<div class="view-head"><h1>老师批改反馈</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
+      el.innerHTML = `<div class="view-head"><h1>本周批改反馈</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
     }
   }
 
   function render(d) {
     const items = (d && d.items) || []
+    const rangeTxt = d.week_start && d.week_end ? `${d.week_start} ~ ${d.week_end}` : (d.since || '')
     el.innerHTML = `
       <div class="view-head">
-        <h1>老师批改反馈</h1>
-        <p>集中展示近 ${d.days} 天（${escapeHtml(d.since)} 起）各板块的最新批改评语与打分，点击卡片右下角可跳回原页面查看全量历史反馈。</p>
+        <h1>本周批改反馈</h1>
+        <p>集中展示本周（${escapeHtml(rangeTxt)}）各板块的老师最新批改评语与打分，点击卡片右下角可跳回原页面查看全量历史反馈。</p>
       </div>
 
-      <div class="chip-row" style="margin-bottom:14px;align-items:center">
-        ${role === 'teacher' ? `
+      ${role === 'teacher' ? `
+        <div class="chip-row" style="margin-bottom:14px;align-items:center">
           <a class="chip" href="#/prep">‹ 返回备课中心</a>
           <label class="muted" style="font-size:13px">学生
             <select id="fb-stu" style="margin-left:4px">
               ${students.map((s) => `<option value="${escAttr(s)}" ${s === targetUser ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
             </select>
-          </label>` : ''}
-        <div class="chip-row" style="margin-left:auto">
-          ${[7, 14, 30].map((w) => `<button type="button" class="chip ${days === w ? 'ml-spd active' : ''}" data-days="${w}">近 ${w} 天</button>`).join('')}
-        </div>
-      </div>
+          </label>
+        </div>` : ''}
 
       ${items.length ? `
         <div class="fb-waterfall">
@@ -77,7 +73,7 @@ export async function mountFeedback(el, { role = 'student' } = {}) {
         </div>
       ` : `
         <div class="card" style="padding:20px">
-          <p class="muted" style="margin:0">近 ${d.days} 天暂无新的老师批改反馈。你可以切换「近 14 天 / 近 30 天」，或去各学习板块查看历史全量批改记录。</p>
+          <p class="muted" style="margin:0">本周暂无新的老师批改反馈，可前往各学习板块查看历史全量批改记录。</p>
         </div>
       `}
     `
@@ -86,11 +82,6 @@ export async function mountFeedback(el, { role = 'student' } = {}) {
       targetUser = e.target.value
       load()
     })
-    el.querySelectorAll('[data-days]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        days = Number(btn.dataset.days) || 7
-        load()
-      }))
   }
 
   await load()

@@ -339,9 +339,11 @@ class SopStore:
         }
 
     def recent_feedback(self, user: str, days: int = 7) -> dict:
-        """汇总近 N 天内所有教师批改反馈（瀑布流时间线），保留原模块直达路径。"""
-        days = max(1, min(90, int(days or 7)))
-        since_date = (now_cn() - timedelta(days=days)).isoformat(timespec="seconds")[:10]
+        """汇总当周（周一至周日）所有教师批改反馈（瀑布流时间线），保留原模块直达路径。"""
+        today_d = now_cn().date()
+        mon = today_d - timedelta(days=today_d.weekday())
+        sun = mon + timedelta(days=6)
+        since_date = mon.isoformat()
         items: list[dict] = []
 
         with self._connect() as conn:
@@ -465,7 +467,8 @@ class SopStore:
         items.sort(key=lambda x: str(x.get("graded_at") or ""), reverse=True)
         return {
             "user": user,
-            "days": days,
+            "week_start": mon.isoformat(),
+            "week_end": sun.isoformat(),
             "since": since_date,
             "total": len(items),
             "items": items[:60],

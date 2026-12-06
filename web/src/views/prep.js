@@ -210,7 +210,7 @@ async function mountContent(el) {
               <b>SOP 体检看板</b><span>5 大能力错题占比预警 · 流程/盲区/陷阱三类断点</span>
             </button>
             <button class="prep-card" data-go="feedback">
-              <b>近 7 天批改反馈流</b><span>瀑布流汇总近期全部评语与打分</span>
+              <b>本周批改反馈流</b><span>瀑布流汇总本周全部评语与打分</span>
             </button>
           </div>
           <p class="reading-hint">自动聚合 FCE 真题、Non-Fiction、听力微精听与语用微操数据，哪项错题超 30% 或零覆盖自动提示打补丁。</p>
