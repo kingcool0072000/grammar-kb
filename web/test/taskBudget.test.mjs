@@ -82,6 +82,30 @@ test('仅剩大任务时保底选中 1 项，保留已完成 fixedKeys', () => {
   assert.deepEqual(fresh, ['lecture:32'])
 })
 
+test('提升档每天最多自动推荐 1 个，且优先搭配不同板块不扎堆', () => {
+  const candidates = buildDailyCandidates({
+    weekPool: [
+      { key: 'boost:m1', type: 'boost', text: '口诀卡 1', done: false, boost: { kind: 'memory', configured: true } },
+      { key: 'boost:m2', type: 'boost', text: '口诀卡 2', done: false, boost: { kind: 'memory', configured: true } },
+      { key: 'boost:m3', type: 'boost', text: '口诀卡 3', done: false, boost: { kind: 'memory', configured: true } },
+      { key: 'boost:m4', type: 'boost', text: '口诀卡 4', done: false, boost: { kind: 'memory', configured: true } },
+      { key: 'nce2:19', type: 'nce2', text: '听力跟读《L19》', done: false },
+      { key: 'nce2:20', type: 'nce2', text: '听力跟读《L20》', done: false },
+      { key: 'nf:1', type: 'nonfiction', text: 'Non-Fiction《A》', done: false },
+    ],
+  })
+  const keys = suggestDailyPick(candidates, 20)
+  const boostCount = keys.filter((k) => k.startsWith('boost:')).length
+  assert.equal(boostCount, 1)
+  assert.ok(keys.includes('nce2:19'))
+  assert.equal(keys.includes('nce2:20'), false)
+  assert.ok(keys.includes('nf:1'))
+
+  // 即使只剩提升档，也只自动推荐 1 个，不堆在一起
+  const onlyBoost = candidates.filter((c) => c.type === 'boost')
+  assert.equal(suggestDailyPick(onlyBoost, 20).length, 1)
+})
+
 test('教师周耗时预算条：区分结构化耗时与课余泛读，超过 190 分钟预警', () => {
   const light = estimateWeeklyPlanMinutes({
     micro: 1,

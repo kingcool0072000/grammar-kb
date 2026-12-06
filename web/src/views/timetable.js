@@ -594,10 +594,13 @@ function mountDailyPicker(host, {
     }
     writeDailyPickState(storageKey, state)
   } else {
-    // 清理已从本周计划移除的旧 key
+    // 清理已从本周计划移除的旧 key；未手动改过且旧推荐里堆了多个提升档时自动重算
     state.keys = state.keys.filter((k) => byKey.has(k))
-    if (!state.keys.length && !state.customized) {
-      state.keys = suggestDailyPick(candidates, state.target)
+    const boostCnt = state.keys.filter((k) => byKey.get(k)?.type === 'boost').length
+    if (!state.customized && (!state.keys.length || boostCnt > 1)) {
+      const doneKeys = state.keys.filter((k) => byKey.get(k)?.done)
+      state.keys = suggestDailyPick(candidates, state.target, { fixedKeys: doneKeys })
+      writeDailyPickState(storageKey, state)
     }
   }
 

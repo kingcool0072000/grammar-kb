@@ -172,6 +172,7 @@ export function suggestDailyPick(candidates, targetMin, { fixedKeys = [], exclud
   const byKey = new Map(list.map((c) => [c.key, c]))
   const picked = []
   const pickedSet = new Set()
+  const typeCounts = new Map()
   const excluded = new Set(excludeKeys)
   let total = 0
 
@@ -179,6 +180,8 @@ export function suggestDailyPick(candidates, targetMin, { fixedKeys = [], exclud
     if (!c || pickedSet.has(c.key)) return
     pickedSet.add(c.key)
     picked.push(c.key)
+    const ty = String(c.type || '')
+    typeCounts.set(ty, (typeCounts.get(ty) || 0) + 1)
     total += Number(c.minutes || 0)
   }
 
@@ -196,19 +199,35 @@ export function suggestDailyPick(candidates, targetMin, { fixedKeys = [], exclud
     .filter((c) => !c.daily && !c.casual && Number(c.minutes || 0) > 15)
     .sort((a, b) => Number(a.minutes || 0) - Number(b.minutes || 0))
 
-  const ordered = [...dailyTodo, ...shortStruct, ...longStruct]
+  // 提升档（boost）每天最多自动推荐 1 个；其余结构化任务也优先不同板块搭配，不把同类堆在同一天
   const cap = Number(targetMin || 20) + 5
+  const canAdd = (c, allowRepeatType) => {
+    const ty = String(c.type || '')
+    if (ty === 'boost' && (typeCounts.get('boost') || 0) >= 1) return false
+    if (!allowRepeatType && !c.daily && (typeCounts.get(ty) || 0) >= 1) return false
+    return true
+  }
 
-  for (const c of ordered) {
-    const m = Number(c.minutes || 0)
-    if (picked.length > 0 && total >= targetMin) break
-    if (picked.length > 0 && total + m > cap) continue
-    add(c)
+  const tryList = (items, allowRepeatType) => {
+    for (const c of items) {
+      if (pickedSet.has(c.key) || !canAdd(c, allowRepeatType)) continue
+      const m = Number(c.minutes || 0)
+      if (picked.length > 0 && total >= targetMin) break
+      if (picked.length > 0 && total + m > cap) continue
+      add(c)
+    }
+  }
+
+  const ordered = [...dailyTodo, ...shortStruct, ...longStruct]
+  tryList(ordered, false)
+  if (total < targetMin) {
+    tryList(ordered, true)
   }
 
   // 若目标太紧（例如只剩 20/25 分钟大任务）仍保底选 1 项最贴近的
   if (!picked.length && ordered.length) {
-    add(ordered[0])
+    const firstAllowed = ordered.find((c) => canAdd(c, true)) || ordered[0]
+    add(firstAllowed)
   }
   return picked
 }
