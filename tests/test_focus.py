@@ -315,3 +315,18 @@ def _epub_bytes(title: str, chapters: int = 2) -> bytes:
                 f"Chapter {i + 1}</title></head><body><h1>Chapter {i + 1}</h1>"
                 "<p>" + "word " * 60 + "</p></body></html>")
     return buf.getvalue()
+
+
+def test_segs_words_bridges_quantization_seam_only():
+    from grammar_kb.plan.focus_track import FocusTrackMixin
+
+    chs = [(1, 50000), (2, 50000)]  # total = 100,000
+    # 0.1% 衔接空档（50000 -> 50100）：应桥接成完整 100,000 词
+    words, _ = FocusTrackMixin._segs_words(
+        [(0.0, 50000.0), (50100.0, 100000.0)], chs, None)
+    assert words == 100000
+
+    # 1.0% 真实跳读空档（50000 -> 51000）：不应桥接，仍扣除 1,000 词
+    words_skip, _ = FocusTrackMixin._segs_words(
+        [(0.0, 50000.0), (51000.0, 100000.0)], chs, None)
+    assert words_skip == 99000

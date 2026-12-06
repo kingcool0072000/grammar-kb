@@ -35,11 +35,15 @@ class FocusTrackMixin:
     @staticmethod
     def _segs_words(segs: list, chs: list, required) -> tuple[int, list[int]]:
         """词位置区段 →（排序去重合并后）与必读章的重叠词数 + 计入章 idx。"""
+        total = sum(w for _, w in chs)
+        # percent_track 以 0.1% 精度记录；相邻会话在 88.6%→88.7% 这类
+        # 翻页/四舍五入衔接处会产生 ≤0.15% 的伪断档，予以桥接（真实跳读仍扣除）。
+        seam_tol = total * 0.0015
         merged: list[list[float]] = []
         for s_pos, e_pos in sorted(segs):
             if e_pos <= s_pos:
                 continue
-            if merged and s_pos <= merged[-1][1]:
+            if merged and s_pos <= merged[-1][1] + seam_tol:
                 merged[-1][1] = max(merged[-1][1], e_pos)
             else:
                 merged.append([s_pos, e_pos])
