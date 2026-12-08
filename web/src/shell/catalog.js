@@ -18,6 +18,7 @@ export const STUDENT_TABS = [
   { key: 'nonfiction', label: 'Non-Fiction' },
   { key: 'microListen', label: '听力微精听' },
   { key: 'uoeDrill', label: '语用微操' },
+  { key: 'fceThink', label: '思维表达' },
   { key: 'library', label: '泛读馆' },
   { key: 'videoStudy', label: '视频学习' },
   { key: 'nce2', label: '听力跟读' },
@@ -41,7 +42,7 @@ const TEACHER_ALLOWED = new Set([
   // NCE2 听力跟读：教师打开 = 全 96 课只读预览（同 videoStudy 模式）
   'nce2', 'nonfiction', 'nonfictionAdmin',
   'microListen', 'microListenAdmin',
-  'uoeDrill', 'uoeDrillAdmin', 'sopAudit', 'feedback',
+  'uoeDrill', 'uoeDrillAdmin', 'fceThink', 'thinkAdmin', 'sopAudit', 'feedback',
 ])
 
 const STUDENT_ALLOWED = new Set([

@@ -22,6 +22,7 @@ from .routes_analytics import register_analytics
 from .routes_atlas import register_atlas
 from .routes_fce_micro import register_fce_micro_listen
 from .routes_fce_uoe import register_fce_uoe_drill
+from .routes_think import register_fce_think
 from .routes_league import register_league
 from .routes_sop import register_sop
 from .routes_library import register_library
@@ -86,6 +87,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     from ..nonfiction import NonFictionStore
     from ..fce_micro_listen import FceMicroListenStore
     from ..fce_uoe_drill import UoeDrillStore
+    from ..fce_think import FceThinkStore
     from ..sop import SopStore
 
     # exam 库路径在此先落定：显式传 None 时解析为环境变量/默认路径，
@@ -131,6 +133,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     fce_micro_listen = FceMicroListenStore(fce_db_path)
     # FCE 语用微操（固定搭配与短语动词 + 词形变形高频微训练）
     uoe_drill = UoeDrillStore(fce_db_path)
+    # FCE 口写 · 思维表达（5 级爬坡 + 一题两练 + 按孩子定向开放 + 人工批改）
+    fce_think = FceThinkStore(fce_db_path)
     # 做题 SOP 错题断点贴标 + 教师端 5 大原子能力审计
     sop = SopStore(fce_db_path)
     # 泛读馆（整本书英文泛读）：路径解析沿 fce_query 模式
@@ -291,6 +295,12 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         ("GET", "/sop/error-tags"),
         ("POST", "/sop/error-tags"),
         ("GET", "/feedback/recent"),
+        # FCE 口写 · 思维表达（按孩子开放门控在端点内校验）
+        ("GET", "/fce-think/access/me"),
+        ("GET", "/fce-think/items"),
+        ("GET", "/fce-think/items/"),
+        ("POST", "/fce-think/items/"),
+        ("GET", "/fce-think/submissions/"),
     )
 
     @app.middleware("http")
@@ -403,7 +413,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         vocab_paper=vocab_paper, micro=micro,
         league=league, nonfiction=nonfiction,
         fce_micro_listen=fce_micro_listen,
-        uoe_drill=uoe_drill, sop=sop,
+        uoe_drill=uoe_drill, fce_think=fce_think, sop=sop,
         library=library, audio_dir=audio_dir,
     )
     # 注册顺序与拆分前 create_app 内的定义顺序一致（路径重叠时先注册者优先）
@@ -429,6 +439,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     register_fce_micro_listen(app, ctx)
     # FCE 语用微操（固定搭配 / 词形变形）
     register_fce_uoe_drill(app, ctx)
+    # FCE 口写 · 思维表达
+    register_fce_think(app, ctx)
     # 做题 SOP 错题断点贴标与教师审计
     register_sop(app, ctx)
 

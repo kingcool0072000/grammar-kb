@@ -464,6 +464,39 @@ class SopStore:
                         "href": "#/timetable",
                     })
 
+            # 5) FCE 口写 · 思维表达批改
+            if "think_submissions" in tables:
+                rows = conn.execute(
+                    "SELECT s.id, s.item_id, s.speak_score, s.write_score, s.comment,"
+                    " s.rewrite_note, s.graded_at, i.title, i.level"
+                    " FROM think_submissions s"
+                    " LEFT JOIN think_items i ON i.id = s.item_id"
+                    " WHERE s.user = ? AND COALESCE(s.graded_at, '') != ''"
+                    " AND s.graded_at >= ?",
+                    (user, since_date),
+                ).fetchall()
+                for r in rows:
+                    sc_parts = []
+                    if r["speak_score"] is not None:
+                        sc_parts.append(f"口{r['speak_score']}")
+                    if r["write_score"] is not None:
+                        sc_parts.append(f"写{r['write_score']}")
+                    score_txt = " / ".join(sc_parts)
+                    cmt = (r["comment"] or "").strip()
+                    if r["rewrite_note"]:
+                        cmt = (cmt + "\n" if cmt else "") + f"【B2改写参考】{r['rewrite_note'].strip()}"
+                    lv = r["level"] or 1
+                    items.append({
+                        "id": f"think:{r['id']}",
+                        "source": "fce_think",
+                        "category": f"思维表达 Lv.{lv}",
+                        "title": r["title"] or r["item_id"],
+                        "score": score_txt,
+                        "comment": cmt,
+                        "graded_at": r["graded_at"] or "",
+                        "href": "#/fceThink",
+                    })
+
         items.sort(key=lambda x: str(x.get("graded_at") or ""), reverse=True)
         return {
             "user": user,

@@ -60,6 +60,14 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/uoeDrillAdmin.js').then(({ mountUoeDrillAdmin }) =>
       mountUoeDrillAdmin(container, { defaultCategory: cat }))
   }
+  if (route === 'fceThink') {
+    return import('../views/fceThink.js').then(({ mountFceThink }) =>
+      mountFceThink(container, { role }))
+  }
+  if (route === 'thinkAdmin') {
+    return import('../views/fceThinkAdmin.js').then(({ mountFceThinkAdmin }) =>
+      mountFceThinkAdmin(container))
+  }
   if (route === 'sopAudit') {
     return import('../views/sopAudit.js').then(({ mountSopAudit }) =>
       mountSopAudit(container))

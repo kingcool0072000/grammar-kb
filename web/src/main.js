@@ -94,6 +94,7 @@ async function bootstrap() {
   let greetPromise = Promise.resolve(null)
   let weekPlanPromise = Promise.resolve(null)
   let fbPromise = Promise.resolve(null)
+  let thinkAccessPromise = Promise.resolve({ enabled: false, max_level: 2 })
   if (role === 'teacher') {
     const ok = await prepareTeacher(state, boot, signalCtx)
     if (!ok) return
@@ -103,12 +104,16 @@ async function bootstrap() {
     greetPromise = api.birthday().catch(() => null)
     weekPlanPromise = api.planMyWeek().catch(() => null)
     fbPromise = api.feedbackRecent({}).catch(() => null)
+    thinkAccessPromise = api.fceThinkAccessMe().catch(() => ({ enabled: false, max_level: 2 }))
   }
 
   try { await cardsReady } catch { /* 词卡开关读不到时用默认 */ }
-  const [greet, weekPlan, fbRecent] = await Promise.all([greetPromise, weekPlanPromise, fbPromise])
+  const [greet, weekPlan, fbRecent, thinkAccess] = await Promise.all([
+    greetPromise, weekPlanPromise, fbPromise, thinkAccessPromise,
+  ])
   boot.remove()
   if (role !== 'teacher') {
+    const thinkEnabled = !!(thinkAccess && thinkAccess.enabled)
     // 学生版顶栏随本周安排的作业动态显隐：未安排的板块自动隐藏
     const tasks = weekPlan && weekPlan.tasks
     if (tasks && typeof tasks === 'object' && Object.keys(tasks).length > 0) {
@@ -124,6 +129,7 @@ async function bootstrap() {
         nonfiction: (tasks.nonfiction_ids || []).length > 0,
         microListen: (tasks.micro_listen_ids || []).length > 0,
         uoeDrill: (tasks.uoe_drill_ids || []).length > 0,
+        fceThink: thinkEnabled,
         library: Object.keys(tasks.reading || {}).length > 0,
         videoStudy: (tasks.video_units || []).length > 0 || (tasks.videos || []).length > 0,
         nce2: (tasks.nce2_units || []).length > 0,
@@ -136,6 +142,13 @@ async function bootstrap() {
           btn.style.display = has[k] ? '' : 'none'
         }
       })
+    } else {
+      // 无本周计划时，「思维表达」依然严格按教师的按孩子开放开关显隐
+      const tkBtn = headerInner.querySelector('#tabs .tab[data-view="fceThink"]')
+      if (tkBtn) {
+        tkBtn.hidden = !thinkEnabled
+        tkBtn.style.display = thinkEnabled ? '' : 'none'
+      }
     }
     const fbBtn = headerInner.querySelector('#tabs .tab[data-view="feedback"]')
     if (fbBtn && fbRecent && fbRecent.total > 0) {

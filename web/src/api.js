@@ -342,6 +342,51 @@ export const api = {
       },
     }),
 
+  // FCE 口写 · 思维表达（5 级爬坡 + 一题两练 + 按孩子定向开放 + 人工批改）
+  fceThinkAccessMe: () => req('/fce-think/access/me'),
+  fceThinkList: ({ user, level } = {}) =>
+    req('/fce-think/items', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        ...(level != null && level !== '' ? { level } : {}),
+      },
+    }),
+  fceThinkGet: (id, { user } = {}) =>
+    req(`/fce-think/items/${encodeURIComponent(id)}`, {
+      searchParams: user ? { user } : undefined,
+    }),
+  fceThinkSubmitSpeak: (id, payload) =>
+    reqJson(`/fce-think/items/${encodeURIComponent(id)}/speak`, 'POST', payload),
+  fceThinkSubmitEssay: (id, payload) =>
+    reqJson(`/fce-think/items/${encodeURIComponent(id)}/essay`, 'POST', payload),
+  fceThinkAudioUrl: (subId) => {
+    const t = getToken()
+    return `${BASE}/fce-think/submissions/${encodeURIComponent(subId)}/audio${t ? `?token=${encodeURIComponent(t)}` : ''}`
+  },
+  fceThinkAdminAccessList: () => req('/fce-think-admin/access'),
+  fceThinkAdminAccessSet: (student, { enabled, maxLevel }) =>
+    reqJson(`/fce-think-admin/access/${encodeURIComponent(student)}`, 'PUT', {
+      enabled: !!enabled,
+      max_level: Number(maxLevel || 2),
+    }),
+  fceThinkAdminSubmissions: ({ user, pendingOnly = false, limit = 80 } = {}) =>
+    req('/fce-think-admin/submissions', {
+      searchParams: {
+        ...(user ? { user } : {}),
+        ...(pendingOnly ? { pending_only: 1 } : {}),
+        limit,
+      },
+    }),
+  fceThinkAdminGrade: (subId, payload) =>
+    reqJson(`/fce-think-admin/submissions/${encodeURIComponent(subId)}/grade`, 'POST', payload),
+  fceThinkAdminDiagnosis: ({ user } = {}) =>
+    req('/fce-think-admin/diagnosis', { searchParams: user ? { user } : undefined }),
+  fceThinkAdminCreate: (payload) => reqJson('/fce-think-admin/items', 'POST', payload),
+  fceThinkAdminUpdate: (id, payload) =>
+    reqJson(`/fce-think-admin/items/${encodeURIComponent(id)}`, 'PUT', payload),
+  fceThinkAdminDelete: (id) =>
+    reqJson(`/fce-think-admin/items/${encodeURIComponent(id)}`, 'DELETE'),
+
   // 作业卷管理（教师）：题目+答案
   hwPapers: () => req('/homework-admin/papers'),
   hwPaper: (lecture) => req(`/homework-admin/paper/${lecture}`),

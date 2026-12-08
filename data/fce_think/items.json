@@ -1,0 +1,826 @@
+[
+  {
+    "id": "lv1-weekend-indoor-outdoor",
+    "level": 1,
+    "topic": "交友与课余",
+    "mode": "opinion",
+    "ord": 1,
+    "title": "周末在家还是出门玩？",
+    "prompt_en": "Do you prefer spending your weekend indoors at home or outdoors with friends? Give one clear reason and a real example.",
+    "prompt_zh": "周末你更喜欢待在家里，还是和朋友去户外活动？明确说出你的选择，并用一个自己的真实小例子说明原因。",
+    "speak_sec": 30,
+    "speak_guide": "30 秒：1 句立场 → 1 个原因 → 1 个具体周末场景。",
+    "write_genre": "微段落",
+    "write_min_words": 40,
+    "write_max_words": 60,
+    "write_guide": "写 3–4 句连贯的英文，戒掉空泛的 it is fun，写出你具体做了什么、感觉怎么样。",
+    "checklist": [
+      "开头明确说出了自己的选择（indoors / outdoors）",
+      "举了 1 个具体的周末活动例子（比如骑车、画画、打球）",
+      "检查了动词时态和句末标点"
+    ],
+    "steps": [
+      "① 说选择：I prefer spending my weekend...",
+      "② 说原因：because it helps me...",
+      "③ 举个具体例子：For example, last Sunday I..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "放松感：在外面跑一跑/骑车能忘掉一周的作业压力",
+        "专注感：待在家里很安静，可以安心读喜欢的书或拼乐高"
+      ],
+      "tier2_frames": [
+        "I prefer spending my weekend ... because ...",
+        "For example, last weekend I ... and it made me feel ...",
+        "That is why I enjoy ... much more."
+      ],
+      "tier3_sample": "I prefer spending my weekend outdoors with my friends because sitting inside all week makes me feel tired. For example, last Saturday we rode our bikes around the park for two hours and talked about school. After that, I felt much happier and ready for Monday.\n【拆解】立场清晰 + 具体场景（rode our bikes around the park）+ 感受收尾，全是基础词但画面感很足。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv1-keep-a-pet",
+    "level": 1,
+    "topic": "宠物与环境",
+    "mode": "opinion",
+    "ord": 2,
+    "title": "养宠物能给孩子带来什么？",
+    "prompt_en": "Is it a good idea for a family with children to keep a pet? Share your opinion with one specific example.",
+    "prompt_zh": "有孩子的家庭养一只宠物是个好主意吗？说出你的看法，并举一个具体的小例子。",
+    "speak_sec": 30,
+    "speak_guide": "30 秒：先说好不好 → 说一个最重要的好处或麻烦 → 举一个日常照料例子。",
+    "write_genre": "微段落",
+    "write_min_words": 40,
+    "write_max_words": 60,
+    "write_guide": "把口头说的整理成 3–4 句话，用具体动作（feed, walk, clean）代替抽象形容词。",
+    "checklist": [
+      "明确表达了支持或反对的态度",
+      "写出了具体的照料动作或陪伴画面",
+      "没有把中文长句硬直译成一句超长英文"
+    ],
+    "steps": [
+      "① 表态：I think keeping a pet is...",
+      "② 给 1 个核心理由：It teaches children to... / It takes a lot of...",
+      "③ 举具体动作：For instance, they have to..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "责任感：每天喂食、遛狗会让孩子学会照顾别人",
+        "陪伴感：放学回家有小动物迎接，不会觉得孤单",
+        "时间成本：如果作业很多、家里没人，宠物会很可怜"
+      ],
+      "tier2_frames": [
+        "I think keeping a pet is a great idea because ...",
+        "For instance, a child has to feed it and ...",
+        "In this way, children learn how to be more responsible."
+      ],
+      "tier3_sample": "I think keeping a pet is a great idea for families because it teaches children to be responsible. For example, my cousin feeds his dog every morning before school and walks it after dinner. Looking after a small animal helps kids care about others.\n【拆解】把“有责任感”落到了 feed before school 和 walk after dinner 两个具体动作上。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv1-favorite-school-subject",
+    "level": 1,
+    "topic": "校园与学习",
+    "mode": "opinion",
+    "ord": 3,
+    "title": "哪一门课最实用？",
+    "prompt_en": "Which school subject do you think is the most useful in everyday life? Explain why with a simple example.",
+    "prompt_zh": "你觉得学校里哪一门课在日常生活中最有用？用一个简单的生活场景来证明。",
+    "speak_sec": 30,
+    "speak_guide": "30 秒：点出学科 → 说它在校外怎么用 → 举一个生活小例子。",
+    "write_genre": "微段落",
+    "write_min_words": 40,
+    "write_max_words": 60,
+    "write_guide": "写 3–4 句，重点把“为什么有用”写具体，不要只写 because it is important。",
+    "checklist": [
+      "说出了具体的学科名称",
+      "举了一个“走出教室后”怎么用的例子",
+      "主谓一致和单复数检查通过"
+    ],
+    "steps": [
+      "① 选学科：In my opinion, ... is the most useful subject.",
+      "② 说用途：We use it almost every day when we...",
+      "③ 举例子：For example, ..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "数学：买东西算折扣、算时间、规划零花钱",
+        "英语：看英文视频、出国问路、读原版书",
+        "体育：强身健体、学会和队友配合"
+      ],
+      "tier2_frames": [
+        "In my opinion, ... is the most useful subject at school.",
+        "We need it in everyday life when we ...",
+        "For example, when I go to a shop / travel, I can ..."
+      ],
+      "tier3_sample": "In my opinion, maths is the most useful subject in everyday life. We use numbers almost everywhere, especially when we buy things or plan our time. For example, when I shop at a supermarket, I can quickly check the prices and see if I have enough pocket money.\n【拆解】把“数学有用”落到超市核对价格、算零花钱，真实又好写。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv1-pocket-money-spend-save",
+    "level": 1,
+    "topic": "零花钱与独立",
+    "mode": "opinion",
+    "ord": 4,
+    "title": "零花钱该马上花掉还是存起来？",
+    "prompt_en": "When kids get pocket money, is it better to spend it right away or save it for something bigger? Give one example.",
+    "prompt_zh": "拿到零花钱时，马上买喜欢的小东西更好，还是攒起来买大件更好？举一个例子说明。",
+    "speak_sec": 30,
+    "speak_guide": "30 秒：选一边 → 说这样做的结果 → 举一个买东西的例子。",
+    "write_genre": "微段落",
+    "write_min_words": 40,
+    "write_max_words": 60,
+    "write_guide": "3–4 句，用 if / when 写出“存钱后能买到什么”或“花钱带来的开心”。",
+    "checklist": [
+      "立场清晰（save 或 spend）",
+      "写出了具体买什么东西的例子",
+      "句子之间有自然连接（because / for example）"
+    ],
+    "steps": [
+      "① 表态：I think it is better to save / spend pocket money.",
+      "② 说明原因：If you save it, you can...",
+      "③ 举个例子：For example, I saved my money for two months to buy..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "延迟满足：忍住不买零食，攒两个月能买到真正想要的模型或球鞋",
+        "学会规划：存钱的过程会让你更珍惜买回来的东西"
+      ],
+      "tier2_frames": [
+        "I think it is better to save pocket money for something bigger.",
+        "If you spend it on snacks right away, it disappears quickly.",
+        "For example, if you save for a few weeks, you can buy ..."
+      ],
+      "tier3_sample": "I think it is much better to save pocket money for something bigger. If kids spend all their money on snacks right away, it disappears in a few minutes. For example, I saved my money for two months and bought a Lego set that I still play with today.\n【拆解】用 disappears in a few minutes 和 still play with today 形成自然对比，非常地道。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv2-homework-amount",
+    "level": 2,
+    "topic": "校园与学习",
+    "mode": "peel",
+    "ord": 5,
+    "title": "每天作业太多会有什么后果？",
+    "prompt_en": "Do you think students today have too much homework? Build one clear paragraph explaining the main reason, an example, and the result.",
+    "prompt_zh": "你觉得现在学生的作业是不是太多了？用完整的「观点 → 原因 → 例子 → 结果」链条讲透一件事。",
+    "speak_sec": 45,
+    "speak_guide": "45 秒 PEEL 结构：Point（观点）→ Explain（为什么/机制）→ Example（具体例子）→ Link/Result（导致什么结果）。",
+    "write_genre": "PEEL 主体段",
+    "write_min_words": 60,
+    "write_max_words": 85,
+    "write_guide": "写 1 个完整主体段（4–5 句），必须把「原因 → 例子 → 结果」这一条因果链讲完整。",
+    "checklist": [
+      "第一句就是清晰的主题句（Topic Sentence）",
+      "讲清了背后的原因或机制，不只是重复观点",
+      "有具体生活例子 + 一句结果收束（As a result, ...）"
+    ],
+    "steps": [
+      "① Point：给出明确观点",
+      "② Explain：解释为什么会这样（时间被占满 / 睡眠减少）",
+      "③ Example：举一个放学后写作业的日常画面",
+      "④ Result：用 As a result, ... 写出最终影响"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "睡眠与效率：写到太晚睡不好，第二天上课反而走神",
+        "失去探索时间：没有时间运动、看课外书或发展爱好"
+      ],
+      "tier2_frames": [
+        "I believe students today have too much homework because ...",
+        "When they spend ..., they have almost no time for ...",
+        "For example, many of my classmates ...",
+        "As a result, they feel ... the next day."
+      ],
+      "tier3_sample": "I believe students today have too much homework because it leaves them very little time to rest. After a long day at school, children need to relax and do some exercise to stay healthy. For example, many of my classmates finish their homework after nine o'clock, so they cannot read for fun or play sports. As a result, they feel sleepy in class the next morning and learn less effectively.\n【拆解】标准的 PEEL 四步：观点(leaves little time) → 机制(need to relax) → 例子(finish after 9 o'clock) → 结果(feel sleepy & learn less)。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv2-breaktime-outdoors",
+    "level": 2,
+    "topic": "校园与学习",
+    "mode": "peel",
+    "ord": 6,
+    "title": "课间 10 分钟该不该强制出教室？",
+    "prompt_en": "Should schools encourage all students to leave the classroom during break time? Explain one key reason with an example and its result.",
+    "prompt_zh": "学校应不应该鼓励所有同学课间都走出教室？围绕一个核心理由，把原因、例子和结果讲透。",
+    "speak_sec": 45,
+    "speak_guide": "45 秒：观点 → 为什么出教室重要 → 课间具体例子 → 对下节课的影响。",
+    "write_genre": "PEEL 主体段",
+    "write_min_words": 60,
+    "write_max_words": 85,
+    "write_guide": "写 1 个 60–85 词主体段，注意用连接词把原因和结果扣紧。",
+    "checklist": [
+      "只聚焦 1 个核心理由并把它写透（不东拉西扯）",
+      "有具体的课间场景例子",
+      "用 Therefore / As a result 收尾点出最终好处或坏处"
+    ],
+    "steps": [
+      "① 观点：Schools should / should not...",
+      "② 机制：Staying at a desk all day hurts eyes and focus",
+      "③ 例子：Even a five-minute walk in the playground...",
+      "④ 结果：Therefore, students can concentrate better in the next lesson."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "护眼与大脑重启：一直看黑板和书本，眼睛和大脑都疲劳，出去走走能提神",
+        "尊重个体差异（反方）：有些内向同学更想在座位安静画画或补觉"
+      ],
+      "tier2_frames": [
+        "Schools should definitely encourage students to step outside during breaks.",
+        "The main reason is that ...",
+        "For example, when students ...",
+        "Therefore, they can ... in the next class."
+      ],
+      "tier3_sample": "Schools should encourage students to leave the classroom during break time because short movement helps the brain rest. Sitting at a desk for forty minutes makes both our eyes and minds tired. For example, when my friends and I walk around the playground or chat in the hallway for ten minutes, we feel much fresher. Therefore, we can focus better when the next lesson starts.\n【拆解】逻辑链极其清晰：久坐累 → 出去走 10 分钟更清醒 → 下节课更专注。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv2-walk-bike-to-school",
+    "level": 2,
+    "topic": "宠物与环境",
+    "mode": "peel",
+    "ord": 7,
+    "title": "步行或骑车上学的好处",
+    "prompt_en": "Why is walking or cycling to school better than going by car if you live nearby? Develop one strong point with a clear chain of cause and effect.",
+    "prompt_zh": "如果家离学校不远，为什么步行或骑车上学比坐私家车更好？围绕一个强观点讲清因果链。",
+    "speak_sec": 45,
+    "speak_guide": "45 秒：选一个角度（健康 / 交通 / 环保）→ 解释原因 → 举上学路上的例子 → 写出长期结果。",
+    "write_genre": "PEEL 主体段",
+    "write_min_words": 60,
+    "write_max_words": 85,
+    "write_guide": "写 1 段完整的因果论证，注意避免每句都用 I think / and 开头。",
+    "checklist": [
+      "明确选了 1 个维度（健康 / 减少拥堵 / 环保）",
+      "写了具体场景（如校门口堵车、早上呼吸新鲜空气）",
+      "结尾有一句总结性的结果句"
+    ],
+    "steps": [
+      "① 观点：Walking or cycling to school is much better than...",
+      "② 原因：It helps reduce traffic / gives kids daily exercise",
+      "③ 例子：Every morning, the road outside our school gate...",
+      "④ 结果：In the long run, this makes..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "校门口交通与安全：车太多容易堵车，对步行同学也不安全",
+        "日常运动：早上走 15 分钟刚好唤醒身体，不用额外找时间锻炼"
+      ],
+      "tier2_frames": [
+        "Walking or cycling to school is much better than going by car because ...",
+        "Every morning, ...",
+        "If more families choose to walk, ...",
+        "As a result, the area around school becomes ..."
+      ],
+      "tier3_sample": "Walking or cycling to school is much better than going by car because it reduces traffic outside the school gate. Every morning, dozens of cars stop near the entrance, which makes the road crowded and dangerous for young students. If families who live nearby choose to walk for ten minutes instead, there will be far fewer cars on the street. As a result, everyone can arrive at school more safely and calmly.\n【拆解】用 dozens of cars stop near the entrance 替代空洞的“交通不好”，因果一环扣一环。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv2-group-work-vs-alone",
+    "level": 2,
+    "topic": "交友与课余",
+    "mode": "peel",
+    "ord": 8,
+    "title": "做项目：小组合作还是独立完成？",
+    "prompt_en": "Do you learn more when doing a school project in a group or on your own? Explain one key reason with an example and its outcome.",
+    "prompt_zh": "做学校项目（比如做海报、做科学小研究）时，小组合作还是自己独立做能学到更多？讲透一个核心理由。",
+    "speak_sec": 45,
+    "speak_guide": "45 秒：观点 → 为什么这样能学到更多 → 举一次做海报/做展示的例子 → 最终收获。",
+    "write_genre": "PEEL 主体段",
+    "write_min_words": 60,
+    "write_max_words": 85,
+    "write_guide": "用 60–85 词写出一个完整的 PEEL 段落，注意用具体的动词描述合作或独立的过程。",
+    "checklist": [
+      "立场明确（group 或 alone）",
+      "有一次具体的项目经历例子（如 science poster / presentation）",
+      "句子长度错落，有 because / for example / as a result 等衔接"
+    ],
+    "steps": [
+      "① Point：I learn more when working in a group / on my own",
+      "② Explain：不同人有不同想法，或者自己做更能专注负责",
+      "③ Example：Last term, we made a poster about...",
+      "④ Result：In the end, our work was much better / I learned how to..."
+    ],
+    "hints": {
+      "tier1_angles": [
+        "小组合作：每个人擅长不同（画画、查资料、演讲），能互相学到新点子",
+        "独立完成：节奏自己掌控，不用担心有队友偷懒，每个环节都能练到"
+      ],
+      "tier2_frames": [
+        "I think students learn more when doing a project in a group because ...",
+        "Everyone has different strengths, so ...",
+        "For example, last term my team ...",
+        "In the end, we not only ..., but also learned how to ..."
+      ],
+      "tier3_sample": "I think students learn more when doing a project in a group because they can share different ideas. One person may only think of one way to solve a problem, while teammates often notice details you miss. For example, last term my group made a poster about saving water, and my partner suggested adding a simple chart that made it much clearer. In the end, we created better work and learned how to listen to others.\n【拆解】把“集思广益”具象成队友建议加了一张 simple chart，这就是考官爱看的真实感。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv3-ai-homework-concession",
+    "level": 3,
+    "topic": "科技与屏幕",
+    "mode": "concession",
+    "ord": 9,
+    "title": "学生该不该用 AI 辅助写作业？",
+    "prompt_en": "Some people say students should not use AI tools to help with their homework. Do you agree? Include at least one concession (admitting the other side) before giving your main argument.",
+    "prompt_zh": "有人说学生不应该用 AI 工具辅助写作业，你同意吗？先承认另一面的合理之处（让步），再转折亮出你的核心论证。",
+    "speak_sec": 55,
+    "speak_guide": "55 秒：先让步（承认 AI 确实有好处）→ 转折（However / Nevertheless）→ 核心理由 + 例子 + 长期后果。",
+    "write_genre": "让步展开段",
+    "write_min_words": 90,
+    "write_max_words": 115,
+    "write_guide": "写 90–115 词，必须出现一次清晰的「让步 + 转折」，展现不偏激的 B2 成熟视角。",
+    "checklist": [
+      "先承认了另一方的合理点（While it is true that... / Admittedly, ...）",
+      "转折自然，并用例子支撑自己的主观点",
+      "用到了缓和语气（might / tend to / in the long run）"
+    ],
+    "steps": [
+      "① 让步：承认 AI 省时间/能查资料",
+      "② 转折立论：但长期依赖会削弱自己组织想法的能力",
+      "③ 具体例子：如果每次写作都直接让 AI 生成...",
+      "④ 长期后果：真进考场没有工具时就会卡壳"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "短期 vs 长期：短期作业交得快，但长期考试和独立思考能力会退化",
+        "用法区分（更成熟）：拿 AI 当“查错老师”可以，直接抄答案不行"
+      ],
+      "tier2_frames": [
+        "While it is true that AI tools can ..., relying on them too much may ...",
+        "Admittedly, ...; however, in the long run, ...",
+        "For example, if a student asks AI to ..., they never practise ...",
+        "As a result, they might feel lost when ..."
+      ],
+      "tier3_sample": "While it is true that AI tools can explain difficult questions and save students time, relying on them too heavily for homework does more harm than good. Admittedly, getting a quick answer feels helpful when you are busy; however, real learning happens when you struggle to organise your own ideas. For example, if a student asks AI to write every English paragraph, they never practise choosing the right words themselves. In the long run, they might feel completely lost during a real exam where no technology is allowed.\n【拆解】用词都在 B1–B2 之间，但同时出现了 While it is true that / Admittedly... however / In the long run / might，思维成熟度瞬间拉满。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv3-paper-books-vs-ebooks",
+    "level": 3,
+    "topic": "阅读与娱乐",
+    "mode": "concession",
+    "ord": 10,
+    "title": "电子书会取代纸质书吗？",
+    "prompt_en": "Will e-books and tablets completely replace paper books for young readers? Admit one advantage of the other side, then explain your view clearly.",
+    "prompt_zh": "电子书和平板会完全取代年轻读者的纸质书吗？先承认另一方的优点，再讲清你的核心判断和例子。",
+    "speak_sec": 55,
+    "speak_guide": "55 秒：先肯定电子书的便利（轻、能查词）→ 转折说明为什么纸质书仍不可替代（护眼、少分心、翻页手感）→ 举阅读例子。",
+    "write_genre": "让步展开段",
+    "write_min_words": 90,
+    "write_max_words": 115,
+    "write_guide": "写 90–115 词，练“权衡利弊”而不是把一方骂得一无是处。",
+    "checklist": [
+      "提到了电子书和纸质书各自的真实特点",
+      "使用了 1 组让步转折结构（Although / Even though / However）",
+      "字数落在 90–115 词之间"
+    ],
+    "steps": [
+      "① 让步：电子书轻便，出门能带几十本",
+      "② 转折：但屏幕容易让人分心、眼睛累",
+      "③ 例子：在平板上看书容易忍不住切去玩游戏/看消息",
+      "④ 小结：所以纸质书不会被完全取代"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "便利 vs 专注：平板方便，但弹窗和 App 会不断打断阅读沉浸感",
+        "场景共存：旅行时电子书好，睡前放松读纸质书更护眼"
+      ],
+      "tier2_frames": [
+        "Although e-books are much easier to carry, I do not think they will completely replace paper books.",
+        "On a tablet, it is very easy to get distracted by ...",
+        "In contrast, a paper book allows readers to ...",
+        "Therefore, both types of books will probably continue to exist."
+      ],
+      "tier3_sample": "Although e-books are much easier to carry and allow readers to look up new words quickly, I do not think they will completely replace paper books. The main problem with reading on a tablet is that screens often make our eyes tired and bring too many distractions. For instance, when I try to read a story on an iPad, I sometimes end up clicking on a message or a video instead. In contrast, a paper book helps me stay focused and enjoy the story calmly before bed. Therefore, paper books will still remain popular.\n【拆解】先赞电子书两个真实优点，再用 distractions 和 stay focused 对比拉回立场，收尾克制自然。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv3-online-vs-offline-classes",
+    "level": 3,
+    "topic": "科技与屏幕",
+    "mode": "concession",
+    "ord": 11,
+    "title": "线上课能比得上教室面对面上课吗？",
+    "prompt_en": "Are online lessons as effective as learning in a real classroom? Use a concession to balance your argument and support it with a concrete example.",
+    "prompt_zh": "线上课和在真实教室里上课一样有效吗？先做一次让步平衡观点，再用具体课堂例子说明。",
+    "speak_sec": 55,
+    "speak_guide": "55 秒：先说网课的便利（省通勤、可回放）→ 转折讲教室面对面互动和自控力的差距 → 举上课例子。",
+    "write_genre": "让步展开段",
+    "write_min_words": 90,
+    "write_max_words": 115,
+    "write_guide": "90–115 词，重点练习“承认优点 + 指出核心短板 + 温和结论”。",
+    "checklist": [
+      "包含至少 1 处让步句",
+      "对比了线上与线下在「专注度」或「互动」上的差异",
+      "避免全篇绝对化词（never / always），适当用 tend to / often / may"
+    ],
+    "steps": [
+      "① 让步：网课省去路上时间，还可以回看难点",
+      "② 转折：但对中小学生来说，面对面课堂更容易保持专注和提问",
+      "③ 例子：线上课时周围有玩具和零食，老师也看不清你是否走神",
+      "④ 结论：线下课堂依然更有效"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "效率 vs 自控力：网课省时间，但缺少教室氛围容易走神",
+        "互动即时性：教室里老师看一眼表情就知道你没听懂，同学也能当场讨论"
+      ],
+      "tier2_frames": [
+        "Even though online lessons save travel time and ..., I still believe ...",
+        "In a real classroom, teachers can immediately notice when ...",
+        "At home, however, younger students tend to ...",
+        "For this reason, face-to-face lessons are usually more effective."
+      ],
+      "tier3_sample": "Even though online lessons save travel time and let students replay difficult parts, I still think learning in a real classroom is more effective. At home, younger students tend to lose focus easily because there are snacks, toys, and other tabs just one click away. In a classroom, however, a teacher can quickly notice from our faces if we are confused and explain again right away. Talking with classmates face to face also makes learning livelier. For these reasons, online classes work best as extra support rather than a full replacement.\n【拆解】结尾一句 extra support rather than a full replacement 特别出彩，把“二选一”升华成了“主次互补”。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv3-chores-for-pocket-money",
+    "level": 3,
+    "topic": "零花钱与独立",
+    "mode": "concession",
+    "ord": 12,
+    "title": "孩子做家务该不该拿钱？",
+    "prompt_en": "Should parents pay their children pocket money for doing housework? Show both sides briefly using a concession, then defend your opinion.",
+    "prompt_zh": "父母该不该按孩子做的家务给零花钱？先简要承认反面观点，再捍卫你的核心立场。",
+    "speak_sec": 55,
+    "speak_guide": "55 秒：先让步（给钱确实有激励/教理财，或反过来承认家务是家庭责任）→ 转折给出你的主观点与日常例子。",
+    "write_genre": "让步展开段",
+    "write_min_words": 90,
+    "write_max_words": 115,
+    "write_guide": "90–115 词，写出“家庭责任”和“劳动换报酬”两种思维的碰撞。",
+    "checklist": [
+      "明确展示了另一方的想法（让步）",
+      "举了一个家务场景的具体例子（洗碗、倒垃圾、整理房间）",
+      "结尾有一句清晰的总结判断"
+    ],
+    "steps": [
+      "① 让步：有些人觉得做家务是家庭成员应尽的义务，不该谈钱",
+      "② 转折：但如果是额外的大项家务，给一点报酬能教孩子理解“劳动换收入”",
+      "③ 例子：整理自己房间不给钱，但帮忙洗车或大扫除可以赚零花钱",
+      "④ 结论：区分日常义务和额外任务最合理"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "责任 vs 财商：整理自己书桌是分内事，不该给钱；但帮家里做额外大活给点奖励能懂挣钱不易",
+        "动机问题：如果每件小事都要钱，孩子可能会变得太功利"
+      ],
+      "tier2_frames": [
+        "Some people argue that housework is simply part of family life; however, ...",
+        "While basic tasks like ... should be done for free, extra jobs could ...",
+        "For example, if a child helps ..., they learn that money has to be earned.",
+        "In this way, kids develop both responsibility and good money habits."
+      ],
+      "tier3_sample": "Some people argue that children should do housework for free because everyone shares the home. While I agree that basic tasks like tidying your own bedroom should not be paid, giving a small reward for extra jobs can be very useful. For example, if a child spends an hour helping wash the car or clean the balcony, earning a little pocket money teaches them that money comes from real effort. As a result, they may think more carefully before spending it. Balancing free daily duties with paid extra tasks seems like the smartest approach.\n【拆解】不是简单站队，而是提出“基础家务免费 + 额外任务给报酬”的折中方案，典型的 B2+ 成熟思维。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv4-school-life-skills-class",
+    "level": 4,
+    "topic": "校园与学习",
+    "mode": "multi_angle",
+    "ord": 13,
+    "title": "学校该不该加开实用生活课？（自拟第 3 点）",
+    "prompt_en": "In your English class you have been talking about school subjects. Now your teacher has asked you to answer: Should schools spend more time teaching practical life skills such as cooking and basic coding? Discuss: 1) future independence, 2) time for exam subjects, 3) your own idea.",
+    "prompt_zh": "学校该不该花更多时间教厨艺、基础编程这类实用生活技能？必须覆盖：① 未来独立能力 ② 考试主科的时间 ③ 你自己想出的第 3 个不重复维度。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：按“角度 1 → 角度 2 → 我自己补充的第 3 个角度 → 一句总结”串讲，注意用过渡词。",
+    "write_genre": "三段式短文（含自拟第 3 点）",
+    "write_min_words": 120,
+    "write_max_words": 155,
+    "write_guide": "先在上方笔记框想好你的第 3 个角度（不能和前两个重复），再手写 3–4 段短文。",
+    "checklist": [
+      "覆盖了题干给的两个点（未来独立 + 考试时间）",
+      "写出了真正不重复的「第 3 个角度」（如：发现天赋/减轻学业压力）",
+      "段落分明，有清晰过渡（First of all / On the other hand / Furthermore / In conclusion）"
+    ],
+    "steps": [
+      "① 开头引出话题（1–2 句）",
+      "② 覆盖给定两点：独立能力 vs 主科时间紧张",
+      "③ 亮出你的第 3 点（例如：让不擅长纯笔试的学生找到自信与兴趣）",
+      "④ 结尾亮明折中或明确立场"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "自拟第 3 点灵感 A（心理/自信）：动手课能让不擅长背书的孩子找到成就感",
+        "自拟第 3 点灵感 B（学校资源）：厨艺和编程需要专门教室和老师，很多学校预算有限",
+        "自拟第 3 点灵感 C（减压）：一周一节动手课能调节节奏，反而让主科效率更高"
+      ],
+      "tier2_frames": [
+        "First of all, learning life skills prepares students for ...",
+        "On the other hand, some parents worry that ...",
+        "Another important point is that hands-on classes can ...",
+        "In conclusion, although exam subjects matter, adding one practical lesson a week would ..."
+      ],
+      "tier3_sample": "Many people wonder whether schools should teach more practical life skills like cooking and coding. I believe adding a small amount of these lessons is a very good idea.\n\nFirst of all, life skills help young people become independent in the future. Knowing how to cook a healthy meal or solve a simple computer problem is useful for everyone. On the other hand, some teachers worry that students already have too little time for main exam subjects like maths and English.\n\nHowever, another important point is student confidence. Not every child is good at memorising textbooks, and practical classes give them a chance to shine and discover new hobbies.\n\nIn conclusion, although exam subjects remain important, having just one practical lesson a week would help students grow in a much more balanced way.\n【拆解】四个短段落极其干净：引出 → 双角度权衡 → 自拟第 3 点（自信与多元天赋）→ 折中结论。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv4-environment-school-or-individuals",
+    "level": 4,
+    "topic": "宠物与环境",
+    "mode": "multi_angle",
+    "ord": 14,
+    "title": "保护环境，靠学校规则还是个人习惯？（自拟第 3 点）",
+    "prompt_en": "How can young people best help protect the environment? Discuss: 1) daily habits at home, 2) school rules and activities, 3) your own idea.",
+    "prompt_zh": "青少年怎样才能最有效地保护环境？覆盖：① 家庭日常习惯 ② 学校规则与活动 ③ 你自己想出的第 3 个维度。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：依次讲家庭习惯、学校活动、你补充的第 3 个角度，最后选出你认为最有效的一个。",
+    "write_genre": "三段式短文（含自拟第 3 点）",
+    "write_min_words": 120,
+    "write_max_words": 155,
+    "write_guide": "120–155 词，注意第 3 点要和“家庭”“学校”拉开维度（如社区/科技/影响身边大人）。",
+    "checklist": [
+      "家庭习惯和学校活动各举了 1 个具体做法",
+      "自拟第 3 点与前两点明显不同",
+      "结尾有明确的总结判断（不能虎头蛇尾）"
+    ],
+    "steps": [
+      "① 引出：青少年同样能为环保出份力",
+      "② 家庭习惯（随手关灯、自带水杯）+ 学校活动（垃圾分类、二手书交换）",
+      "③ 自拟第 3 点（如：用海报/短视频影响家长和社区）",
+      "④ 总结：习惯 + 规则 + 传播结合最有效"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "自拟第 3 点灵感 A（传播影响力）：孩子可以做海报或提醒父母少用塑料袋，带动整个家庭",
+        "自拟第 3 点灵感 B（理性消费）：买文具、玩具前想清楚是否真的需要，减少浪费源头"
+      ],
+      "tier2_frames": [
+        "To begin with, small daily habits at home can make a real difference when ...",
+        "In addition, schools can encourage greener behaviour by ...",
+        "A third way, which is often forgotten, is ...",
+        "Overall, while rules help start the habit, ..."
+      ],
+      "tier3_sample": "Protecting the environment is not only a job for adults; young people can play a big part too.\n\nTo begin with, small daily habits at home add up quickly. Turning off lights, bringing a reusable water bottle, and sorting rubbish are easy steps any student can take. In addition, schools have strong influence. By organising second-hand book swaps or setting clear recycling rules, schools turn green actions into normal everyday life.\n\nA third idea is smart shopping. Many kids ask for new toys or plastic items that they soon forget about. Choosing to buy less and repair old things stops waste before it even starts.\n\nOverall, combining simple home habits, school activities, and smarter shopping is the best way for young people to protect our planet.\n【拆解】自拟第 3 点落在“理性消费/源头减废（smart shopping）”，格局立刻比只写“捡垃圾”高出一截。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv4-afterschool-clubs-vs-free-time",
+    "level": 4,
+    "topic": "交友与课余",
+    "mode": "multi_angle",
+    "ord": 15,
+    "title": "课余时间：报兴趣班还是自由玩耍？（自拟第 3 点）",
+    "prompt_en": "Is it better for children to join organised after-school clubs or have free time to play as they wish? Discuss: 1) learning new skills, 2) stress and rest, 3) your own idea.",
+    "prompt_zh": "孩子放学后，参加有组织的兴趣班更好，还是留出自由玩耍的时间更好？覆盖：① 学新技能 ② 压力与休息 ③ 自拟第 3 点。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：权衡兴趣班（学技能）与自由时间（减压），再补上你的第 3 个视角，给出平衡建议。",
+    "write_genre": "三段式短文（含自拟第 3 点）",
+    "write_min_words": 120,
+    "write_max_words": 155,
+    "write_guide": "120–155 词，重点练不同角度之间的自然衔接，不要像列清单一样生硬。",
+    "checklist": [
+      "覆盖了「学技能」和「压力与休息」两个点",
+      "自拟第 3 点有新意（如：交到校外朋友 / 培养创造力 / 家庭预算）",
+      "结尾提出了一个平衡、成熟的结论"
+    ],
+    "steps": [
+      "① 引出：很多家长纠结放学后该怎么安排",
+      "② 兴趣班的好处（专业指导、学特长）vs 排太满的坏处（疲惫、没休息）",
+      "③ 自拟第 3 点（例如：自由玩耍更能激发想象力和自主安排时间的能力）",
+      "④ 结论：每周 1–2 个喜欢的兴趣班 + 留出自由时间"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "自拟第 3 点灵感 A（自主性与创造力）：没有大人安排时，孩子才会自己发明游戏、学会打发无聊",
+        "自拟第 3 点灵感 B（社交圈）：兴趣班能认识志同道合的新朋友，不只局限在同班同学"
+      ],
+      "tier2_frames": [
+        "On the one hand, organised clubs give children a chance to ...",
+        "On the other hand, having a packed schedule can lead to ...",
+        "Furthermore, free time plays a key role in developing creativity because ...",
+        "To sum up, the healthiest choice is a balance between ..."
+      ],
+      "tier3_sample": "Many parents wonder whether children should join after-school clubs or enjoy unstructured free time. In my view, kids need a healthy mix of both.\n\nOn the one hand, organised clubs such as basketball or painting help students learn real skills from experienced teachers. On the other hand, if every afternoon is full of classes, children quickly become tired and lose the joy of learning.\n\nFurthermore, free time is important for creativity. When nobody tells children what to do, they invent their own games, read freely, and learn how to manage their own time.\n\nTo sum up, joining one or two clubs a child truly enjoys, while still keeping plenty of free time to rest and explore, is the best solution.\n【拆解】用 unstructured free time 和 manage their own time 把日常体会说出了深度。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv4-movies-vs-books-stories",
+    "level": 4,
+    "topic": "阅读与娱乐",
+    "mode": "multi_angle",
+    "ord": 16,
+    "title": "看改编电影还是读原著书？（自拟第 3 点）",
+    "prompt_en": "Some people prefer watching a film version of a story instead of reading the book. Discuss: 1) imagination and detail, 2) time and convenience, 3) your own idea.",
+    "prompt_zh": "有人更喜欢看故事改编的电影而不是读原著书。覆盖：① 想象力与细节 ② 时间与便利 ③ 你自己想出的第 3 个维度。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：对比书的细节/想象力与电影的省时，再补充第 3 个维度（如：社交体验/音乐画面/语言积累）。",
+    "write_genre": "三段式短文（含自拟第 3 点）",
+    "write_min_words": 120,
+    "write_max_words": 155,
+    "write_guide": "120–155 词，注意分段清晰，每段一个中心思想。",
+    "checklist": [
+      "覆盖了想象力/细节 + 时间便利",
+      "第 3 点不与前两点重复",
+      "至少用了 3 个不同的逻辑连接词"
+    ],
+    "steps": [
+      "① 引出：很多热门书都被拍成了电影",
+      "② 书的优势（细节丰富、激发想象）vs 电影的优势（2 小时看完、轻松）",
+      "③ 自拟第 3 点（如：电影可以和家人朋友一起分享，而读书能提升词汇和写作）",
+      "④ 结论：最好先读书再看电影"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "自拟第 3 点灵感 A（社交共享）：电影是一家人或朋友一起分享的集体体验",
+        "自拟第 3 点灵感 B（语言成长）：读原著能潜移默化积累好词好句和专注力"
+      ],
+      "tier2_frames": [
+        "Books are wonderful because they let readers imagine ... in their own way.",
+        "However, films have the clear advantage of ...",
+        "Another difference worth mentioning is the social experience: ...",
+        "In conclusion, if you have the time, reading the book first and then watching the film gives you ..."
+      ],
+      "tier3_sample": "Nowadays, many famous children's books are turned into films, and people often argue about which one is better.\n\nBooks are special because they give far more detail and let every reader picture the characters in their own way. However, films save a lot of time. In just two hours, you can enjoy an exciting story with impressive music and visuals.\n\nAnother point worth mentioning is the social experience. Reading is usually a quiet, solo activity, whereas watching a film lets friends or families laugh together and talk about the scenes right away.\n\nIn conclusion, while films are great for relaxing together, reading the book first and then watching the film is the most rewarding way to enjoy a story.\n【拆解】solo activity vs laugh together 对比非常漂亮，全文逻辑流畅、用词自然。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv5-part2-learning-places",
+    "level": 5,
+    "topic": "阅读与娱乐",
+    "mode": "part2_compare",
+    "ord": 17,
+    "title": "FCE 口语 Part 2 + Article：两种学习体验对比",
+    "prompt_en": "Speaking Part 2: Compare the two learning situations below and say what the students might be enjoying about learning in each way (1 min). Writing Article: Write a short article for your school magazine titled 'Learning Beyond the Classroom' (140–190 words).",
+    "prompt_zh": "【一题两练 · 真题实战】口语练 Part 2 对比与推测（千万别逐项描述画面细节，要抓异同并推测感受）；写作练校园杂志 Article（语气活泼、有读者互动感）。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒 Part 2：先一句话点出共同点 → 对比两张场景的主要差异 → 用 might / probably / seem to 推测学生的感受与收获。",
+    "compare_cards": [
+      {
+        "label": "场景 A · 科学博物馆研学",
+        "desc": "几名初中生围在科学博物馆的互动实验台前，正动手操作一个光影模型，脸上很兴奋，旁边有讲解员。"
+      },
+      {
+        "label": "场景 B · 安静的图书馆角落",
+        "desc": "一名学生戴着耳机坐在阳光充足的图书馆木桌前，面前摊开笔记本和两本厚书，神情非常专注。"
+      }
+    ],
+    "write_genre": "FCE Article（校园杂志文章）",
+    "write_min_words": 140,
+    "write_max_words": 190,
+    "write_guide": "写给校园杂志的 Article：需要一个吸引人的标题、开篇直接向读者提问互动、讲一次走出教室的学习经历、结尾鼓励同学尝试。",
+    "checklist": [
+      "口语做到了「对比 + 推测（might / seem to）」，而不是干巴巴报菜名",
+      "Article 语气自然有读者意识（比如开头用问句拉近距离）",
+      "作文落在 140–190 词的 FCE 官方区间"
+    ],
+    "steps": [
+      "① 口语：Both scenes show students learning, but in very different ways...",
+      "② 口语推测：In the museum they probably feel excited because..., whereas in the library the student might enjoy...",
+      "③ 写作 Article：标题 → 提问开篇 → 对比/经历 → 呼吁收尾"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "对比维度：团队互动动手学 vs 独立安静深度思考",
+        "推测感受：博物馆带来惊喜和好奇心；图书馆带来安静专注和掌控节奏的踏实感"
+      ],
+      "tier2_frames": [
+        "Both situations show young people learning, but they look completely different in atmosphere.",
+        "In the first scene, the students seem to be ... and they might be enjoying ...",
+        "In contrast, the student in the library is working alone, so she probably appreciates ...",
+        "Have you ever noticed how much more you remember when ...?"
+      ],
+      "tier3_sample": "【Speaking Part 2 示范】Both situations show students learning outside a normal classroom, but in very different ways. In the first scene, a group of students are doing a hands-on experiment at a science museum, whereas the second shows one student studying quietly in a library. The students in the museum probably enjoy discovering how things work together, which feels exciting and memorable. In contrast, the student in the library might appreciate the peaceful space, because it lets her read at her own pace without any noise.\n\n【Article 开头参考】Have you ever learned something unforgettable without even opening a textbook? Last month, our class visited the city science museum, and it completely changed how I feel about physics..."
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv5-part3-partner-smartphones",
+    "level": 5,
+    "topic": "科技与屏幕",
+    "mode": "part3_partner",
+    "ord": 18,
+    "title": "FCE 口语 Part 3/4 接话 + Essay：校园手机禁令",
+    "prompt_en": "Speaking Part 3/4: Listen to your partner's opinion below. First respond directly to what they said (agree partly or disagree politely), then add a new angle and push the discussion forward (1 min). Writing Essay: 'Smartphones should be completely banned in middle schools.' Do you agree? (140–190 words)",
+    "prompt_zh": "【一题两练 · 真题实战】口语练 Part 3/4「听懂搭档 → 先接话再推进」；写作练完整 FCE Essay（140–190 词，覆盖专注力、紧急联系 + 自拟第 3 点）。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：先点击播放/读搭档的话 → 开头必须先回应搭档（I see your point about..., however...）→ 再提出你的新角度并给出折中方案。",
+    "partner_line": "I honestly think smartphones should be completely banned at school. Whenever kids bring phones, they just play games during breaks and stop talking to each other. Don't you think school would be much better without them?",
+    "write_genre": "FCE Essay（议论文）",
+    "write_min_words": 140,
+    "write_max_words": 190,
+    "write_guide": "正式/半正式语域（少用缩写和口语感叹词），4 段结构：引出 → 支持禁令（专注/社交）→ 反方考量（放学联系安全）+ 自拟第 3 点（学会自律/收纳规则）→ 结论。",
+    "checklist": [
+      "口语第一句直接回应了搭档的话，没有自说自话",
+      "Essay 语域偏正式（用 However / Furthermore，少用 gonna / lots of stuff）",
+      "词数在 140–190 词，包含清晰的自拟第 3 点"
+    ],
+    "steps": [
+      "① 先听/读搭档观点，圈出对方核心词（games during breaks / stop talking）",
+      "② 口语接话：I totally see what you mean about breaks, but...",
+      "③ 写作 Essay：引出 → 专注与面对面交流 → 放学安全与“保管而非一刀切” → 结论"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "回应搭档的抓手：承认课间玩手机确实影响面对面聊天，但很多走读生放学需要联系父母",
+        "升级解法（自拟第 3 点）：与其完全禁止，不如“进校锁进储物柜/交老师保管，放学领回”，同时教孩子时间管理"
+      ],
+      "tier2_frames": [
+        "I see your point about students playing games at break time, and I partly agree. However, ...",
+        "What about students who travel home alone and need to ...?",
+        "Maybe a better solution would be to ...",
+        "In conclusion, while phones should not be used during lessons, ..."
+      ],
+      "tier3_sample": "【Speaking 接话示范】I see your point about students staring at screens during breaks, and I partly agree that it stops them from chatting face to face. However, I think a total ban might create another problem. What about students who take the bus home alone and need to tell their parents if they are late? Maybe a better solution would be to lock phones in a classroom box in the morning and return them after school. Wouldn't that solve both problems?\n【拆解】回应对方(I see your point) → 提出新痛点(travel home alone) → 给出折中方案(classroom box) → 反问把球传回给搭档，满分 Part 3 互动感。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv5-part3-partner-free-hobby",
+    "level": 5,
+    "topic": "交友与课余",
+    "mode": "part3_partner",
+    "ord": 19,
+    "title": "FCE 口语 Part 3/4 接话 + Review：推荐一项课余活动",
+    "prompt_en": "Speaking Part 3/4: Respond to your partner's comment about choosing a new hobby, then suggest a different perspective (1 min). Writing Review: Write a review for a teen website about a club, sport, or hobby you have tried, explaining what makes it enjoyable and who you would recommend it to (140–190 words).",
+    "prompt_zh": "【一题两练 · 真题实战】口语练温和反驳搭档（不是只有运动才算好爱好）；写作练 FCE Review（有真实评价 + 优缺点平衡 + 明确推荐人群）。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：先礼貌回应搭档 → 指出不同性格的孩子需要不同爱好 → 举一个非运动类或运动类具体例子。",
+    "partner_line": "If a student only has time for one hobby, I think it must be a team sport like football. Quiet hobbies like drawing or reading are boring and don't help you stay healthy. What do you think?",
+    "write_genre": "FCE Review（推荐评测）",
+    "write_min_words": 140,
+    "write_max_words": 190,
+    "write_guide": "写一篇 140–190 词的 Review：介绍你试过的一项爱好/社团 → 写清最吸引人的地方 + 一个小挑战/不足 → 明确说明推荐给什么类型的同学。",
+    "checklist": [
+      "口语礼貌回应了搭档，没有生硬说 You are wrong",
+      "Review 里既有夸奖也有 1 个客观小提醒/挑战，读起来真实可信",
+      "结尾明确写出了推荐人群（I would strongly recommend it to anyone who...）"
+    ],
+    "steps": [
+      "① 口语礼貌反驳：That's an interesting point, though I'm not sure...",
+      "② 给出新视角：心理放松和创造力同样是“健康”的一部分",
+      "③ 写作 Review：引入爱好 → 两大亮点 → 一个小门槛 → 推荐人群"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "反驳搭档的抓手：健康不只是身体，画画/音乐/阅读能缓解焦虑，对心理健康同样重要",
+        "Review 真实感秘诀：提一个小缺点（比如刚开始手指痛/需要耐心），反而更像真实评测"
+      ],
+      "tier2_frames": [
+        "I understand why you like team sports, though I wouldn't say quiet hobbies are boring.",
+        "For some students, creative hobbies are actually the best way to ...",
+        "What impressed me most about this club was ...",
+        "The only minor drawback is that ... Even so, I would definitely recommend it to ..."
+      ],
+      "tier3_sample": "【Speaking 接话示范】I understand why you like team sports—they are great for fitness and teamwork. Still, I wouldn't say quiet hobbies are boring. Health isn't only about running around; mental relaxation matters too. For example, a student who feels stressed after exams might calm down much faster by drawing or playing the guitar. So I think the best hobby really depends on a person's personality rather than forcing everyone into sports.\n【拆解】礼貌肯定 + 温和反驳(Still, I wouldn't say...) + 升级概念(mental relaxation matters too)，逻辑非常成熟。"
+    },
+    "enabled": true
+  },
+  {
+    "id": "lv5-essay-teen-decisions",
+    "level": 5,
+    "topic": "零花钱与独立",
+    "mode": "essay",
+    "ord": 20,
+    "title": "FCE 真题综合：青少年该自己做多少决定？",
+    "prompt_en": "Speaking Part 4: At what age should young people start making their own important decisions, such as choosing hobbies, friends, or study plans? Give a balanced 1-minute answer. Writing Essay: 'Parents should let teenagers make most of their own decisions.' Do you agree? Notes: 1) learning from mistakes, 2) parents' experience, 3) your own idea (140–190 words).",
+    "prompt_zh": "【一题两练 · 终极综合】口语练 Part 4 抽象追问（1 分钟平衡陈述）；写作练标准 FCE Essay（140–190 词，覆盖「从错误中学习」「父母经验」「自拟第 3 点」）。",
+    "speak_sec": 60,
+    "speak_guide": "60 秒：不要简单说“12 岁”或“18 岁”，试着按“小决定早放手，大决定商量着来”分层次说清。",
+    "write_genre": "FCE Essay（标准议论文）",
+    "write_min_words": 140,
+    "write_max_words": 190,
+    "write_guide": "标准 4 段式 Essay（140–190 词）：① 引出争议 ② 从错误中成长 ③ 父母经验的价值 + 自拟第 3 点（如：亲子信任 / 循序渐进分阶段放手）④ 总结立场。",
+    "checklist": [
+      "覆盖了题干要求的 3 个点（含清晰不重复的自拟第 3 点）",
+      "观点有层次（区分日常小决定 vs 重大决定），不走极端",
+      "字数 140–190 词，段间衔接自然，语法准确"
+    ],
+    "steps": [
+      "① 引出：成长过程中，亲子常在“谁做决定”上产生分歧",
+      "② 放手的好处：从无伤大雅的小错误里学会负责",
+      "③ 父母的价值 + 第 3 点：经验能避免大风险；更重要的是“共同讨论”能建立信任",
+      "④ 结论：随年龄逐步扩大自主权"
+    ],
+    "hints": {
+      "tier1_angles": [
+        "分层思维：选衣服、安排作业顺序、选兴趣班可以早点自己定；涉及安全或升学的大事需要父母把关",
+        "自拟第 3 点（亲子关系）：被允许做决定会让孩子觉得被尊重，反而更愿意听父母建议"
+      ],
+      "tier2_frames": [
+        "As young people grow up, it is natural for them to want more independence.",
+        "Making small choices allows teenagers to learn from their mistakes safely.",
+        "At the same time, parents' life experience is valuable when ...",
+        "Equally important is trust: when parents listen to their children's choices, ..."
+      ],
+      "tier3_sample": "As young people grow up, families often disagree about how much freedom teenagers should have. While parents naturally want to protect their children, I believe teenagers should make most of their everyday decisions.\n\nFirst, making choices helps young people learn from mistakes. If a student plans their weekend poorly and runs out of time for homework, that small failure teaches a lesson far better than a lecture.\n\nAt the same time, parents' experience remains valuable for major decisions involving safety or future education, where teenagers may not see long-term risks. Equally important is trust: when parents respect a teenager's voice on smaller matters, children are actually more willing to ask for advice on big ones.\n\nIn conclusion, parents should gradually hand over daily decisions while staying available as guides for major life choices.\n【拆解】约 155 词，完美命中 FCE Essay 全部高分点：分层思考、小例子极准、自拟第 3 点（trust）高级且自然、语言零生僻大词但无懈可击。"
+    },
+    "enabled": true
+  }
+]

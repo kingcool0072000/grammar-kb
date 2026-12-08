@@ -17,9 +17,9 @@ async function mountContent(el) {
   // 已上架专题数（topics-admin/list；失败显示 — 不阻塞备课中心）
   let topicCount = '—'
   try { topicCount = (await api.topicsAdminList()).length } catch { /* 忽略 */ }
-  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null, mlData = null, uoeData = null
+  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null, mlData = null, uoeData = null, thinkData = null
   try {
-    ;[papers, lib, vlevels, topicsProg, nfData, mlData, uoeData] = await Promise.all([
+    ;[papers, lib, vlevels, topicsProg, nfData, mlData, uoeData, thinkData] = await Promise.all([
       api.fcePapers().catch(() => null),
       api.libraryBooks().catch(() => null),
       api.vocabLevels({ maxLevel: 7, countsOnly: true }).catch(() => null),
@@ -27,6 +27,7 @@ async function mountContent(el) {
       api.nonfictionList().catch(() => null),
       api.fceMicroListenList().catch(() => null),
       api.uoeDrillList().catch(() => null),
+      api.fceThinkList().catch(() => null),
     ])
   } catch { /* FCE 数据不可用时仍展示哈1板块 */ }
   const libCount = lib?.books?.length ?? 0
@@ -34,6 +35,7 @@ async function mountContent(el) {
   const mlCount = mlData?.total ?? '—'
   const colCount = uoeData?.collocation_count ?? '—'
   const wfCount = uoeData?.wordform_count ?? '—'
+  const thinkCount = thinkData?.total ?? '—'
   const vocabCounts = vlevels?.counts || {}
   const vocabTotal = [0, 1, 2, 3, 4, 5, 6, 7].reduce(
     (s, lv) => s + (Number(vocabCounts[String(lv)]) || 0), 0)
@@ -196,6 +198,29 @@ async function mountContent(el) {
           </div>
           <p class="reading-hint">直接对应 FCE Use of English Part 3，高频强化词性判断、否定前缀与复数结尾。</p>
         </div>
+      </section>
+
+      <!-- ================= 4h · FCE 口写 · 思维表达（5 级爬坡 + 一题两练） ================= -->
+      <section class="gd-section">
+        <header class="gd-section-head">
+          <h2>FCE 口写 · 思维表达 <span class="skill-pill skill-speak">说</span> <span class="skill-pill skill-write">写</span> <span class="prep-qbadge" data-qbadge="think" hidden></span></h2>
+        </header>
+        <div class="gd-subgroup">
+          <h3>Lv.1→Lv.5 循序渐进 · 一题两练（口语录音 + 手写 OCR 录入）· 按孩子定向开放</h3>
+          <div class="prep-cards">
+            <button class="prep-card" data-go="thinkAdmin">
+              <b>${thinkCount}</b><span>道 5 级阶梯题 · 按孩子开放与题库管理</span>
+            </button>
+            <button class="prep-card" data-go="thinkAdmin?tab=grade">
+              <b>📝 批改与诊断</b><span>听录音 · 看 OCR 作文 · 思维/表达双维打分</span>
+            </button>
+            <button class="prep-card" data-go="fceThink">
+              <b>学生视角预览</b><span>三档渐进脚手架 · 模拟口语 + OCR 录入</span>
+            </button>
+          </div>
+          <p class="reading-hint">先在「按孩子开放与题库管理」勾选学生并设定最高开放档位（建议 Lv.1–Lv.2 起步）；孩子提交的录音与作文待批队列会直接列在下方。</p>
+        </div>
+        <div class="prep-queue" data-q="think"><p class="muted">加载中…</p></div>
       </section>
 
       <!-- ================= 4g · 做题 SOP 与 5 大原子能力审计 ================= -->
@@ -510,5 +535,20 @@ async function mountContent(el) {
         host.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
       })
     })
+    // FCE 口写 · 思维表达待批队列（独立按需加载，不连坐旧队列）
+    const thinkHost = hostOf('think')
+    if (thinkHost) {
+      import('./fceThinkAdmin.js').then(({ mountThinkGradeQueue }) => {
+        if (seq !== mountSeq) return
+        return mountThinkGradeQueue(thinkHost, {
+          student: qstate.student,
+          pendingOnly: true,
+          onCount: (n) => setBadge('think', n),
+        })
+      }).catch((e) => {
+        if (seq !== mountSeq) return
+        thinkHost.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
+      })
+    }
   }
 }
