@@ -267,6 +267,12 @@ export const api = {
       answers,
       duration_sec: durationSec || 0,
     }),
+  nonfictionRecordLookup: (id, word) =>
+    reqJson(`/nonfiction/articles/${encodeURIComponent(id)}/lookup`, 'POST', { word }),
+  nonfictionAdminLookups: ({ user } = {}) =>
+    req('/nonfiction-admin/lookups', { searchParams: user ? { user } : {} }),
+  nonfictionAdminLookupsToReview: ({ user, words }) =>
+    reqJson('/nonfiction-admin/lookups/to-review', 'POST', { user, words }),
   nonfictionAdminCreate: (payload) => reqJson('/nonfiction-admin/articles', 'POST', payload),
   nonfictionAdminUpdate: (id, payload) =>
     reqJson(`/nonfiction-admin/articles/${encodeURIComponent(id)}`, 'PUT', payload),
@@ -290,6 +296,18 @@ export const api = {
     }),
   fceMicroListenRelisten: (id) =>
     reqJson(`/fce-micro-listen/clips/${encodeURIComponent(id)}/relisten`, 'POST', {}),
+  fceMicroListenSubmitNoteAudio: (id, payload) =>
+    reqJson(`/fce-micro-listen/clips/${encodeURIComponent(id)}/note/audio`, 'POST', payload),
+  fceMicroListenNoteAudioUrl: (id, { user } = {}) => {
+    const a = getAuth()
+    const qs = new URLSearchParams()
+    if (a && a.token) qs.set('token', a.token)
+    if (user) qs.set('user', user)
+    const q = qs.toString()
+    return `${BASE}/fce-micro-listen/clips/${encodeURIComponent(id)}/note/audio${q ? `?${q}` : ''}`
+  },
+  fceMicroListenAdminNoteRecordings: ({ user } = {}) =>
+    req('/fce-micro-listen-admin/note-recordings', { searchParams: user ? { user } : {} }),
   fceMicroListenAdminCreate: (payload) => reqJson('/fce-micro-listen-admin/clips', 'POST', payload),
   fceMicroListenAdminUpdate: (id, payload) =>
     reqJson(`/fce-micro-listen-admin/clips/${encodeURIComponent(id)}`, 'PUT', payload),

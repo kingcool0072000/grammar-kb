@@ -135,6 +135,9 @@ async function mountContent(el) {
             <button class="prep-card" data-go="nonfictionAdmin">
               <b>${nfCount}</b><span>篇短文 · 内容管理（增删改）</span>
             </button>
+            <button class="prep-card" data-go="nonfictionAdmin?tab=lookups">
+              <b>🔍 查词与认真度</b><span>每篇耗时 · 查词明细 · 一键进错词本</span>
+            </button>
             <button class="prep-card" data-go="nonfiction">
               <b>学生视角预览</b><span>正文划词查词 · 2 道 FCE 理解题</span>
             </button>
@@ -153,6 +156,9 @@ async function mountContent(el) {
           <div class="prep-cards">
             <button class="prep-card" data-go="microListenAdmin">
               <b>${mlCount}</b><span>段微切片 · 内容管理（试听 / 调秒 / 拆坑）</span>
+            </button>
+            <button class="prep-card" data-go="microListenAdmin?tab=recordings">
+              <b>🎙️ 拆坑朗读记录</b><span>回听孩子朗读避坑解析与同义替换</span>
             </button>
             <button class="prep-card" data-go="microListen">
               <b>学生视角预览</b><span>盲听做题 · 原文拆坑与同义替换 · 1.0x 复听</span>

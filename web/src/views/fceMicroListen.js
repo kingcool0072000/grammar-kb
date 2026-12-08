@@ -2,6 +2,7 @@ import { api } from '../api.js'
 import { escapeHtml, escAttr } from '../render.js'
 import { createLookupLayer } from './library/lookup.js'
 import { toast } from '../toast.js'
+import { createRetellRecorder } from './boostRetell.js'
 import { qaMantraHtml, errorTagBarHtml, bindErrorTagBars, bindStrikeouts } from '../components/sopTools.js'
 
 const PART_LABEL = {
@@ -85,6 +86,7 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
   let filterTest = 0
   let lookup = null
   let activeAudio = null
+  let noteRecorder = null
   let existingTags = new Map()
 
   function cleanup() {
@@ -95,6 +97,10 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     if (activeAudio) {
       try { activeAudio.pause() } catch { /* ignore */ }
       activeAudio = null
+    }
+    if (noteRecorder) {
+      try { noteRecorder.destroy() } catch { /* ignore */ }
+      noteRecorder = null
     }
   }
 
@@ -139,10 +145,11 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
           </div>
           <div class="nf-cards">
             ${arr.map((c) => {
+              const noteBadge = c.has_note_audio ? ' · 拆坑已读' : ''
               const statusHtml = c.done
                 ? (c.relistened
-                    ? `<span class="nf-done-tag">已打卡 · ${c.correct_n}/${c.total_n} 正确 · 已复听</span>`
-                    : `<span class="ml-pending-tag">已交卷 ${c.correct_n}/${c.total_n} · 待 1.0x 复听</span>`)
+                    ? `<span class="nf-done-tag">已打卡 · ${c.correct_n}/${c.total_n} 正确 · 已复听${noteBadge}</span>`
+                    : `<span class="ml-pending-tag">已交卷 ${c.correct_n}/${c.total_n} · 待 1.0x 复听${noteBadge}</span>`)
                 : '<span class="nf-todo-tag">开始精听 ›</span>'
               return `
                 <button type="button" class="card nf-card ${c.done ? 'done' : ''}" data-cid="${escAttr(c.id)}">
@@ -348,6 +355,35 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
               </table>
             </div>
           ` : ''}
+
+          ${done && (trapNote || paraphrases.length) ? `
+            <div style="margin-top:14px;padding:12px 14px;background:#f7f9ff;border:1px solid #d9e2ff;border-radius:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <div>
+                  <b>🎙️ 朗读「干扰项避坑解析」与「同义替换对照」</b>
+                  <p class="muted" style="margin:3px 0 0;font-size:12.5px">把上面两块内容大声读一遍并提交录音，确保真正消化、加深记忆。</p>
+                </div>
+                ${(curClip.attempt?.has_note_audio || result?.has_note_audio)
+                  ? `<span class="pill" style="background:#e8f7ee;color:#146c3a">✅ 已朗读提交（${fmtSec(curClip.attempt?.note_sec || result?.note_sec || 0)}）</span>`
+                  : '<span class="pill">待朗读</span>'}
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+                <button type="button" class="btn-primary" id="ml-note-rec-btn">
+                  ${(curClip.attempt?.has_note_audio || result?.has_note_audio) ? '🎙️ 重新朗读录音' : '🎙️ 开始朗读录音'}
+                </button>
+                <span id="ml-note-rec-time" style="font-weight:600;font-variant-numeric:tabular-nums"></span>
+                <div style="width:110px;height:8px;background:#e4e8f4;border-radius:99px;overflow:hidden">
+                  <div id="ml-note-rec-level" style="height:100%;width:0%;background:#2b7a4b;transition:width .06s"></div>
+                </div>
+              </div>
+              <p id="ml-note-rec-msg" class="muted" style="margin:6px 0 0;font-size:12.5px"></p>
+              <div id="ml-note-audio-wrap" style="margin-top:8px;${(curClip.attempt?.has_note_audio || result?.has_note_audio) ? '' : 'display:none'}">
+                <audio id="ml-note-audio-el" controls preload="none"
+                  src="${(curClip.attempt?.has_note_audio || result?.has_note_audio) ? escAttr(api.fceMicroListenNoteAudioUrl(c.id)) : ''}"
+                  style="height:32px;max-width:100%"></audio>
+              </div>
+            </div>
+          ` : ''}
         </section>
 
         ${done ? `
@@ -419,6 +455,45 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     const transcriptEl = el.querySelector('#ml-transcript')
     if (transcriptEl) {
       lookup = createLookupLayer(transcriptEl, { directLookupOnDouble: true, feature: 'fce_micro_listen' })
+    }
+    // 绑定「朗读干扰项避坑解析 + 同义替换对照」录音机
+    const noteRecBtn = el.querySelector('#ml-note-rec-btn')
+    if (noteRecBtn) {
+      const noteMsgEl = el.querySelector('#ml-note-rec-msg')
+      const noteAudioWrap = el.querySelector('#ml-note-audio-wrap')
+      const noteAudioEl = el.querySelector('#ml-note-audio-el')
+      noteRecorder = createRetellRecorder({
+        btn: noteRecBtn,
+        timeEl: el.querySelector('#ml-note-rec-time'),
+        msgEl: noteMsgEl,
+        levelEl: el.querySelector('#ml-note-rec-level'),
+        maxSec: 300,
+        startLabel: '🎙️ 开始朗读录音',
+        stopLabel: '⏹ 停止并提交录音',
+        doneLabel: '🎙️ 重新朗读录音',
+        onSubmit: async ({ blob, b64, duration }) => {
+          const r = await api.fceMicroListenSubmitNoteAudio(c.id, {
+            audio_b64: b64,
+            mime: (blob && blob.type) || 'audio/webm',
+            duration_sec: duration,
+          })
+          if (curClip.attempt) {
+            curClip.attempt.has_note_audio = true
+            curClip.attempt.note_sec = r.note_sec || duration
+          }
+          if (result) {
+            result.has_note_audio = true
+            result.note_sec = r.note_sec || duration
+          }
+          if (noteAudioEl && noteAudioWrap) {
+            const url = api.fceMicroListenNoteAudioUrl(c.id)
+            noteAudioEl.src = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`
+            noteAudioWrap.style.display = ''
+          }
+          if (noteMsgEl) noteMsgEl.textContent = `✅ 拆坑朗读录音已提交（${fmtSec(r.note_sec || duration)}）`
+          toast('🎙️ 拆坑与同义替换朗读已保存')
+        },
+      })
     }
     bindStrikeouts(el)
     bindErrorTagBars(el)

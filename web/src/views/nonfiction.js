@@ -169,7 +169,15 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
 
     const passageEl = el.querySelector('#nf-passage')
     if (passageEl) {
-      lookup = createLookupLayer(passageEl, { directLookupOnDouble: true, feature: 'nonfiction' })
+      lookup = createLookupLayer(passageEl, {
+        directLookupOnDouble: true,
+        feature: 'nonfiction',
+        onLookup: (word) => {
+          if (role !== 'teacher' && word) {
+            api.nonfictionRecordLookup(a.id, word).catch(() => {})
+          }
+        },
+      })
     }
     bindStrikeouts(el)
     bindErrorTagBars(el)

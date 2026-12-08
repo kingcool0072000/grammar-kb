@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import sqlite3
@@ -15,6 +16,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import dbreg
+from .audioutil import MAX_AUDIO_B64, transcode_for_safari
 from .clock import now_cn
 from .paths import data_path
 
@@ -220,7 +222,20 @@ class FceMicroListenStore:
         self._audio_dir = Path(audio_dir) if audio_dir else None
         with self._connect() as conn:
             conn.executescript(SCHEMA)
+            self._migrate_attempts(conn)
             self._seed_if_empty(conn)
+
+    @staticmethod
+    def _migrate_attempts(conn: sqlite3.Connection) -> None:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(fce_listen_attempts)").fetchall()}
+        for col, ddl in (
+            ("note_audio_b64", "TEXT NOT NULL DEFAULT ''"),
+            ("note_mime", "TEXT NOT NULL DEFAULT ''"),
+            ("note_sec", "INTEGER NOT NULL DEFAULT 0"),
+            ("note_recorded_at", "TEXT NOT NULL DEFAULT ''"),
+        ):
+            if col not in cols:
+                conn.execute(f"ALTER TABLE fce_listen_attempts ADD COLUMN {col} {ddl}")
 
     def _connect(self):
         return dbreg.connect(self.db_path)
@@ -305,7 +320,10 @@ class FceMicroListenStore:
                 "SELECT * FROM fce_listen_clips ORDER BY ord, test_id, part, clip_no, id"
             ).fetchall()
             att_rows = conn.execute(
-                "SELECT clip_id, correct_n, total_n, relistened, duration_sec, submitted_at"
+                "SELECT clip_id, correct_n, total_n, relistened, duration_sec, submitted_at,"
+                " (CASE WHEN length(COALESCE(note_audio_b64, '')) > 0 THEN 1 ELSE 0 END) AS has_note_audio,"
+                " COALESCE(note_sec, 0) AS note_sec,"
+                " COALESCE(note_recorded_at, '') AS note_recorded_at"
                 " FROM fce_listen_attempts WHERE user = ?",
                 (user,),
             ).fetchall()
@@ -333,6 +351,9 @@ class FceMicroListenStore:
                 "enabled": c["enabled"],
                 "done": att is not None,
                 "relistened": bool(att["relistened"]) if att else False,
+                "has_note_audio": bool(att["has_note_audio"]) if att else False,
+                "note_sec": int(att["note_sec"] or 0) if att else 0,
+                "note_recorded_at": att["note_recorded_at"] if att else "",
                 "correct_n": att["correct_n"] if att else 0,
                 "total_n": att["total_n"] if att else len(c["questions"]),
                 "submitted_at": att["submitted_at"] if att else None,
@@ -357,7 +378,10 @@ class FceMicroListenStore:
                 if not r["enabled"] or clip_id not in self.assigned_ids(user):
                     raise PermissionError("该片段尚未排入你的周计划，排课后开放")
             row = conn.execute(
-                "SELECT answers_json, correct_n, total_n, relistened, duration_sec, submitted_at"
+                "SELECT answers_json, correct_n, total_n, relistened, duration_sec, submitted_at,"
+                " (CASE WHEN length(COALESCE(note_audio_b64, '')) > 0 THEN 1 ELSE 0 END) AS has_note_audio,"
+                " COALESCE(note_sec, 0) AS note_sec,"
+                " COALESCE(note_recorded_at, '') AS note_recorded_at"
                 " FROM fce_listen_attempts WHERE user = ? AND clip_id = ?",
                 (user, clip_id),
             ).fetchone()
@@ -369,6 +393,9 @@ class FceMicroListenStore:
                 "correct_n": row["correct_n"],
                 "total_n": row["total_n"],
                 "relistened": bool(row["relistened"]),
+                "has_note_audio": bool(row["has_note_audio"]),
+                "note_sec": int(row["note_sec"] or 0),
+                "note_recorded_at": row["note_recorded_at"] or "",
                 "duration_sec": row["duration_sec"],
                 "submitted_at": row["submitted_at"],
             }
@@ -449,16 +476,23 @@ class FceMicroListenStore:
         dur = max(1, min(3600, int(duration_sec or 0)))
         with self._connect() as conn:
             prev = conn.execute(
-                "SELECT relistened FROM fce_listen_attempts WHERE user = ? AND clip_id = ?",
+                "SELECT relistened, note_audio_b64, note_mime, note_sec, note_recorded_at"
+                " FROM fce_listen_attempts WHERE user = ? AND clip_id = ?",
                 (user, clip_id),
             ).fetchone()
             prev_rel = int(prev["relistened"]) if prev else 0
+            prev_nb64 = prev["note_audio_b64"] if prev else ""
+            prev_nmime = prev["note_mime"] if prev else ""
+            prev_nsec = int(prev["note_sec"] or 0) if prev else 0
+            prev_nts = prev["note_recorded_at"] if prev else ""
             conn.execute(
                 "INSERT OR REPLACE INTO fce_listen_attempts"
-                " (user, clip_id, answers_json, correct_n, total_n, relistened, duration_sec, submitted_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                " (user, clip_id, answers_json, correct_n, total_n, relistened, duration_sec,"
+                "  submitted_at, note_audio_b64, note_mime, note_sec, note_recorded_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (user, clip_id, json.dumps(ans_map, ensure_ascii=False),
-                 correct_n, len(qs), prev_rel, dur, now),
+                 correct_n, len(qs), prev_rel, dur, now,
+                 prev_nb64, prev_nmime, prev_nsec, prev_nts),
             )
         return {
             "clip_id": clip_id,
@@ -466,6 +500,9 @@ class FceMicroListenStore:
             "total_n": len(qs),
             "score": round(100 * correct_n / max(1, len(qs))),
             "relistened": bool(prev_rel),
+            "has_note_audio": bool(prev_nb64),
+            "note_sec": prev_nsec,
+            "note_recorded_at": prev_nts,
             "duration_sec": dur,
             "submitted_at": now,
             "transcript": c["transcript"],
@@ -487,6 +524,99 @@ class FceMicroListenStore:
             if cur.rowcount == 0:
                 raise ValueError("请先盲听交卷后再完成复听打卡")
         return {"clip_id": clip_id, "relistened": True}
+
+    def submit_note_audio(
+        self,
+        user: str,
+        clip_id: str,
+        *,
+        audio_b64: str,
+        mime: str = "audio/webm",
+        duration_sec: int = 0,
+        role: str = "student",
+    ) -> dict:
+        """提交「干扰项避坑解析 + 同义替换对照」朗读录音，强化记忆。"""
+        if role != "teacher" and clip_id not in self.assigned_ids(user):
+            raise PermissionError("该片段尚未排入你的周计划，排课后开放")
+        raw = (audio_b64 or "").strip()
+        if not raw:
+            raise ValueError("录音内容为空")
+        if len(raw) > MAX_AUDIO_B64:
+            raise ValueError("录音文件过大，请控制在 5 分钟以内")
+        try:
+            base64.b64decode(raw, validate=True)
+        except Exception as e:
+            raise ValueError(f"录音编码无效: {e}")
+        b64_out, mime_out = transcode_for_safari(raw, mime or "audio/webm")
+        sec = max(1, min(600, int(duration_sec or 1)))
+        now = now_cn().isoformat(timespec="seconds")
+        with self._connect() as conn:
+            cur = conn.execute(
+                "UPDATE fce_listen_attempts"
+                " SET note_audio_b64 = ?, note_mime = ?, note_sec = ?, note_recorded_at = ?"
+                " WHERE user = ? AND clip_id = ?",
+                (b64_out, mime_out, sec, now, user, clip_id),
+            )
+            if cur.rowcount == 0:
+                raise ValueError("请先盲听交卷，展开拆坑解析后再提交朗读录音")
+        return {
+            "clip_id": clip_id,
+            "has_note_audio": True,
+            "note_sec": sec,
+            "note_recorded_at": now,
+        }
+
+    def get_note_audio(self, user: str, clip_id: str) -> tuple[bytes, str]:
+        with self._connect() as conn:
+            r = conn.execute(
+                "SELECT note_audio_b64, note_mime FROM fce_listen_attempts"
+                " WHERE user = ? AND clip_id = ?",
+                (user, clip_id),
+            ).fetchone()
+        if not r or not r["note_audio_b64"]:
+            raise FileNotFoundError("暂无拆坑朗读录音")
+        return base64.b64decode(r["note_audio_b64"]), (r["note_mime"] or "audio/mpeg")
+
+    def list_note_recordings(self, user: Optional[str] = None, limit: int = 80) -> list[dict]:
+        clauses = []
+        params: list = []
+        if user:
+            clauses.append("a.user = ?")
+            params.append(user)
+        where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+        sql = (
+            "SELECT a.user, a.clip_id, a.correct_n, a.total_n, a.relistened,"
+            " a.duration_sec, a.submitted_at,"
+            " (CASE WHEN length(COALESCE(a.note_audio_b64, '')) > 0 THEN 1 ELSE 0 END) AS has_note_audio,"
+            " COALESCE(a.note_sec, 0) AS note_sec,"
+            " COALESCE(a.note_recorded_at, '') AS note_recorded_at,"
+            " c.title, c.test_id, c.part"
+            " FROM fce_listen_attempts a"
+            " LEFT JOIN fce_listen_clips c ON c.id = a.clip_id"
+            f"{where}"
+            " ORDER BY COALESCE(NULLIF(a.note_recorded_at, ''), a.submitted_at) DESC"
+            " LIMIT ?"
+        )
+        params.append(max(1, min(200, int(limit or 80))))
+        with self._connect() as conn:
+            rows = conn.execute(sql, params).fetchall()
+        return [
+            {
+                "user": r["user"],
+                "clip_id": r["clip_id"],
+                "title": r["title"] or r["clip_id"],
+                "test_id": int(r["test_id"] or 1),
+                "part": int(r["part"] or 1),
+                "correct_n": int(r["correct_n"] or 0),
+                "total_n": int(r["total_n"] or 0),
+                "relistened": bool(r["relistened"]),
+                "has_note_audio": bool(r["has_note_audio"]),
+                "note_sec": int(r["note_sec"] or 0),
+                "note_recorded_at": r["note_recorded_at"] or "",
+                "submitted_at": r["submitted_at"] or "",
+            }
+            for r in rows
+        ]
 
     def create_clip(self, data: dict) -> dict:
         title = str(data.get("title") or "").strip()[:160]

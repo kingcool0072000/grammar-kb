@@ -9,16 +9,34 @@ import { toast } from '../toast.js'
 export async function mountFceMicroListenAdmin(el) {
   let items = []
   let editing = null
+  let tab = new URLSearchParams(location.hash.split('?')[1] || '').get('tab') || 'clips'
+  let students = []
+  let filterStu = ''
+  let noteRecs = []
 
   async function load() {
     el.innerHTML = '<div class="view-head"><h1>FCE 听力微精听管理</h1><p>加载中…</p></div>'
     try {
-      const d = await api.fceMicroListenList()
+      const [d, uRes] = await Promise.all([
+        api.fceMicroListenList(),
+        api.users().catch(() => null),
+      ])
       items = (d && d.items) || []
+      students = (uRes?.users || []).filter((u) => u.role === 'student').map((u) => u.user)
+      if (tab === 'recordings') {
+        const rr = await api.fceMicroListenAdminNoteRecordings({ user: filterStu || undefined }).catch(() => null)
+        noteRecs = (rr && rr.items) || []
+      }
       render()
     } catch (e) {
       el.innerHTML = `<div class="view-head"><h1>FCE 听力微精听管理</h1><p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p></div>`
     }
+  }
+
+  async function loadRecordings() {
+    const rr = await api.fceMicroListenAdminNoteRecordings({ user: filterStu || undefined }).catch(() => null)
+    noteRecs = (rr && rr.items) || []
+    render()
   }
 
   function render() {
@@ -29,13 +47,53 @@ export async function mountFceMicroListenAdmin(el) {
     el.innerHTML = `
       <div class="view-head">
         <h1>FCE 听力微精听管理</h1>
-        <p>管理 40~90 秒 FCE 听力切片与原文拆坑解析；仅排入学生周计划（计划表 → 编辑本周）的片段会对学生开放。</p>
+        <p>管理 40~90 秒 FCE 听力切片与原文拆坑解析，并可回听学生朗读「干扰项避坑解析 + 同义替换对照」的录音。</p>
       </div>
       <div class="chip-row" style="margin-bottom:14px">
         <a class="chip" href="#/prep">‹ 返回备课中心</a>
         <a class="chip" href="#/microListen">学生视角预览</a>
-        <button type="button" class="btn-primary" id="mla-new">+ 新增片段</button>
+        <button type="button" class="chip ${tab === 'clips' ? 'active' : ''}" data-mlatab="clips">🎧 切片管理 (${items.length})</button>
+        <button type="button" class="chip ${tab === 'recordings' ? 'active' : ''}" data-mlatab="recordings">🎙️ 学生拆坑朗读记录</button>
+        ${tab === 'clips' ? '<button type="button" class="btn-primary" id="mla-new">+ 新增片段</button>' : ''}
       </div>
+      ${tab === 'recordings' ? `
+        <div class="chip-row" style="margin-bottom:12px;align-items:center">
+          <label style="font-size:13px">学生
+            <select id="mla-rec-stu" style="margin-left:6px">
+              <option value="">全部学生</option>
+              ${students.map((s) => `<option value="${escAttr(s)}" ${s === filterStu ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+            </select>
+          </label>
+          <span class="muted" style="font-size:13px">共 ${noteRecs.length} 条做题记录，其中 ${noteRecs.filter((r) => r.has_note_audio).length} 条已提交拆坑朗读</span>
+        </div>
+        <div class="card" style="padding:14px 16px;overflow-x:auto">
+          <table class="lg-table">
+            <thead>
+              <tr>
+                <th>学生</th>
+                <th>片段</th>
+                <th>答题</th>
+                <th>复听</th>
+                <th>拆坑朗读录音</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${noteRecs.map((r) => `
+                <tr>
+                  <td><b>${escapeHtml(r.user)}</b></td>
+                  <td>Test ${r.test_id} · P${r.part} · ${escapeHtml(r.title)}</td>
+                  <td>${r.correct_n}/${r.total_n}</td>
+                  <td>${r.relistened ? '✅ 已复听' : '<span class="muted">待复听</span>'}</td>
+                  <td>${r.has_note_audio
+                    ? `<audio controls preload="none" style="height:28px;max-width:220px" src="${escAttr(api.fceMicroListenNoteAudioUrl(r.clip_id, { user: r.user }))}"></audio> <span class="muted" style="font-size:12px">${r.note_sec}s</span>`
+                    : '<span class="muted">未朗读</span>'}</td>
+                  <td class="muted" style="font-size:12px">${escapeHtml((r.note_recorded_at || r.submitted_at || '').slice(5, 16).replace('T', ' '))}</td>
+                </tr>`).join('') || '<tr><td colspan="6" class="muted">暂无记录</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      ` : `
       <div class="card" style="padding:14px 16px;overflow-x:auto">
         <table class="lg-table">
           <thead>
@@ -69,8 +127,21 @@ export async function mountFceMicroListenAdmin(el) {
               </tr>`).join('') || '<tr><td colspan="8" class="muted">暂无片段</td></tr>'}
           </tbody>
         </table>
-      </div>
+      </div>`}
     `
+    el.querySelectorAll('[data-mlatab]').forEach((b) =>
+      b.addEventListener('click', () => {
+        tab = b.dataset.mlatab
+        if (tab === 'recordings') loadRecordings()
+        else render()
+      }))
+    if (tab === 'recordings') {
+      el.querySelector('#mla-rec-stu')?.addEventListener('change', (e) => {
+        filterStu = e.target.value
+        loadRecordings()
+      })
+      return
+    }
     el.querySelector('#mla-new')?.addEventListener('click', () => {
       editing = {
         _isNew: true,

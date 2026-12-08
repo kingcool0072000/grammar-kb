@@ -47,6 +47,55 @@ def register_nonfiction(app, ctx):
         except ValueError as e:
             raise HTTPException(status_code=422, detail=str(e))
 
+    @app.post("/nonfiction/articles/{article_id}/lookup")
+    def nf_record_lookup(article_id: str, payload: dict, request: "fastapi.Request"):
+        """静默记录学生在 Non-Fiction 中划词/双击查过的词。"""
+        user = _request_user(request)
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=422, detail="参数格式错误")
+        try:
+            return _ok(nf.record_lookup(
+                user, article_id,
+                word=str(payload.get("word") or ""),
+                role=request.state.role,
+            ))
+        except PermissionError as e:
+            raise HTTPException(status_code=403, detail=str(e))
+        except ValueError as e:
+            raise HTTPException(status_code=422, detail=str(e))
+
+    @app.get("/nonfiction-admin/lookups")
+    def nf_admin_lookups(request: "fastapi.Request", user: str = "malin"):
+        """教师查看某学生在 Non-Fiction 的阅读时长、查词记录与高频生词。"""
+        _require_teacher(request)
+        return _ok(nf.lookup_analytics(str(user or "malin")[:32]))
+
+    @app.post("/nonfiction-admin/lookups/to-review")
+    def nf_admin_to_review(payload: dict, request: "fastapi.Request"):
+        """教师将 Non-Fiction 查过的生词一键送入该生艾宾浩斯错词本复习。"""
+        _require_teacher(request)
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=422, detail="参数格式错误")
+        student = str(payload.get("user") or "").strip()[:32]
+        words = [str(w).strip().lower() for w in (payload.get("words") or []) if str(w).strip()]
+        if not student or not words:
+            raise HTTPException(status_code=422, detail="请指定学生与单词列表")
+        levels = {}
+        try:
+            import sqlite3 as _sq
+            from .. import dbreg as _dbreg
+            with _sq.connect(_dbreg.grammar_db_path()) as gconn:
+                marks = ",".join("?" for _ in words)
+                for w, lv in gconn.execute(
+                    f"SELECT lower(word), level FROM vocab_word WHERE lower(word) IN ({marks})",
+                    words,
+                ):
+                    levels[w] = int(lv)
+        except Exception:
+            pass
+        n = ctx.recite.enter_review(student, words, levels=levels)
+        return _ok({"user": student, "added": n})
+
     # ---- 教师内容中心 CRUD ----
 
     @app.post("/nonfiction-admin/articles")

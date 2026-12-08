@@ -39,6 +39,15 @@ CREATE TABLE IF NOT EXISTS nonfiction_attempts (
     submitted_at TEXT NOT NULL,
     UNIQUE(user, article_id)
 );
+CREATE TABLE IF NOT EXISTS nonfiction_lookups (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user       TEXT NOT NULL,
+    article_id TEXT NOT NULL,
+    word       TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_nf_lookup_ua ON nonfiction_lookups(user, article_id);
+CREATE INDEX IF NOT EXISTS idx_nf_lookup_uw ON nonfiction_lookups(user, word);
 """
 
 
@@ -340,4 +349,125 @@ class NonFictionStore:
             "duration_sec": dur,
             "submitted_at": now,
             "questions": details,
+        }
+
+    # ---- 划词查词记录与教师端阅读认真度/生词分析 ----
+
+    def record_lookup(self, user: str, article_id: str, word: str, role: str = "student") -> dict:
+        w = " ".join(str(word or "").strip().lower().split())[:40]
+        if not w:
+            raise ValueError("单词不能为空")
+        if role != "teacher" and article_id not in self.assigned_ids(user):
+            raise PermissionError("该篇尚未排入你的周计划")
+        now = now_cn().isoformat(timespec="seconds")
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO nonfiction_lookups (user, article_id, word, created_at)"
+                " VALUES (?, ?, ?, ?)",
+                (user, article_id, w, now),
+            )
+        return {"article_id": article_id, "word": w, "created_at": now}
+
+    def lookup_analytics(self, user: str, grammar_db_path: Optional[str] = None) -> dict:
+        """按文章汇总阅读认真度（时长/正确率/查词数/查词列表）+ 跨文章生词频次榜。"""
+        with self._connect() as conn:
+            arts = {
+                r["id"]: dict(r)
+                for r in conn.execute(
+                    "SELECT id, topic, title, week, ord FROM nonfiction_articles"
+                ).fetchall()
+            }
+            atts = {
+                r["article_id"]: dict(r)
+                for r in conn.execute(
+                    "SELECT article_id, correct_n, total_n, duration_sec, submitted_at"
+                    " FROM nonfiction_attempts WHERE user = ?",
+                    (user,),
+                ).fetchall()
+            }
+            lrows = conn.execute(
+                "SELECT article_id, word, created_at FROM nonfiction_lookups"
+                " WHERE user = ? ORDER BY created_at DESC",
+                (user,),
+            ).fetchall()
+
+        vocab_meta: dict[str, tuple[int, str]] = {}
+        try:
+            gdb = grammar_db_path or dbreg.grammar_db_path()
+            with sqlite3.connect(gdb) as gconn:
+                for w, lv, gl in gconn.execute("SELECT lower(word), level, gloss FROM vocab_word"):
+                    vocab_meta[w] = (int(lv), gl or "")
+        except Exception:
+            pass
+
+        by_art: dict[str, dict[str, int]] = {}
+        by_art_last: dict[str, str] = {}
+        word_counts: dict[str, int] = {}
+        word_arts: dict[str, set[str]] = {}
+        word_last: dict[str, str] = {}
+
+        for r in lrows:
+            aid = r["article_id"]
+            w = r["word"]
+            ts = r["created_at"] or ""
+            by_art.setdefault(aid, {})
+            by_art[aid][w] = by_art[aid].get(w, 0) + 1
+            if aid not in by_art_last or ts > by_art_last[aid]:
+                by_art_last[aid] = ts
+            word_counts[w] = word_counts.get(w, 0) + 1
+            word_arts.setdefault(w, set()).add(aid)
+            if w not in word_last or ts > word_last[w]:
+                word_last[w] = ts
+
+        art_ids = set(atts.keys()) | set(by_art.keys())
+        article_rows = []
+        for aid in art_ids:
+            meta = arts.get(aid) or {"title": aid, "topic": "Non-Fiction", "week": 0}
+            att = atts.get(aid)
+            wmap = by_art.get(aid) or {}
+            wlist = [
+                {
+                    "word": w,
+                    "count": cnt,
+                    "level": vocab_meta[w][0] if w in vocab_meta else None,
+                    "gloss": vocab_meta[w][1] if w in vocab_meta else "",
+                }
+                for w, cnt in sorted(wmap.items(), key=lambda kv: (-kv[1], kv[0]))
+            ]
+            last_ts = max(
+                (att["submitted_at"] if att else ""),
+                by_art_last.get(aid, ""),
+            )
+            article_rows.append({
+                "article_id": aid,
+                "title": meta["title"],
+                "topic": meta["topic"],
+                "submitted": att is not None,
+                "correct_n": att["correct_n"] if att else 0,
+                "total_n": att["total_n"] if att else 0,
+                "duration_sec": att["duration_sec"] if att else 0,
+                "lookup_total": sum(wmap.values()),
+                "lookup_unique": len(wmap),
+                "words": wlist,
+                "last_at": last_ts,
+            })
+        article_rows.sort(key=lambda x: x["last_at"], reverse=True)
+
+        word_rows = [
+            {
+                "word": w,
+                "count": cnt,
+                "article_count": len(word_arts.get(w) or ()),
+                "level": vocab_meta[w][0] if w in vocab_meta else None,
+                "gloss": vocab_meta[w][1] if w in vocab_meta else "",
+                "last_at": word_last.get(w, ""),
+            }
+            for w, cnt in sorted(word_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        ]
+        return {
+            "user": user,
+            "total_lookups": sum(word_counts.values()),
+            "unique_words": len(word_counts),
+            "articles": article_rows,
+            "words": word_rows,
         }
