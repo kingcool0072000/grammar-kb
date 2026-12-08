@@ -60,11 +60,11 @@ a:hover { text-decoration: underline; }
 .header-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 16px;
+  flex-wrap: nowrap;
 }
 .brand {
   display: flex;
@@ -73,6 +73,8 @@ a:hover { text-decoration: underline; }
   font-weight: 800;
   font-size: 18px;
   color: var(--ink);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .brand .logo {
   width: 34px;
@@ -117,12 +119,55 @@ a:hover { text-decoration: underline; }
   color: var(--brand-ink);
   box-shadow: var(--shadow);
 }
+.tab-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.tab-more-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 168px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 40;
+}
+.tab-more-menu[hidden] { display: none; }
+.tab-more-item {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab-more-item:hover {
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+.tab-more-item.active {
+  background: #eef2ff;
+  color: var(--brand-ink);
+}
 
 .stats-pills {
   margin-left: auto;
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .pill {
   background: var(--bg-soft);
@@ -304,10 +349,11 @@ main {
 
 @media (max-width: 860px) {
   /* 学生端 4 个 Tab 在窄屏放不下：整行改为可横滑（不撑破布局） */
-  .header-inner { flex-wrap: wrap; }
+  .header-inner { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
   .tabs { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { padding: 7px 13px; font-size: 13.5px; }
+  .tab { padding: 7px 12px; font-size: 13.5px; }
+  .tab-more-menu { position: fixed; left: 12px; right: 12px; top: 106px; min-width: 0; }
 }
 
 /* ---------- 详情抽屉 ---------- */

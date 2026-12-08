@@ -25,6 +25,11 @@ export const STUDENT_TABS = [
   { key: 'fcePapers', label: 'FCE真题' },
 ]
 
+// 学生顶栏核心常驻 Tab；其余专项收进「专项练习 ▾」下拉菜单，避免导航栏过长挤压标题和姓名。
+export const STUDENT_PRIMARY_KEYS = new Set([
+  'timetable', 'leaderboard', 'feedback', 'recite', 'micro',
+])
+
 const TEACHER_ALLOWED = new Set([
   ...TEACHER_TABS.map((t) => t.key),
   // 批改中心不再进顶栏，但保留路由（学情分析/学习日志入口 + 旧链接防 404）

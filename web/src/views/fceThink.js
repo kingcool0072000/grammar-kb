@@ -266,14 +266,6 @@ export async function mountFceThink(el, { role = 'student' } = {}) {
           </div>
           <div id="tk-hint-box" style="margin-top:10px;display:none;background:var(--bg-soft,#f8f9fc);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.65"></div>
         </div>
-
-        <div style="margin-top:12px">
-          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px">
-            📝 想法草稿 / 自拟第 3 点笔记（选填，口语与作文共用）
-          </label>
-          <textarea id="tk-idea-notes" rows="2" placeholder="先用中英文关键词写下你的 2–3 个观点或具体例子，开口和落笔都不容易卡壳…"
-            style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#d8dbe6);border-radius:8px;font-size:13.5px">${escapeHtml(sub.idea_notes || '')}</textarea>
-        </div>
       </section>
 
       <!-- Step 1: 口语模拟录音 -->
@@ -398,30 +390,31 @@ export async function mountFceThink(el, { role = 'student' } = {}) {
     })
 
     // Step 1: 录音机（复用 boostRetell.js 的 createRetellRecorder）
-    const ideaEl = el.querySelector('#tk-idea-notes')
+    const recMsgEl = el.querySelector('#tk-rec-msg')
     const audioWrap = el.querySelector('#tk-audio-wrap')
     const audioEl = el.querySelector('#tk-audio-el')
     recorderHandle = createRetellRecorder({
       btn: el.querySelector('#tk-rec-btn'),
       timeEl: el.querySelector('#tk-rec-time'),
-      msgEl: el.querySelector('#tk-rec-msg'),
+      msgEl: recMsgEl,
       levelEl: el.querySelector('#tk-rec-level'),
       maxSec: Math.max(120, (item.speak_sec || 60) * 3),
       startLabel: '🎙️ 开始口语录音',
       stopLabel: '⏹ 停止并提交录音',
-      doneLabel: '✅ 口语录音已提交！',
-      onSubmit: async ({ audioB64, mime, duration }) => {
+      doneLabel: '🎙️ 重新录音',
+      onSubmit: async ({ blob, b64, duration }) => {
         const res = await api.fceThinkSubmitSpeak(item.id, {
-          audio_b64: audioB64,
-          mime,
+          audio_b64: b64,
+          mime: (blob && blob.type) || 'audio/webm',
           duration_sec: duration,
           hint_tier: openedTier,
-          idea_notes: ideaEl.value.trim(),
         })
         if (res && res.id) {
-          audioEl.src = `${api.fceThinkAudioUrl(res.id)}&t=${Date.now()}`
+          const url = api.fceThinkAudioUrl(res.id)
+          audioEl.src = `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`
           audioWrap.style.display = ''
         }
+        if (recMsgEl) recMsgEl.textContent = `✅ 口语录音已提交（${fmtDur(res?.speak_sec || duration)}）`
         toast('🎙️ 口语录音已保存')
       },
     })
@@ -493,7 +486,6 @@ export async function mountFceThink(el, { role = 'student' } = {}) {
         const res = await api.fceThinkSubmitEssay(item.id, {
           essay_text: text,
           hint_tier: openedTier,
-          idea_notes: ideaEl.value.trim(),
         })
         essayMsg.textContent = `✅ 已提交（${res.essay_words} 词 · ${(res.essay_ts || '').replace('T', ' ')}）`
         toast('✍️ 手写作文已提交，等待批改')

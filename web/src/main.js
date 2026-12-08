@@ -3,7 +3,7 @@ import { api, getAuth, setAuth } from './api.js'
 import { mountLogin } from './views/login.js'
 import { createDrawer } from './components/drawer.js'
 import { h, swapView } from './shell/dom.js'
-import { hashAfterLogin, resolveRoute, tabsFor } from './shell/catalog.js'
+import { hashAfterLogin, resolveRoute, STUDENT_PRIMARY_KEYS, tabsFor } from './shell/catalog.js'
 import { prepareTeacher, attachTeacherBack } from './shell/teacher.js'
 import { prepareStudent } from './shell/student.js'
 import { mountView } from './shell/mountView.js'
@@ -38,6 +38,12 @@ async function bootstrap() {
 
   const role = auth.role
   const visibleViews = tabsFor(role)
+  const primaryViews = role === 'teacher'
+    ? visibleViews
+    : visibleViews.filter((v) => STUDENT_PRIMARY_KEYS.has(v.key))
+  const moreViews = role === 'teacher'
+    ? []
+    : visibleViews.filter((v) => !STUDENT_PRIMARY_KEYS.has(v.key))
   const header = h('header', 'app-header')
   const headerInner = h('div', 'header-inner')
   headerInner.innerHTML = `
@@ -46,7 +52,14 @@ async function bootstrap() {
       <div>和爸学<small>${role === 'teacher' ? '教师版' : '学生版'}</small></div>
     </div>
     <nav class="tabs" id="tabs">
-      ${visibleViews.map((v) => `<button class="tab" data-view="${v.key}">${v.label}</button>`).join('')}
+      ${primaryViews.map((v) => `<button class="tab" data-view="${v.key}">${v.label}</button>`).join('')}
+      ${moreViews.length ? `
+        <div class="tab-more" id="tab-more">
+          <button class="tab tab-more-btn" id="tab-more-btn" type="button" aria-expanded="false">专项练习 ▾</button>
+          <div class="tab-more-menu" id="tab-more-menu" hidden>
+            ${moreViews.map((v) => `<button class="tab-more-item" data-view="${v.key}" type="button">${v.label}</button>`).join('')}
+          </div>
+        </div>` : ''}
     </nav>
     <div class="stats-pills" id="stats-pills">
       <span class="pill user-pill" title="当前登录">
@@ -70,10 +83,33 @@ async function bootstrap() {
   app.append(header, main, boot)
   main.append(boot)
 
-  // Tab / 退出在 header 挂上后立刻绑定：后面还有 await，晚绑会吞掉点击。
+  // Tab / 专项下拉 / 退出在 header 挂上后立刻绑定：后面还有 await，晚绑会吞掉点击。
+  const moreWrap = headerInner.querySelector('#tab-more')
+  const moreBtn = headerInner.querySelector('#tab-more-btn')
+  const moreMenu = headerInner.querySelector('#tab-more-menu')
+  const closeMore = () => {
+    if (!moreMenu || !moreBtn) return
+    moreMenu.hidden = true
+    moreBtn.setAttribute('aria-expanded', 'false')
+  }
+  if (moreBtn && moreMenu) {
+    moreBtn.addEventListener('click', (e) => {
+      e.stopPropagation()
+      const open = moreMenu.hidden
+      moreMenu.hidden = !open
+      moreBtn.setAttribute('aria-expanded', String(open))
+    })
+    document.addEventListener('click', (e) => {
+      if (moreWrap && !moreWrap.contains(e.target)) closeMore()
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMore()
+    })
+  }
   headerInner.querySelector('#tabs').addEventListener('click', (e) => {
-    const t = e.target.closest('.tab')
+    const t = e.target.closest('.tab[data-view], .tab-more-item[data-view]')
     if (!t) return
+    closeMore()
     location.hash = `/${t.dataset.view}`
   })
   headerInner.querySelector('#logout-btn').addEventListener('click', () => {
@@ -135,7 +171,7 @@ async function bootstrap() {
         nce2: (tasks.nce2_units || []).length > 0,
         fcePapers: (tasks.fce || []).length > 0,
       }
-      headerInner.querySelectorAll('#tabs .tab').forEach((btn) => {
+      headerInner.querySelectorAll('#tabs [data-view]').forEach((btn) => {
         const k = btn.dataset.view
         if (k in has) {
           btn.hidden = !has[k]
@@ -144,11 +180,17 @@ async function bootstrap() {
       })
     } else {
       // 无本周计划时，「思维表达」依然严格按教师的按孩子开放开关显隐
-      const tkBtn = headerInner.querySelector('#tabs .tab[data-view="fceThink"]')
+      const tkBtn = headerInner.querySelector('#tabs [data-view="fceThink"]')
       if (tkBtn) {
         tkBtn.hidden = !thinkEnabled
         tkBtn.style.display = thinkEnabled ? '' : 'none'
       }
+    }
+    // 专项下拉里如果没有任何可见项，隐藏「专项练习 ▾」入口
+    if (moreWrap && moreMenu) {
+      const anyVisible = [...moreMenu.querySelectorAll('.tab-more-item')].some((b) => !b.hidden)
+      moreWrap.hidden = !anyVisible
+      moreWrap.style.display = anyVisible ? '' : 'none'
     }
     const fbBtn = headerInner.querySelector('#tabs .tab[data-view="feedback"]')
     if (fbBtn && fbRecent && fbRecent.total > 0) {
@@ -173,9 +215,19 @@ async function bootstrap() {
 
   function render() {
     const route = resolveRoute(role)
-    headerInner.querySelectorAll('.tab').forEach((t) =>
+    headerInner.querySelectorAll('.tab[data-view]').forEach((t) =>
       t.classList.toggle('active', t.dataset.view === route),
     )
+    if (moreBtn && moreMenu) {
+      let activeMoreLabel = ''
+      moreMenu.querySelectorAll('.tab-more-item').forEach((item) => {
+        const hit = item.dataset.view === route
+        item.classList.toggle('active', hit)
+        if (hit) activeMoreLabel = item.textContent.trim()
+      })
+      moreBtn.classList.toggle('active', !!activeMoreLabel)
+      moreBtn.textContent = activeMoreLabel ? `${activeMoreLabel} ▾` : '专项练习 ▾'
+    }
     const container = swapView(viewEl)
     const pointsById = new Map(state.points.map((p) => [p.id, p]))
     const mounted = mountView(route, container, { role, state, ctx, pointsById })
