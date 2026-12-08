@@ -194,12 +194,12 @@ export async function mountFceThink(el, { role = 'student' } = {}) {
     let item = null
     try {
       item = await api.fceThinkGet(id)
+      renderDetail(item)
     } catch (e) {
       el.innerHTML = `<p style="color:#b42318">加载失败：${escapeHtml(e.message)}</p><button class="chip" id="tk-back">← 返回列表</button>`
       el.querySelector('#tk-back')?.addEventListener('click', loadList)
       return
     }
-    renderDetail(item)
   }
 
   function renderDetail(item) {

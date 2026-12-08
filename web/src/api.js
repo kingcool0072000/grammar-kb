@@ -360,8 +360,9 @@ export const api = {
   fceThinkSubmitEssay: (id, payload) =>
     reqJson(`/fce-think/items/${encodeURIComponent(id)}/essay`, 'POST', payload),
   fceThinkAudioUrl: (subId) => {
-    const t = getToken()
-    return `${BASE}/fce-think/submissions/${encodeURIComponent(subId)}/audio${t ? `?token=${encodeURIComponent(t)}` : ''}`
+    const a = getAuth()
+    const q = a && a.token ? `?token=${encodeURIComponent(a.token)}` : ''
+    return `${BASE}/fce-think/submissions/${encodeURIComponent(subId)}/audio${q}`
   },
   fceThinkAdminAccessList: () => req('/fce-think-admin/access'),
   fceThinkAdminAccessSet: (student, { enabled, maxLevel }) =>
