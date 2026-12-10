@@ -3,33 +3,70 @@ import { escapeHtml } from '../render.js'
 import { vocabCalendarHtml } from './recite/calendar.js'
 // 专题数从 topics-admin/list 接口取（v2 结构化专题；v1 静态手册已退役）。
 
-// 教师版 · 备课中心：按学科闭环重组——
-//   每个学科分区 = 内容入口卡 + 待批队列（内嵌批改）+ 成绩入口。
-//   批改中心不再单独占顶栏 Tab；待批队列懒挂载自 grading/queues.js，
-//   背单词的出题/打分/成绩合并到 vocabExam 页，学情分析/学习日志仍跳独立批改页。
+const GROUP_STORAGE_KEY = 'gkb-prep-group'
+
+const GROUPS = [
+  { key: 'all', label: '全部板块' },
+  { key: 'foundation', label: '基础与日闭环' },
+  { key: 'fce', label: 'FCE 冲刺专项' },
+  { key: 'literacy', label: '素养与听说' },
+  { key: 'diagnosis', label: '诊断与复盘' },
+]
+
+const SKILLS = [
+  { key: 'all', label: '全部技能' },
+  { key: 'listen', label: '听' },
+  { key: 'speak', label: '说' },
+  { key: 'read', label: '读' },
+  { key: 'write', label: '写/词法' },
+]
+
+const INBOX_QUEUES = [
+  { key: 'think', badgeKey: 'think', label: '思维表达' },
+  { key: 'retell', badgeKey: 'video', label: '视频/句型复述' },
+  { key: 'nce2', badgeKey: 'nce2', label: 'NCE2 跟读' },
+  { key: 'essay', badgeKey: 'fce', label: 'FCE 作文' },
+]
+
+// 教师版 · 备课中心（动静分离 + 4 大教学板块）：
+//   1. 顶部「今日待批收件箱」：汇总 4 条待批队列（思维表达 / 视频与句型复述 / NCE2 跟读 / FCE 作文），
+//      全部清零时自动折叠成一行绿态提示；点按队列标签可切换并支持查看已批成绩。
+//   2. 主体 4 大教学板块：基础与日闭环 / FCE 冲刺专项 / 素养与听说 / 诊断与复盘，
+//      支持顶部板块切换（sessionStorage 记忆）与按技能维（听/说/读/写词法）二次筛选。
 export async function mountPrep(el, ctx) {
   await mountContent(el)
+}
+
+function readSavedGroup() {
+  try {
+    const saved = sessionStorage.getItem(GROUP_STORAGE_KEY)
+    if (GROUPS.some((g) => g.key === saved)) return saved
+  } catch { /* ignore */ }
+  return 'all'
+}
+
+function saveGroup(key) {
+  try { sessionStorage.setItem(GROUP_STORAGE_KEY, key) } catch { /* ignore */ }
 }
 
 async function mountContent(el) {
   el.innerHTML = '<p class="muted">加载中…</p>'
   const stats = await api.stats().catch(() => null)
-  // 已上架专题数（topics-admin/list；失败显示 — 不阻塞备课中心）
   let topicCount = '—'
   try { topicCount = (await api.topicsAdminList()).length } catch { /* 忽略 */ }
-  let papers = null, lib = null, vlevels = null, topicsProg = null, nfData = null, mlData = null, uoeData = null, thinkData = null
+  let papers = null, lib = null, vlevels = null, nfData = null, mlData = null, uoeData = null, thinkData = null
   try {
-    ;[papers, lib, vlevels, topicsProg, nfData, mlData, uoeData, thinkData] = await Promise.all([
+    ;[papers, lib, vlevels, nfData, mlData, uoeData, thinkData] = await Promise.all([
       api.fcePapers().catch(() => null),
       api.libraryBooks().catch(() => null),
       api.vocabLevels({ maxLevel: 7, countsOnly: true }).catch(() => null),
-      api.topicsProgress().catch(() => null),
       api.nonfictionList().catch(() => null),
       api.fceMicroListenList().catch(() => null),
       api.uoeDrillList().catch(() => null),
       api.fceThinkList().catch(() => null),
     ])
-  } catch { /* FCE 数据不可用时仍展示哈1板块 */ }
+  } catch { /* FCE 数据不可用时仍展示基础板块 */ }
+
   const libCount = lib?.books?.length ?? 0
   const nfCount = nfData?.total ?? '—'
   const mlCount = mlData?.total ?? '—'
@@ -43,26 +80,33 @@ async function mountContent(el) {
   const lecCount = stats ? stats.lectures : '—'
   const kpCount = stats ? stats.knowledge_points : '—'
   const fceTotal = papers?.reduce((s, t) => s + Object.values(t.papers).flat().reduce((x, p) => x + p.questions, 0), 0) || 0
-  // 专题手册数（上方动态 import 已取）+ 已完成进度
-  const topicsDone = (topicsProg || []).filter((r) => r.done).length
 
-  // 共享「学生」筛选（模式照抄批改中心 #gd-user）：单学生 / 接口失败时整条隐藏。
-  // 队列始终按 qstate.student 过滤（与批改看板一致，默认第一个学生）。
   let students = []
   try {
     const r = await api.users()
     students = (r.users || []).filter((u) => u.role === 'student').map((u) => u.user)
   } catch { /* 单学生/接口不可用时筛选条隐藏，队列展示全部 */ }
-  // 默认空串 = 聚合全部学生待批（教师打开即见所有孩子的队列）；选具体学生才过滤
+
   const qstate = { student: '' }
-  const snapshots = new Map() // 队列数据快照按学生分键，切回学生时免重拉
+  const snapshots = new Map()
   const unmounts = []
   let mountSeq = 0
+
+  // 页面筛选状态
+  let activeGroup = readSavedGroup()
+  let activeSkill = 'all'
+
+  // 顶部待批收件箱状态
+  const queueCounts = { think: null, retell: null, nce2: null, essay: null }
+  let activeInbox = 'all' // 'all' | 'think' | 'retell' | 'nce2' | 'essay'
+  let inboxExpanded = false // 待批全 0 时是否手动展开
 
   el.innerHTML = `
     <div class="view-head">
       <h1>备课中心</h1>
+      <p>今日待批与 4 大教学板块分离，按教学主线管理备课资产与批改闭环。</p>
     </div>
+
     ${students.length > 1 ? `
     <div class="pw-stubar">
       <label class="pw-student">学生
@@ -71,328 +115,440 @@ async function mountContent(el) {
           ${students.map((x) => `<option value="${escapeHtml(x)}" ${qstate.student === x ? 'selected' : ''}>${escapeHtml(x)}</option>`).join('')}
         </select>
       </label>
-      <span class="muted" style="font-size:12.5px">筛选各学科分区的待批队列与成绩</span>
+      <span class="muted" style="font-size:12.5px">筛选今日待批队列、单词周看板与学情入口</span>
     </div>` : ''}
 
-    <div class="gd-board">
-      <!-- ================= 1 · 哈1 语法 ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>哈1 语法 <span class="skill-pill skill-write">写/词法</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📖 初中语法课</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="courses">
-              <b>${lecCount}</b><span>讲课程</span>
-            </button>
-            <button class="prep-card" data-go="taxonomy">
-              <b>${kpCount}</b><span>知识点（体系树）</span>
-            </button>
-            <button class="prep-card" data-go="paperAdmin">
-              <b>作业卷管理</b><span>题目 · 答案</span>
-            </button>
-            <button class="prep-card" data-go="exams">
-              <b>📝 成绩登记</b><span>哈一考试成绩 · 录入与修改</span>
-            </button>
-          </div>
-          <p class="reading-hint">点开语法课查看整讲内容；知识点体系按「语法大类 → 主题」两级组织，可定位到讲义原文；哈一考试成绩在本区成绩卡登记。</p>
+    <!-- ================= 顶部固定区：今日待批收件箱 ================= -->
+    <section class="prep-inbox" id="pp-inbox">
+      <header class="prep-inbox-head">
+        <div class="prep-inbox-title">
+          <h2>今日待批收件箱</h2>
+          <span class="prep-inbox-summary" id="pp-inbox-summary">加载待批队列…</span>
         </div>
-      </section>
+        <div class="prep-inbox-actions">
+          <button type="button" class="chip" id="pp-inbox-toggle" hidden>展开全部队列</button>
+        </div>
+      </header>
+      <div class="prep-inbox-tabs" id="pp-inbox-tabs">
+        <button type="button" class="chip active" data-inbox="all">全部待批 <b class="prep-itab-n" data-in="all">0</b></button>
+        ${INBOX_QUEUES.map((q) => `
+          <button type="button" class="chip" data-inbox="${q.key}">${q.label} <b class="prep-itab-n" data-in="${q.key}">0</b></button>
+        `).join('')}
+      </div>
+      <div class="prep-inbox-body" id="pp-inbox-body">
+        <div class="prep-inbox-pane" data-qpane="think">
+          <div class="prep-queue" data-q="think"><p class="muted">加载中…</p></div>
+        </div>
+        <div class="prep-inbox-pane" data-qpane="retell">
+          <div class="prep-queue" data-q="retell"><p class="muted">加载中…</p></div>
+        </div>
+        <div class="prep-inbox-pane" data-qpane="nce2">
+          <div class="prep-queue" data-q="nce2"><p class="muted">加载中…</p></div>
+        </div>
+        <div class="prep-inbox-pane" data-qpane="essay">
+          <div class="prep-queue" data-q="essay"><p class="muted">加载中…</p></div>
+        </div>
+      </div>
+    </section>
 
-      <!-- ================= 2 · 背单词（词库级别 + 已攻克 + 单词考试） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>背单词 <span class="skill-pill skill-write">词法</span> <span class="prep-qbadge" data-qbadge="vocab" hidden></span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📚 分级词库 · 已攻克 · 单词考试</h3>
-          <div class="prep-cards">
-            <button class="prep-card vocab-unified" data-go="vocabLevel">
-              <b>${vocabTotal}</b><span>分级词库 · 单词级别设定</span>
-              <span class="prep-lv-tags">${[0, 1, 2, 3, 4, 5, 6, 7].map((lv) => `<i class="vl-lv-tag">L${lv} · ${vocabCounts[String(lv)] ?? 0}</i>`).join('')}</span>
-            </button>
-            <button class="prep-card" data-go="conquered">
-              <b>✅ 已攻克题本</b><span>按学生查看已学掌握的单词</span>
-            </button>
-            <button class="prep-card" data-go="vocabExam">
-              <b>📝 单词考试</b><span>出卷 · 考试打分 · 成绩记录</span>
-            </button>
-          </div>
-          <p class="reading-hint">词库带 L0–L7 级别标签；「单词考试」集中处理按学生已学词出卷、线下考完按卷打分标错词及历史成绩。</p>
-        </div>
-        <div id="pp-vocab-board"></div>
-      </section>
+    <!-- ================= 4 大教学板块切换与技能筛选 ================= -->
+    <div class="prep-filterbar">
+      <nav class="prep-gtabs" aria-label="备课板块分类">
+        ${GROUPS.map((g) => `
+          <button type="button" class="prep-gtab ${g.key === activeGroup ? 'active' : ''}" data-gbtn="${g.key}">${g.label}</button>
+        `).join('')}
+      </nav>
+      <div class="prep-skills" aria-label="按技能筛选">
+        ${SKILLS.map((s) => `
+          <button type="button" class="chip ${s.key === activeSkill ? 'active' : ''}" data-sbtn="${s.key}">${s.label}</button>
+        `).join('')}
+      </div>
+    </div>
 
-      <!-- ================= 4c · Non-Fiction 阅读（FCE 短文素材管理） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>Non-Fiction 阅读 <span class="skill-pill skill-read">读</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>FCE 风格短文 · 排课后对学生开放</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="nonfictionAdmin">
-              <b>${nfCount}</b><span>篇短文 · 内容管理（增删改）</span>
-            </button>
-            <button class="prep-card" data-go="nonfictionAdmin?tab=lookups">
-              <b>🔍 查词与认真度</b><span>每篇耗时 · 查词明细 · 一键进错词本</span>
-            </button>
-            <button class="prep-card" data-go="nonfiction">
-              <b>学生视角预览</b><span>正文划词查词 · 2 道 FCE 理解题</span>
-            </button>
-          </div>
-          <p class="reading-hint">维护 Non-Fiction 短文与课后理解题；在「计划表 → 编辑本周」中排入篇目后，学生端才会开放对应文章。</p>
+    <div class="gd-board" id="pp-board">
+      <!-- ================= 板块一：基础与日闭环 ================= -->
+      <div class="prep-group" data-group="foundation">
+        <div class="prep-group-head">
+          <h2>一、基础与日闭环</h2>
+          <span>哈1 语法体系、分级背词、每日微练习与错题专题</span>
         </div>
-      </section>
 
-      <!-- ================= 4d · FCE 听力微精听（40~90 秒片段拆坑） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>FCE 听力微精听 <span class="skill-pill skill-listen">听</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>每日 1~2 分钟真题短切片 · 排课后对学生开放</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="microListenAdmin">
-              <b>${mlCount}</b><span>段微切片 · 内容管理（试听 / 调秒 / 拆坑）</span>
-            </button>
-            <button class="prep-card" data-go="microListenAdmin?tab=recordings">
-              <b>🎙️ 拆坑朗读记录</b><span>回听孩子朗读避坑解析与同义替换</span>
-            </button>
-            <button class="prep-card" data-go="microListen">
-              <b>学生视角预览</b><span>盲听做题 · 原文拆坑与同义替换 · 1.0x 复听</span>
-            </button>
+        <section class="gd-section" data-skills="write">
+          <header class="gd-section-head">
+            <h2>
+              哈1 语法
+              <span class="skill-pill skill-write">写/词法</span>
+              <span class="prep-mode-tag">计划表排课</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>初中语法课 · 讲义、题库与成绩</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="courses">
+                <b>${lecCount}</b><span>讲课程</span>
+              </button>
+              <button class="prep-card" data-go="taxonomy">
+                <b>${kpCount}</b><span>知识点（体系树）</span>
+              </button>
+              <button class="prep-card" data-go="paperAdmin">
+                <b>作业卷管理</b><span>题目 · 答案</span>
+              </button>
+              <button class="prep-card" data-go="exams">
+                <b>成绩登记</b><span>哈一考试成绩 · 录入与修改</span>
+              </button>
+            </div>
+            <p class="reading-hint">点开语法课查看整讲内容；知识点体系按「语法大类 → 主题」两级组织，可定位到讲义原文；哈一考试成绩在成绩登记卡维护。</p>
           </div>
-          <p class="reading-hint">每周在「计划表 → 编辑本周」排入 3~5 段微切片后，学生端自动开放；支持 0.85x/1.0x 变速、倒退 5 秒与原文双击查词。</p>
-        </div>
-      </section>
+        </section>
 
-      <!-- ================= 4e · FCE 固定搭配与短语动词 ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>固定搭配与短语动词 <span class="skill-pill skill-write">写/词法</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>专攻 FCE UOE Part 1 / 2 / 4 高频动词搭配、介词与短语动词</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="uoeDrillAdmin?cat=collocation">
-              <b>${colCount}</b><span>组搭配题 · 内容管理（增删改）</span>
-            </button>
-            <button class="prep-card" data-go="uoeDrill?cat=collocation">
-              <b>学生视角预览</b><span>排除干扰项 · QA 口诀 · 错题 10 秒归因</span>
-            </button>
+        <section class="gd-section" data-skills="write">
+          <header class="gd-section-head">
+            <h2>
+              背单词
+              <span class="skill-pill skill-write">词法</span>
+              <span class="prep-mode-tag">每日闭环</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>分级词库 · 已攻克 · 单词考试</h3>
+            <div class="prep-cards">
+              <button class="prep-card vocab-unified" data-go="vocabLevel">
+                <b>${vocabTotal}</b><span>分级词库 · 单词级别设定</span>
+                <span class="prep-lv-tags">${[0, 1, 2, 3, 4, 5, 6, 7].map((lv) => `<i class="vl-lv-tag">L${lv} · ${vocabCounts[String(lv)] ?? 0}</i>`).join('')}</span>
+              </button>
+              <button class="prep-card" data-go="conquered">
+                <b>已攻克题本</b><span>按学生查看已掌握的单词</span>
+              </button>
+              <button class="prep-card" data-go="vocabExam">
+                <b>单词考试</b><span>出卷 · 考试打分 · 成绩记录</span>
+              </button>
+            </div>
+            <p class="reading-hint">词库带 L0–L7 级别标签；「单词考试」集中处理按学生已学词出卷、线下考完按卷打分标错词及历史成绩。</p>
           </div>
-          <p class="reading-hint">在「计划表 → 编辑本周」排入对应题组后对学生开放，自动计入 5 大原子能力覆盖率。</p>
-        </div>
-      </section>
+          <div id="pp-vocab-board"></div>
+        </section>
 
-      <!-- ================= 4f · 词形变形高频微训练 ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>词形变形高频微训练 <span class="skill-pill skill-write">写/词法</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>专攻词根词缀、否定前缀（un-/im-/dis-/ir-）与单复数必查坑</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="uoeDrillAdmin?cat=wordform">
-              <b>${wfCount}</b><span>组词形题 · 内容管理（增删改）</span>
-            </button>
-            <button class="prep-card" data-go="uoeDrill?cat=wordform">
-              <b>学生视角预览</b><span>FCE Part 3 词根变形填空 · 错题归因</span>
-            </button>
+        <section class="gd-section" data-skills="write">
+          <header class="gd-section-head">
+            <h2>
+              微练习
+              <span class="skill-pill skill-write">写/词法</span>
+              <span class="prep-mode-tag">每日闭环</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>每日 3 题 · 句型素材 · 完成度</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="microAdmin">
+                <b>题库管理</b><span>审核 · 正确率 · 手动加题</span>
+              </button>
+              <button class="prep-card" data-go="microProgress">
+                <b>学生完成度</b><span>按学生汇总 · 逐天明细</span>
+              </button>
+              <button class="prep-card" data-go="microPatterns">
+                <b>句型素材</b><span>提升档复述原句 · 编辑与删除</span>
+              </button>
+            </div>
+            <p class="reading-hint">学生每天自动抽 3 题（错题重练/变形/时态等）；句型素材是提升档「句型复述」的原句库，复述录音进入顶部收件箱批改。</p>
           </div>
-          <p class="reading-hint">直接对应 FCE Use of English Part 3，高频强化词性判断、否定前缀与复数结尾。</p>
-        </div>
-      </section>
+        </section>
 
-      <!-- ================= 4h · FCE 口写 · 思维表达（5 级爬坡 + 一题两练） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>FCE 口写 · 思维表达 <span class="skill-pill skill-speak">说</span> <span class="skill-pill skill-write">写</span> <span class="prep-qbadge" data-qbadge="think" hidden></span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>Lv.1→Lv.5 循序渐进 · 一题两练（口语录音 + 手写 OCR 录入）· 按孩子定向开放</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="thinkAdmin">
-              <b>${thinkCount}</b><span>道 5 级阶梯题 · 按孩子开放与题库管理</span>
-            </button>
-            <button class="prep-card" data-go="thinkAdmin?tab=grade">
-              <b>📝 批改与诊断</b><span>听录音 · 看 OCR 作文 · 思维/表达双维打分</span>
-            </button>
-            <button class="prep-card" data-go="fceThink">
-              <b>学生视角预览</b><span>三档渐进脚手架 · 模拟口语 + OCR 录入</span>
-            </button>
+        <section class="gd-section" data-skills="write">
+          <header class="gd-section-head">
+            <h2>
+              专题学习
+              <span class="skill-pill skill-write">写/词法</span>
+              <span class="prep-mode-tag">按学生开放</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>自学专题手册与口诀卡</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="topicsAdmin">
+                <b>制作 / 管理</b><span>JSON 导入 · 上架 · 开放学生</span>
+              </button>
+              <button class="prep-card" data-go="topics">
+                <b>${topicCount}</b><span>已上架专题 · 预览与学生进度</span>
+              </button>
+            </div>
+            <p class="reading-hint">专题为结构化内容（讲解 + 错题回顾 + 泛化题 + 提升档口诀卡）；上架后按学生开放，学生在「专题学习」自学并标记进度。</p>
           </div>
-          <p class="reading-hint">先在「按孩子开放与题库管理」勾选学生并设定最高开放档位（建议 Lv.1–Lv.2 起步）；孩子提交的录音与作文待批队列会直接列在下方。</p>
-        </div>
-        <div class="prep-queue" data-q="think"><p class="muted">加载中…</p></div>
-      </section>
+        </section>
+      </div>
 
-      <!-- ================= 4g · 做题 SOP 与 5 大原子能力审计 ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>做题 SOP 体检与覆盖率审计</h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>每 2~4 周自动盘点 5 大原子能力覆盖缺口与 3 类错题断点</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="sopAudit">
-              <b>SOP 体检看板</b><span>5 大能力错题占比预警 · 流程/盲区/陷阱三类断点</span>
-            </button>
-            <button class="prep-card" data-go="feedback">
-              <b>本周批改反馈流</b><span>瀑布流汇总本周全部评语与打分</span>
-            </button>
-          </div>
-          <p class="reading-hint">自动聚合 FCE 真题、Non-Fiction、听力微精听与语用微操数据，哪项错题超 30% 或零覆盖自动提示打补丁。</p>
+      <!-- ================= 板块二：FCE 冲刺专项 ================= -->
+      <div class="prep-group" data-group="fce">
+        <div class="prep-group-head">
+          <h2>二、FCE 冲刺专项</h2>
+          <span>真题模考、Non-Fiction、听力微精听、语用微操与思维表达</span>
         </div>
-      </section>
 
-      <!-- ================= 4 · 视频学习（清单 · 复述成绩 · 学生进度 + 待批复述队列） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>视频学习 <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-speak">说</span> <span class="prep-qbadge" data-qbadge="video" hidden></span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>🎞 看视频 + 复述</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="videoAdmin">
-              <b>视频管理</b><span>清单 · 生僻词 · 提示 · 上下架</span>
-            </button>
-            <button class="prep-card" data-go="videoReview">
-              <b>📝 复述成绩与批改</b><span>历次录音 · 打分改分 · 评语记录</span>
-            </button>
-            <button class="prep-card" data-go="videoAdmin?tab=progress">
-              <b>📊 学生视频进度</b><span>本周安排 · 最高分 · 完成情况</span>
-            </button>
+        <section class="gd-section" data-skills="listen read write">
+          <header class="gd-section-head">
+            <h2>
+              FCE 真题
+              <span class="skill-pill skill-listen">听</span>
+              <span class="skill-pill skill-read">读</span>
+              <span class="skill-pill skill-write">写</span>
+              <span class="prep-mode-tag">计划表排课</span>
+              <button type="button" class="prep-qbadge" data-qbadge="fce" data-jump-q="essay" hidden></button>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>真题试卷与听力播放台</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="fcePapers">
+                <b>${fceTotal}</b><span>FCE 真题（4 Test）</span>
+              </button>
+              <button class="prep-card" data-go="fceListen">
+                <b>16 段</b><span>FCE 听力播放台</span>
+              </button>
+            </div>
+            <p class="reading-hint">真题库查看四套试卷与练习明细；听力播放台带频谱进度条（平坦段=空白时间）；学生作文待批统一汇入顶部收件箱。</p>
           </div>
-          <p class="reading-hint">维护学生「视频学习」Tab 的视频清单（新增/编辑/上下架）；点击「复述成绩与批改」或「学生视频进度」可查看各生得分与评语，待批复述也会列在下方队列。</p>
-        </div>
-        <div class="prep-queue" data-q="retell"><p class="muted">加载中…</p></div>
-      </section>
+        </section>
 
-      <!-- ================= 4b · NCE2 听力跟读（课程预览 · 成绩记录 + 待批听力队列） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>听力跟读（NCE2） <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-speak">说</span> <span class="prep-qbadge" data-qbadge="nce2" hidden></span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📻 新概念二 · 96 课精听 + 跟读</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="nce2">
-              <b>96 课</b><span>听力跟读 · 学生视角预览</span>
-            </button>
-            <button class="prep-card" data-go="nce2Review">
-              <b>📝 听力成绩与批改</b><span>跟读成绩 · 录音回放 · 精听打卡记录</span>
-            </button>
+        <section class="gd-section" data-skills="read">
+          <header class="gd-section-head">
+            <h2>
+              Non-Fiction 阅读
+              <span class="skill-pill skill-read">读</span>
+              <span class="prep-mode-tag">计划表排课</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>FCE 风格短文 · 排课后对学生开放</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="nonfictionAdmin">
+                <b>${nfCount}</b><span>篇短文 · 内容管理（增删改）</span>
+              </button>
+              <button class="prep-card" data-go="nonfictionAdmin?tab=lookups">
+                <b>查词与认真度</b><span>每篇耗时 · 查词明细 · 一键进错词本</span>
+              </button>
+              <button class="prep-card" data-go="nonfiction">
+                <b>学生视角预览</b><span>正文划词查词 · 2 道 FCE 理解题</span>
+              </button>
+            </div>
+            <p class="reading-hint">维护 Non-Fiction 短文与课后理解题；在「计划表 → 编辑本周」中排入篇目后，学生端开放对应文章。</p>
           </div>
-          <p class="reading-hint">点击「听力成绩与批改」查看全部学生或单生的跟读打分、过关情况与精听打卡记录；待批跟读可直接在下方队列完成，点「96 课」打开学生视角预览。</p>
-        </div>
-        <div class="prep-queue" data-q="nce2"><p class="muted">加载中…</p></div>
-      </section>
+        </section>
 
-      <!-- ================= 5 · FCE 听说读写（真题听力 + 待批作文队列） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>FCE 真题 <span class="skill-pill skill-listen">听</span> <span class="skill-pill skill-read">读</span> <span class="skill-pill skill-write">写</span> <span class="prep-qbadge" data-qbadge="fce" hidden></span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>🧬 真题与知识</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="fcePapers">
-              <b>${fceTotal}</b><span>FCE 真题（4 Test）</span>
-            </button>
-            <button class="prep-card" data-go="fceListen">
-              <b>🎧 16 段</b><span>FCE 听力播放台</span>
-            </button>
+        <section class="gd-section" data-skills="listen">
+          <header class="gd-section-head">
+            <h2>
+              FCE 听力微精听
+              <span class="skill-pill skill-listen">听</span>
+              <span class="prep-mode-tag">计划表排课</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>每日 1~2 分钟真题短切片 · 拆坑与同义替换</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="microListenAdmin">
+                <b>${mlCount}</b><span>段微切片 · 内容管理（试听 / 调秒 / 拆坑）</span>
+              </button>
+              <button class="prep-card" data-go="microListenAdmin?tab=recordings">
+                <b>拆坑朗读记录</b><span>回听孩子朗读避坑解析与同义替换</span>
+              </button>
+              <button class="prep-card" data-go="microListen">
+                <b>学生视角预览</b><span>盲听做题 · 原文拆坑 · 1.0x 复听</span>
+              </button>
+            </div>
+            <p class="reading-hint">每周在「计划表 → 编辑本周」排入 3~5 段微切片后对学生开放；支持 0.85x/1.0x 变速、倒退 5 秒与原文双击查词。</p>
           </div>
-          <p class="reading-hint">真题库查看四套试卷与练习明细；听力播放台带频谱进度条（平坦段=空白时间）；学生作文提交的批改在本区下方队列。</p>
-        </div>
-        <div class="prep-queue" data-q="essay"><p class="muted">加载中…</p></div>
-      </section>
+        </section>
 
-      <!-- ================= 6 · 微练习（每日3题 + 提升档素材 + 完成度） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>微练习 <span class="skill-pill skill-write">写/词法</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📝 题库 · 句型 · 完成度</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="microAdmin">
-              <b>题库管理</b><span>审核 · 正确率 · 手动加题</span>
-            </button>
-            <button class="prep-card" data-go="microProgress">
-              <b>学生完成度</b><span>按学生汇总 · 逐天明细</span>
-            </button>
-            <button class="prep-card" data-go="microPatterns">
-              <b>句型素材</b><span>复述原句 · 编辑 · 删除</span>
-            </button>
+        <section class="gd-section" data-skills="write">
+          <header class="gd-section-head">
+            <h2>
+              语用微操（搭配与词形）
+              <span class="skill-pill skill-write">写/词法</span>
+              <span class="prep-mode-tag">计划表排课</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>FCE UOE Part 1 / 2 / 4 固定搭配与短语动词 · Part 3 词形变形</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="uoeDrillAdmin?cat=collocation">
+                <b>${colCount}</b><span>组搭配题 · 内容管理（Part 1/2/4）</span>
+              </button>
+              <button class="prep-card" data-go="uoeDrill?cat=collocation">
+                <b>搭配学生预览</b><span>排除干扰项 · QA 口诀 · 错题归因</span>
+              </button>
+              <button class="prep-card" data-go="uoeDrillAdmin?cat=wordform">
+                <b>${wfCount}</b><span>组词形题 · 内容管理（Part 3）</span>
+              </button>
+              <button class="prep-card" data-go="uoeDrill?cat=wordform">
+                <b>词形学生预览</b><span>词根词缀 · 否定前缀 · 单复数必查坑</span>
+              </button>
+            </div>
+            <p class="reading-hint">合并管理固定搭配/短语动词与词形变形微训练；在「计划表 → 编辑本周」排入题组后开放，自动计入 5 大原子能力覆盖率。</p>
           </div>
-          <p class="reading-hint">学生每天自动抽 3 题（错题重练/变形/时态等）；句型素材是提升档「句型复述」的原句库；学生端「微练习」Tab 里可回看做题记录与提升回顾。</p>
-        </div>
-      </section>
+        </section>
 
-      <!-- ================= 7 · 专题学习（错题歼灭手册等自学专题） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>专题学习 <span class="skill-pill skill-write">写/词法</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>🎯 自学专题手册</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="topicsAdmin">
-              <b>制作 / 管理</b><span>JSON 导入 · 上架 · 开放学生</span>
-            </button>
-            <button class="prep-card" data-go="topics">
-              <b>${topicCount}</b><span>已上架专题 · 预览与学生进度</span>
-            </button>
+        <section class="gd-section" data-skills="speak write">
+          <header class="gd-section-head">
+            <h2>
+              FCE 口写 · 思维表达
+              <span class="skill-pill skill-speak">说</span>
+              <span class="skill-pill skill-write">写</span>
+              <span class="prep-mode-tag">按学生开放</span>
+              <button type="button" class="prep-qbadge" data-qbadge="think" data-jump-q="think" hidden></button>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>Lv.1→Lv.5 循序渐进 · 一题两练（口语录音 + 手写 OCR）</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="thinkAdmin">
+                <b>${thinkCount}</b><span>道 5 级阶梯题 · 按孩子开放与题库管理</span>
+              </button>
+              <button class="prep-card" data-go="thinkAdmin?tab=grade">
+                <b>批改与诊断</b><span>听录音 · 看 OCR 作文 · 思维/表达双维打分</span>
+              </button>
+              <button class="prep-card" data-go="fceThink">
+                <b>学生视角预览</b><span>三档渐进脚手架 · 模拟口语 + OCR 录入</span>
+              </button>
+            </div>
+            <p class="reading-hint">先在「按孩子开放与题库管理」勾选学生并设定最高开放档位（建议 Lv.1–Lv.2 起步）；孩子提交的待批录音与作文会汇总到顶部收件箱。</p>
           </div>
-          <p class="reading-hint">专题是结构化内容：子知识点{讲解+错题回顾+泛化题}，题目引用题库或自含；制作后上架、配置给特定学生；学生在学生版「专题学习」自学并标记进度。</p>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- ================= 8 · 泛读馆（整体收进备课中心） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>泛读馆 <span class="skill-pill skill-read">读</span></h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📖 书架与管理</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="library">
-              <b>${libCount}</b><span>书架 · 上传与管理</span>
-            </button>
-            <button class="prep-card" data-go="librarySettings">
-              <b>全馆设置</b><span>学生主题 · 书籍解锁</span>
-            </button>
-          </div>
-          <p class="reading-hint">书架里上传 epub、点开书籍进入阅读器；学生侧的「泛读馆」Tab 不变。</p>
+      <!-- ================= 板块三：素养输入与听说积累 ================= -->
+      <div class="prep-group" data-group="literacy">
+        <div class="prep-group-head">
+          <h2>三、素养输入与听说积累</h2>
+          <span>长篇原版泛读、视频看说复述与新概念二精听跟读</span>
         </div>
-      </section>
 
-      <!-- ================= 9 · 学情与日志（独立批改页两个子 Tab） ================= -->
-      <section class="gd-section">
-        <header class="gd-section-head">
-          <h2>📊 学情与日志</h2>
-        </header>
-        <div class="gd-subgroup">
-          <h3>📈 全量数据（独立页）</h3>
-          <div class="prep-cards">
-            <button class="prep-card" data-go="grading?tab=analytics">
-              <b>📊 学情分析</b><span>趋势 · 专注 · AI 周报</span>
-            </button>
-            <button class="prep-card" data-go="grading?tab=log">
-              <b>📚 学习日志</b><span>打卡记录 · 学习明细</span>
-            </button>
+        <section class="gd-section" data-skills="read">
+          <header class="gd-section-head">
+            <h2>
+              泛读馆
+              <span class="skill-pill skill-read">读</span>
+              <span class="prep-mode-tag">每日闭环</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>原版书架与全馆设置</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="library">
+                <b>${libCount}</b><span>书架 · 上传与管理</span>
+              </button>
+              <button class="prep-card" data-go="librarySettings">
+                <b>全馆设置</b><span>学生主题 · 书籍解锁</span>
+              </button>
+            </div>
+            <p class="reading-hint">书架里上传 epub、点开书籍进入阅读器；学生侧「泛读馆」计入每日泛读闭环额度。</p>
           </div>
-          <p class="reading-hint">跨学科的长期趋势与全量日志在独立页查看，这里只放入口；日常待批在上方各学科分区完成。以前的精读录音还在学习日志里，课表不再排新的精读。</p>
+        </section>
+
+        <section class="gd-section" data-skills="listen speak">
+          <header class="gd-section-head">
+            <h2>
+              视频学习
+              <span class="skill-pill skill-listen">听</span>
+              <span class="skill-pill skill-speak">说</span>
+              <span class="prep-mode-tag">计划表排课</span>
+              <button type="button" class="prep-qbadge" data-qbadge="video" data-jump-q="retell" hidden></button>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>看视频 + 口语复述</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="videoAdmin">
+                <b>视频管理</b><span>清单 · 生僻词 · 提示 · 上下架</span>
+              </button>
+              <button class="prep-card" data-go="videoReview">
+                <b>复述成绩与批改</b><span>历次录音 · 打分改分 · 评语记录</span>
+              </button>
+              <button class="prep-card" data-go="videoAdmin?tab=progress">
+                <b>学生视频进度</b><span>本周安排 · 最高分 · 完成情况</span>
+              </button>
+            </div>
+            <p class="reading-hint">维护学生「视频学习」视频清单与生僻词提示；待批复述（含提升档句型复述）统一在顶部收件箱处理。</p>
+          </div>
+        </section>
+
+        <section class="gd-section" data-skills="listen speak">
+          <header class="gd-section-head">
+            <h2>
+              听力跟读（NCE2）
+              <span class="skill-pill skill-listen">听</span>
+              <span class="skill-pill skill-speak">说</span>
+              <span class="prep-mode-tag">计划表排课</span>
+              <button type="button" class="prep-qbadge" data-qbadge="nce2" data-jump-q="nce2" hidden></button>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>新概念二 · 96 课精听 + 跟读</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="nce2">
+                <b>96 课</b><span>听力跟读 · 学生视角预览</span>
+              </button>
+              <button class="prep-card" data-go="nce2Review">
+                <b>听力成绩与批改</b><span>跟读成绩 · 录音回放 · 精听打卡记录</span>
+              </button>
+            </div>
+            <p class="reading-hint">点击「听力成绩与批改」查看各生跟读打分、过关情况与精听打卡记录；待批跟读统一在顶部收件箱完成。</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= 板块四：诊断与学情复盘 ================= -->
+      <div class="prep-group" data-group="diagnosis">
+        <div class="prep-group-head">
+          <h2>四、诊断与学情复盘</h2>
+          <span>5 大原子能力审计、本周评语流、趋势周报与全量日志</span>
         </div>
-        <div class="prep-queue" data-q="recentGraded"><p class="muted">加载中…</p></div>
-      </section>
+
+        <section class="gd-section" data-skills="all">
+          <header class="gd-section-head">
+            <h2>
+              做题 SOP 与批改反馈
+              <span class="prep-mode-tag">跨学科复盘</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>每 2~4 周盘点 5 大原子能力覆盖缺口与 3 类错题断点</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="sopAudit">
+                <b>SOP 体检看板</b><span>5 大能力错题占比预警 · 流程/盲区/陷阱断点</span>
+              </button>
+              <button class="prep-card" data-go="feedback">
+                <b>本周批改反馈流</b><span>瀑布流汇总本周全部评语与打分</span>
+              </button>
+            </div>
+            <p class="reading-hint">自动聚合 FCE 真题、Non-Fiction、听力微精听与语用微操数据，错题超 30% 或零覆盖自动提示打补丁。</p>
+          </div>
+        </section>
+
+        <section class="gd-section" data-skills="all">
+          <header class="gd-section-head">
+            <h2>
+              学情与学习日志
+              <span class="prep-mode-tag">跨学科复盘</span>
+            </h2>
+          </header>
+          <div class="gd-subgroup">
+            <h3>全量数据与最近已批记录</h3>
+            <div class="prep-cards">
+              <button class="prep-card" data-go="grading?tab=analytics">
+                <b>学情分析</b><span>趋势 · 专注 · AI 周报</span>
+              </button>
+              <button class="prep-card" data-go="grading?tab=log">
+                <b>学习日志</b><span>打卡记录 · 学习明细</span>
+              </button>
+            </div>
+            <p class="reading-hint">跨学科长期趋势与全量日志在独立页查看；下方展示最近 3 条已批记录。历史精读录音仍在学习日志中保留。</p>
+          </div>
+          <div class="prep-queue" data-q="recentGraded"><p class="muted">加载中…</p></div>
+        </section>
+      </div>
     </div>
   `
 
+  // ---------- 卡片跳转（保留按学生透传） ----------
   const USER_SCOPED_TARGETS = new Set([
     'conquered', 'videoReview', 'nce2Review', 'videoAdmin?tab=progress',
   ])
@@ -409,10 +565,160 @@ async function mountContent(el) {
     })
   })
 
+  // ---------- 分区头「待批 N」角标点击：平滑滚动到顶部收件箱并定位对应队列 ----------
+  el.querySelectorAll('[data-jump-q]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.dataset.jumpQ
+      if (!q) return
+      activeInbox = q
+      inboxExpanded = true
+      syncInboxUI()
+      el.querySelector('#pp-inbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  })
+
+  // ---------- 板块切换 & 技能筛选 ----------
+  function applyFilters() {
+    el.querySelectorAll('[data-gbtn]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.gbtn === activeGroup)
+    })
+    el.querySelectorAll('[data-sbtn]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.sbtn === activeSkill)
+    })
+    el.querySelectorAll('.prep-group[data-group]').forEach((grp) => {
+      const gKey = grp.dataset.group
+      const groupMatch = activeGroup === 'all' || gKey === activeGroup
+      if (!groupMatch) {
+        grp.hidden = true
+        return
+      }
+      let visibleSections = 0
+      grp.querySelectorAll('.gd-section[data-skills]').forEach((sec) => {
+        const sk = (sec.dataset.skills || '').split(/\s+/).filter(Boolean)
+        const skillMatch = activeSkill === 'all' || sk.includes('all') || sk.includes(activeSkill)
+        sec.hidden = !skillMatch
+        if (skillMatch) visibleSections += 1
+      })
+      grp.hidden = visibleSections === 0
+    })
+  }
+
+  el.querySelectorAll('[data-gbtn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      activeGroup = b.dataset.gbtn
+      saveGroup(activeGroup)
+      applyFilters()
+    })
+  })
+  el.querySelectorAll('[data-sbtn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      activeSkill = b.dataset.sbtn
+      applyFilters()
+    })
+  })
+  applyFilters()
+
+  // ---------- 顶部待批收件箱交互 ----------
+  function syncInboxUI() {
+    const inboxEl = el.querySelector('#pp-inbox')
+    const sumEl = el.querySelector('#pp-inbox-summary')
+    const toggleBtn = el.querySelector('#pp-inbox-toggle')
+    const tabsEl = el.querySelector('#pp-inbox-tabs')
+    const bodyEl = el.querySelector('#pp-inbox-body')
+    if (!inboxEl || !sumEl || !toggleBtn || !tabsEl || !bodyEl) return
+
+    const values = INBOX_QUEUES.map((q) => queueCounts[q.key])
+    const allLoaded = values.every((v) => v !== null)
+    const total = values.reduce((s, v) => s + (Number(v) || 0), 0)
+
+    // 更新全部与各队列数字
+    const allN = tabsEl.querySelector('[data-in="all"]')
+    if (allN) {
+      allN.textContent = String(total)
+      allN.classList.toggle('has-n', total > 0)
+    }
+    INBOX_QUEUES.forEach((q) => {
+      const n = Number(queueCounts[q.key]) || 0
+      const elN = tabsEl.querySelector(`[data-in="${q.key}"]`)
+      if (elN) {
+        elN.textContent = String(n)
+        elN.classList.toggle('has-n', n > 0)
+      }
+      // 同步下方对应板块的「待批 N」角标
+      const badge = el.querySelector(`.prep-qbadge[data-qbadge="${q.badgeKey}"]`)
+      if (badge) {
+        badge.textContent = `待批 ${n}`
+        badge.hidden = !n
+      }
+    })
+
+    // 高亮当前选中 tab
+    tabsEl.querySelectorAll('[data-inbox]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.inbox === activeInbox)
+    })
+
+    if (!allLoaded) {
+      sumEl.textContent = total > 0 ? `已发现 ${total} 条待批，其余加载中…` : '加载待批队列…'
+      inboxEl.classList.toggle('is-clear', false)
+      inboxEl.classList.toggle('has-pend', total > 0)
+      toggleBtn.hidden = true
+      tabsEl.hidden = false
+      bodyEl.hidden = false
+    } else if (total === 0) {
+      const detail = INBOX_QUEUES.map((q) => `${q.label} 0`).join(' · ')
+      sumEl.textContent = `全部清零（${detail}）`
+      inboxEl.classList.add('is-clear')
+      inboxEl.classList.remove('has-pend')
+      toggleBtn.hidden = false
+      toggleBtn.textContent = inboxExpanded ? '收起队列' : '展开查看已批'
+      tabsEl.hidden = !inboxExpanded
+      bodyEl.hidden = !inboxExpanded
+    } else {
+      const parts = INBOX_QUEUES
+        .filter((q) => (Number(queueCounts[q.key]) || 0) > 0)
+        .map((q) => `${q.label} ${queueCounts[q.key]}`)
+      sumEl.textContent = `共 ${total} 条待批：${parts.join(' · ')}`
+      inboxEl.classList.remove('is-clear')
+      inboxEl.classList.add('has-pend')
+      toggleBtn.hidden = true
+      tabsEl.hidden = false
+      bodyEl.hidden = false
+    }
+
+    // 显隐每个队列面板：选「全部待批」时仅展示有待批（或仍在加载）的队列，全 0 展开时展示全部
+    bodyEl.querySelectorAll('.prep-inbox-pane[data-qpane]').forEach((pane) => {
+      const k = pane.dataset.qpane
+      if (activeInbox !== 'all') {
+        pane.hidden = k !== activeInbox
+      } else if (total > 0) {
+        const c = queueCounts[k]
+        pane.hidden = c !== null && c === 0
+      } else {
+        pane.hidden = false
+      }
+    })
+  }
+
+  el.querySelector('#pp-inbox-toggle')?.addEventListener('click', () => {
+    inboxExpanded = !inboxExpanded
+    syncInboxUI()
+  })
+
+  el.querySelectorAll('#pp-inbox-tabs [data-inbox]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeInbox = btn.dataset.inbox
+      inboxExpanded = true
+      syncInboxUI()
+    })
+  })
+
+  // ---------- 学生筛选联动 ----------
   const sel = el.querySelector('#pp-user')
   if (sel) {
     sel.addEventListener('change', (e) => {
       qstate.student = e.target.value
+      activeInbox = 'all'
+      inboxExpanded = false
       remountQueues()
       paintVocabBoard()
     })
@@ -468,9 +774,9 @@ async function mountContent(el) {
       <p>${escapeHtml(masteredLine)}</p>
       <p>错词曲线：在周期 ${inCycle} · 到期 ${due} · 逾期 ${over}</p>
       <p class="reading-hint">${escapeHtml(paperLine)}。掌握是练对累计达标，用来算本周新词；攻克是六个复习节点走完，才离开错词本。</p>
-      ${vocabCalendarHtml(summary, { title: `📅 ${student} 近两周背词与复习`, compact: true })}
+      ${vocabCalendarHtml(summary, { title: `${student} 近两周背词与复习`, compact: true })}
       <div class="chip-row" style="margin-top:8px">
-        <button type="button" class="chip" data-cq-user="${escapeHtml(student)}">✅ 查看已攻克题本 ›</button>
+        <button type="button" class="chip" data-cq-user="${escapeHtml(student)}">查看已攻克题本 ›</button>
       </div>
     </section>`
     const cqBtn = host.querySelector('[data-cq-user]')
@@ -484,21 +790,26 @@ async function mountContent(el) {
   remountQueues()
   paintVocabBoard()
 
-  /** 懒挂载/重挂各学科待批队列。学生切换时整体重挂；动态 import 失败给出可见错误。 */
+  /** 懒挂载/重挂全部待批队列（统一汇入顶部收件箱）与最近已批队列。 */
   function remountQueues() {
     for (const fn of unmounts.splice(0)) { try { fn() } catch { /* 忽略旧队列清理失败 */ } }
+    queueCounts.think = null
+    queueCounts.retell = null
+    queueCounts.nce2 = null
+    queueCounts.essay = null
+    syncInboxUI()
+
     const hosts = [...el.querySelectorAll('.prep-queue[data-q]')]
     hosts.forEach((host) => { host.innerHTML = '<p class="muted">加载中…</p>' })
     const seq = ++mountSeq
     const hostOf = (q) => el.querySelector(`.prep-queue[data-q="${q}"]`)
-    // 分区头待批角标：队列 onCount(n) 驱动，n=0 隐藏
-    const setBadge = (key, n) => {
-      const b = el.querySelector(`.prep-qbadge[data-qbadge="${key}"]`)
-      if (!b) return
-      b.textContent = `待批 ${n}`
-      b.hidden = !n
+
+    const reportCount = (qKey, n) => {
+      if (seq !== mountSeq) return
+      queueCounts[qKey] = Number(n) || 0
+      syncInboxUI()
     }
-    // 与批改中心 go() 同映射：队列内「去批改」跳独立批改页（sessionStorage 联动自动展开对应视图）
+
     const go = (target) => {
       if (target === 'essay') {
         sessionStorage.setItem('gkb-open-essay', '1')
@@ -511,15 +822,17 @@ async function mountContent(el) {
         location.hash = '#/grading?tab=analytics'
       }
     }
+
     import('./grading/queues.js').then((queues) => {
-      if (seq !== mountSeq) return // 学生已再次切换，本轮作废
+      if (seq !== mountSeq) return
       const base = { state: qstate, snapshots, go }
-      // 单个队列挂载失败只标记自己的宿主，不连坐其它队列；
-      // 异步挂载（返回 Promise）reject 时同样落到宿主上。
-      const mountOne = (q, fn) => {
+      const mountOne = (q, fn, onErr) => {
         const host = hostOf(q)
         if (!host) return
-        const fail = (e) => { host.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>` }
+        const fail = (e) => {
+          host.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
+          onErr?.()
+        }
         try {
           const r = fn(host)
           if (typeof r === 'function') unmounts.push(r)
@@ -527,21 +840,27 @@ async function mountContent(el) {
         } catch (e) { fail(e) }
       }
       mountOne('retell', (h) =>
-        queues.mountRetellQueue(h, { ...base, onCount: (n) => setBadge('video', n) }))
+        queues.mountRetellQueue(h, { ...base, onCount: (n) => reportCount('retell', n) }),
+        () => reportCount('retell', 0))
       mountOne('essay', (h) =>
-        queues.mountEssayQueue(h, { ...base, onCount: (n) => setBadge('fce', n) }))
+        queues.mountEssayQueue(h, { ...base, onCount: (n) => reportCount('essay', n) }),
+        () => reportCount('essay', 0))
       mountOne('nce2', (h) =>
-        queues.mountNce2Queue(h, { ...base, onCount: (n) => setBadge('nce2', n) }))
-      // 最近已批（录音/复述/作文 前3条）：非待办，不驱动待批角标
+        queues.mountNce2Queue(h, { ...base, onCount: (n) => reportCount('nce2', n) }),
+        () => reportCount('nce2', 0))
       mountOne('recentGraded', (h) =>
         queues.mountRecentGraded(h, { ...base, onCount: () => {} }))
     }).catch((e) => {
       if (seq !== mountSeq) return
-      hosts.forEach((host) => {
-        host.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
+      ;['retell', 'essay', 'nce2', 'recentGraded'].forEach((q) => {
+        const host = hostOf(q)
+        if (host) host.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
       })
+      reportCount('retell', 0)
+      reportCount('essay', 0)
+      reportCount('nce2', 0)
     })
-    // FCE 口写 · 思维表达待批队列（独立按需加载，不连坐旧队列）
+
     const thinkHost = hostOf('think')
     if (thinkHost) {
       import('./fceThinkAdmin.js').then(({ mountThinkGradeQueue }) => {
@@ -549,12 +868,15 @@ async function mountContent(el) {
         return mountThinkGradeQueue(thinkHost, {
           student: qstate.student,
           pendingOnly: true,
-          onCount: (n) => setBadge('think', n),
+          onCount: (n) => reportCount('think', n),
         })
       }).catch((e) => {
         if (seq !== mountSeq) return
         thinkHost.innerHTML = `<p class="muted">队列加载失败：${escapeHtml(e.message)}</p>`
+        reportCount('think', 0)
       })
+    } else {
+      reportCount('think', 0)
     }
   }
 }
