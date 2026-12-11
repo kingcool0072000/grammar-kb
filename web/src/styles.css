@@ -4399,14 +4399,35 @@ button.tt-task {
 .nfa-qbox legend { font-size: 12.5px; font-weight: 700; color: var(--ink); padding: 0 4px; }
 
 .lg-sched-card { padding: 16px 18px; }
+.lg-sched-head { flex-wrap: wrap; gap: 8px; }
+.lg-sched-ops { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .lg-sched-wrap { overflow-x: auto; }
 .lg-sched-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .lg-sched-tbl th, .lg-sched-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 .lg-sched-tbl th { color: var(--ink-soft); font-weight: 700; background: var(--bg-soft); }
+.lg-sched-tbl th.locked { color: var(--ink-faint); }
+.lg-sched-tbl th.today { color: var(--brand-ink); background: #f6efdd; }
+.lg-th-sub { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--ink-faint); }
+.lg-th-sub.today { color: var(--brand-ink); }
 .lg-sched-tbl td small { display: block; font-size: 11px; color: var(--ink-faint); }
+.lg-sched-tbl td.locked { background: var(--bg-soft); color: var(--ink-soft); }
+.lg-sched-tbl td.today { background: #fbf8ef; }
 .lg-sched-tbl td.crunch small { color: #b45309; font-weight: 700; }
 .lg-sched-tbl td.slack small { color: #64748b; }
 .lg-sched-tbl td.ac b, .lg-sched-tbl td.ac small { color: #2e7d4f; font-weight: 700; }
+.lg-sched-tbl td.daily small { color: #1d4ed8; font-weight: 600; }
+.lg-sched-tbl td.ed-cell { vertical-align: top; }
+.lg-ed-cum { display: block; font-size: 12px; color: var(--ink-soft); margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+.lg-ed-in, .lg-ed-exam {
+  width: 56px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums;
+}
+.lg-ed-in:focus, .lg-ed-exam:focus { outline: none; border-color: var(--brand); }
+.lg-ed-ops { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.lg-ed-sum { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lg-ed-sum.full { color: #2e7d4f; }
+.lg-ed-sum.over { color: #b42318; }
+.lg-sprint-one, .lg-sprint-row-draft { padding: 3px 8px; font-size: 11.5px; }
 
 /* ================= FCE 听力微精听（零 emoji） ================= */
 .ml-steps { display: flex; align-items: center; gap: 8px; margin: 6px 0 14px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }

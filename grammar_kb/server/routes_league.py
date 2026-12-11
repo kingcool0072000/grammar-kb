@@ -25,7 +25,7 @@ def register_league(app, ctx):
         is_teacher = request.state.role == "teacher"
         data = league.board(plan, recite, u, week_start=week_start, preview_future=is_teacher)
         if not is_teacher:
-            data = {k: v for k, v in data.items() if k != "daily_schedule"}
+            data = {k: v for k, v in data.items() if k not in ("daily_schedule", "schedule_meta")}
         return _ok(data)
 
     @app.get("/league/history")
@@ -86,6 +86,37 @@ def register_league(app, ctx):
         u = str(p.get("user") or "malin")
         ws = p.get("week_start")
         league.regenerate_schedule(u, week_start=ws)
+        return _ok(league.board(plan, recite, u, week_start=ws, preview_future=True))
+
+    @app.put("/league/schedule")
+    def league_schedule_put(payload: dict, request: "fastapi.Request"):
+        """教师手动修改本周/下周 7 天预置推进表分数（已过日期锁定不可改）。"""
+        _require_teacher(request)
+        if not isinstance(payload, dict):
+            raise HTTPException(status_code=422, detail="参数格式错误")
+        u = str(payload.get("user") or "malin")
+        ws = payload.get("week_start")
+        bots_patch = payload.get("bots") or []
+        try:
+            league.update_schedule(plan, u, bots_patch, week_start=ws)
+        except ValueError as e:
+            raise HTTPException(status_code=422, detail=str(e))
+        return _ok(league.board(plan, recite, u, week_start=ws, preview_future=True))
+
+    @app.post("/league/schedule/sprint")
+    def league_schedule_sprint(request: "fastapi.Request", payload: Optional[dict] = None):
+        """教师一键冲刺：已过日期不变，今日冲刺清零剩余周作业，后续天数自动预留每日学习分。"""
+        _require_teacher(request)
+        p = payload if isinstance(payload, dict) else {}
+        u = str(p.get("user") or "malin")
+        ws = p.get("week_start")
+        bot_ids = p.get("bot_ids")
+        if bot_ids is not None and not isinstance(bot_ids, list):
+            raise HTTPException(status_code=422, detail="bot_ids 须为列表")
+        try:
+            league.sprint_schedule(plan, u, bot_ids=bot_ids, week_start=ws)
+        except ValueError as e:
+            raise HTTPException(status_code=422, detail=str(e))
         return _ok(league.board(plan, recite, u, week_start=ws, preview_future=True))
 
     @app.get("/league/settings")

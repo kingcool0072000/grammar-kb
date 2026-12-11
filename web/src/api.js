@@ -256,6 +256,18 @@ export const api = {
       ...(user ? { user } : {}),
       ...(weekStart ? { week_start: weekStart } : {}),
     }),
+  leagueSchedulePut: ({ user, weekStart, bots }) =>
+    reqJson('/league/schedule', 'PUT', {
+      ...(user ? { user } : {}),
+      ...(weekStart ? { week_start: weekStart } : {}),
+      bots,
+    }),
+  leagueScheduleSprint: ({ user, weekStart, botIds } = {}) =>
+    reqJson('/league/schedule/sprint', 'POST', {
+      ...(user ? { user } : {}),
+      ...(weekStart ? { week_start: weekStart } : {}),
+      ...(botIds ? { bot_ids: botIds } : {}),
+    }),
 
   // Non-Fiction FCE 精读短文
   nonfictionList: ({ user } = {}) =>

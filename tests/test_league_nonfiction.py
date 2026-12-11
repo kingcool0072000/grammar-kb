@@ -190,3 +190,88 @@ def test_nonfiction_plan_gating_and_teacher_crud(league_env):
     assert up.status_code == 200 and up.json()["data"]["title"] == "Updated Title"
     dl = c.delete(f"/nonfiction-admin/articles/{cid}", headers=ht)
     assert dl.status_code == 200 and dl.json()["data"]["deleted"] == 1
+
+
+def test_league_schedule_edit_and_sprint_respects_past_and_daily(league_env):
+    """教师改分数与一键冲刺：已过日期锁定不变，剩余可冲刺且为后续每日学习预留分值。"""
+    c = _client(league_env)
+    hs = _login(c, "malin", "123456")
+    ht = _login(c, "teacher", "123456")
+
+    ps = PlanStore(str(league_env / "fce.db"), exam_db_path=str(league_env / "exam.db"),
+                   grammar_db_path=str(league_env / "grammar.db"))
+    # 3 个模块（词汇 + 语法 + 微练习）→ 每模块 ~173.3 分 → 每日学习预留 round(173.3 / 7) = 25 分
+    ps.put_week("2026-12-07", {"vocab_new": 140, "vocab_goal": 140, "lectures": [31], "micro": 1}, "", user="malin")
+
+    # 冻结在周五 21:30（today_idx=4，周一～周四已过锁定，周五～周日可调）
+    with freeze_clock(datetime(2026, 12, 11, 21, 30, tzinfo=CN_TZ)):
+        # 学生无权调改分/冲刺接口，且看不到 schedule_meta
+        bs = c.get("/league/board?week_start=2026-12-07", headers=hs).json()["data"]
+        assert "schedule_meta" not in bs
+        assert c.put("/league/schedule", headers=hs, json={"bots": []}).status_code == 403
+        assert c.post("/league/schedule/sprint", headers=hs, json={}).status_code == 403
+
+        bt = c.get("/league/board?week_start=2026-12-07&user=malin", headers=ht).json()["data"]
+        meta = bt["schedule_meta"]
+        assert meta["locked_days"] == 4
+        assert meta["today_idx"] == 4
+        assert meta["daily_reserve"] == 25
+        assert meta["has_daily_module"] is True
+
+        by_id = {b["id"]: b for b in bt["daily_schedule"]}
+        mia_past = by_id["bot_mia"]["daily_deltas"][:4]
+        leo_past = by_id["bot_leo"]["daily_deltas"][:4]
+        leo_orig_all = list(by_id["bot_leo"]["daily_deltas"])
+
+        # 1) 单人一键冲刺（bot_mia）
+        sp = c.post("/league/schedule/sprint", headers=ht, json={
+            "user": "malin", "week_start": "2026-12-07", "bot_ids": ["bot_mia"],
+        })
+        assert sp.status_code == 200
+        sp_data = sp.json()["data"]
+        sp_by_id = {b["id"]: b for b in sp_data["daily_schedule"]}
+        mia = sp_by_id["bot_mia"]
+        assert mia["daily_deltas"][:4] == mia_past
+        assert mia["daily_deltas"][5] == 25 and mia["daily_deltas"][6] == 25
+        assert sum(mia["daily_deltas"]) == 520
+        assert mia["all_clear"] is True and mia["all_clear_day"] == 4
+        assert mia["daily_tags"][4] == "全清"
+        assert mia["daily_tags"][5] == "每日" and mia["daily_tags"][6] == "每日"
+        assert mia["cum_hw"][4] == 550 and mia["cum_hw"][5] == 575 and mia["cum_hw"][6] == 600
+        # 实时榜中周五晚 bot_mia 的作业分应与 cum_hw[4] 对齐（550，不提前吃掉周六日每日分）
+        mia_entry = next(e for e in sp_data["entries"] if e["id"] == "bot_mia")
+        assert mia_entry["hw_points"] == 550
+        # 未指定的 bot_leo 不受影响
+        assert sp_by_id["bot_leo"]["daily_deltas"] == leo_orig_all
+
+        # 2) 手动改分数：尝试篡改已过日期（周一～周四）必须被忽略，未过日期与周考分生效
+        rem_leo = 520 - sum(leo_past)
+        edit_deltas = [999, 999, 999, 999, max(0, rem_leo - 60), 30, 30]
+        ed = c.put("/league/schedule", headers=ht, json={
+            "user": "malin",
+            "week_start": "2026-12-07",
+            "bots": [{"id": "bot_leo", "daily_deltas": edit_deltas, "exam_score": 97}],
+        })
+        assert ed.status_code == 200
+        leo2 = next(b for b in ed.json()["data"]["daily_schedule"] if b["id"] == "bot_leo")
+        assert leo2["daily_deltas"][:4] == leo_past
+        assert leo2["daily_deltas"][4:] == edit_deltas[4:]
+        assert leo2["exam_score"] == 97
+
+        # 3) 超出 520 模块分上限应被拒绝（422）
+        bad = c.put("/league/schedule", headers=ht, json={
+            "user": "malin",
+            "week_start": "2026-12-07",
+            "bots": [{"id": "bot_leo", "daily_deltas": [0, 0, 0, 0, 500, 100, 100]}],
+        })
+        assert bad.status_code == 422
+
+    # 4) 历史周封板后不可修改/冲刺
+    with freeze_clock(datetime(2026, 12, 14, 10, 0, tzinfo=CN_TZ)):
+        assert c.post("/league/schedule/sprint", headers=ht, json={
+            "user": "malin", "week_start": "2026-12-07",
+        }).status_code == 422
+        assert c.put("/league/schedule", headers=ht, json={
+            "user": "malin", "week_start": "2026-12-07",
+            "bots": [{"id": "bot_leo", "exam_score": 88}],
+        }).status_code == 422

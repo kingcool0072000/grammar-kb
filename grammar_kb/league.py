@@ -151,6 +151,100 @@ def _week_end_iso(week_start: str) -> str:
     return (date.fromisoformat(week_start) + timedelta(days=6)).isoformat()
 
 
+def _schedule_day_bounds(now_dt: datetime, week_start: str) -> tuple[int, int]:
+    """返回 (locked_days, today_idx)：
+    - locked_days: 0..7，下标 < locked_days 的日期已过，锁定不可修改
+    - today_idx: 当周 0..6，未来周 -1，历史周 7
+    """
+    cur_monday = monday_of(now_dt.date()).isoformat()
+    if week_start < cur_monday:
+        return 7, 7
+    if week_start > cur_monday:
+        return 0, -1
+    ws_d = date.fromisoformat(week_start)
+    today_idx = max(0, min(6, (now_dt.date() - ws_d).days))
+    return today_idx, today_idx
+
+
+def _daily_learning_reserve(hw: dict) -> tuple[int, bool]:
+    """计算每天为「每日学习内容（如微练习每日打卡）」预留的作业模块分值。
+    返回 (daily_reserve, has_daily_module)。
+    """
+    modules = (hw or {}).get("modules") or []
+    total_mods = int((hw or {}).get("total_modules") or len(modules) or 0)
+    has_daily = any("微练习" in str(m.get("name") or "") for m in modules)
+    if total_mods > 0:
+        per_mod = HOMEWORK_MODULES_MAX / total_mods
+        reserve = max(5, round(per_mod / 7))
+    else:
+        reserve = 12
+    return reserve, has_daily
+
+
+def _recompute_bot_plan(
+    old_plan: dict,
+    new_deltas: list[int],
+    locked_days: int,
+    daily_reserve: int,
+    all_clear_day_override: Optional[int] = None,
+    exam_score: Optional[int] = None,
+) -> dict:
+    """按新的 7 天增量重算 cum_hw、all_clear、daily_tags，已过日期标签保持原样。"""
+    plan = dict(old_plan)
+    deltas = [max(0, int(v)) for v in new_deltas[:7]]
+    while len(deltas) < 7:
+        deltas.append(0)
+    total_mod = sum(deltas)
+    all_clear = total_mod == HOMEWORK_MODULES_MAX
+
+    if not all_clear:
+        ac_day = -1
+    elif all_clear_day_override is not None and locked_days <= all_clear_day_override <= 6:
+        ac_day = int(all_clear_day_override)
+    elif old_plan.get("all_clear") and 0 <= int(old_plan.get("all_clear_day", -1)) < locked_days:
+        ac_day = int(old_plan["all_clear_day"])
+    else:
+        # 若末尾连续几天都只是每日学习留量（<= daily_reserve），则全清日落在前面的冲刺收口日
+        k = 6
+        while k > locked_days and 0 < deltas[k] <= daily_reserve:
+            k -= 1
+        if k < 6 and deltas[k] > daily_reserve:
+            ac_day = k
+        else:
+            nz = [i for i in range(locked_days, 7) if deltas[i] > 0]
+            ac_day = nz[-1] if nz else 6
+
+    old_tags = list(old_plan.get("daily_tags") or ["常规"] * 7)
+    cum_hw: list[int] = []
+    tags: list[str] = []
+    acc = 0
+    for d_i, dv in enumerate(deltas):
+        acc += dv
+        bonus_here = ALL_CLEAR_BONUS if (all_clear and ac_day >= 0 and d_i >= ac_day) else 0
+        cum_hw.append(acc + bonus_here)
+        if d_i < locked_days:
+            tags.append(old_tags[d_i] if d_i < len(old_tags) else "常规")
+        elif all_clear and d_i == ac_day:
+            tags.append("全清")
+        elif all_clear and ac_day >= 0 and d_i > ac_day and 0 < dv <= daily_reserve:
+            tags.append("每日")
+        elif dv >= 95:
+            tags.append("赶工")
+        elif dv <= 15:
+            tags.append("拖拉")
+        else:
+            tags.append("常规")
+
+    plan["daily_deltas"] = deltas
+    plan["cum_hw"] = cum_hw
+    plan["daily_tags"] = tags
+    plan["all_clear"] = all_clear
+    plan["all_clear_day"] = ac_day
+    if exam_score is not None:
+        plan["exam_score"] = max(0, min(100, int(exam_score)))
+    return plan
+
+
 def _day_progress_ratio(now_dt: datetime, week_start: str, pace: str) -> float:
     """按北京时间计算截至当前时刻，一周内「已过去的有效学习进度比例」(0.0~1.0)。
 
@@ -579,6 +673,163 @@ class LeagueStore:
             )
         return sched
 
+    def _save_schedule(self, user: str, week_start: str, sched: dict) -> None:
+        seed = int(sched.get("seed") or 0)
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO league_week_schedules"
+                " (week_start, user, seed, plan_json, created_at) VALUES (?, ?, ?, ?, ?)",
+                (week_start, user, seed, json.dumps(sched, ensure_ascii=False),
+                 now_cn().isoformat(timespec="seconds")),
+            )
+
+    def _week_daily_reserve(self, plan_store, user: str, week_start: str) -> tuple[int, bool]:
+        if plan_store is None:
+            return 12, False
+        try:
+            wv = plan_store.week_view(week_start, user)
+            hw = _equal_weight_homework_score(wv, overdue=0)
+            return _daily_learning_reserve(hw)
+        except Exception:
+            return 12, False
+
+    def update_schedule(
+        self,
+        plan_store,
+        user: str,
+        bots_patch: list[dict],
+        week_start: Optional[str] = None,
+    ) -> dict:
+        """教师手动修改 7 天预置推进表分数：已过日期锁定不可改，未过日期与周考分可调。"""
+        now_dt = now_cn()
+        ws = (week_start or monday_of(now_dt.date()).isoformat())[:10]
+        locked_days, _ = _schedule_day_bounds(now_dt, ws)
+        if locked_days >= 7:
+            raise ValueError("历史周已封板，不能修改预置分数")
+        if not isinstance(bots_patch, list) or not bots_patch:
+            raise ValueError("请提供要修改的同学数据")
+
+        cfg = self.get_settings()
+        sched = self.get_or_create_schedule(user, ws, cfg)
+        bot_plans = sched.get("bots") or {}
+        daily_reserve, _ = self._week_daily_reserve(plan_store, user, ws)
+
+        for item in bots_patch:
+            if not isinstance(item, dict):
+                continue
+            bid = str(item.get("id") or "")
+            if bid not in bot_plans:
+                continue
+            old_plan = bot_plans[bid]
+            old_deltas = list(old_plan.get("daily_deltas") or [0] * 7)
+            if "daily_deltas" in item and isinstance(item["daily_deltas"], list):
+                raw_deltas = item["daily_deltas"]
+                if len(raw_deltas) != 7:
+                    raise ValueError(f"{old_plan.get('name', bid)} 必须提供 7 天分值")
+                new_deltas = []
+                for i in range(7):
+                    if i < locked_days:
+                        # 已过日期严格保持原值，不可改动
+                        new_deltas.append(int(old_deltas[i]))
+                    else:
+                        try:
+                            val = int(round(float(raw_deltas[i])))
+                        except (TypeError, ValueError):
+                            raise ValueError(f"{old_plan.get('name', bid)} 第 {i + 1} 天分值无效")
+                        if val < 0:
+                            raise ValueError(f"{old_plan.get('name', bid)} 分值不能为负数")
+                        new_deltas.append(val)
+                if sum(new_deltas) > HOMEWORK_MODULES_MAX:
+                    raise ValueError(
+                        f"{old_plan.get('name', bid)} 7 天作业模块分合计 {sum(new_deltas)} 超过上限 {HOMEWORK_MODULES_MAX}"
+                    )
+            else:
+                new_deltas = old_deltas
+
+            ex_score = None
+            if "exam_score" in item and item["exam_score"] is not None:
+                try:
+                    ex_score = int(round(float(item["exam_score"])))
+                except (TypeError, ValueError):
+                    raise ValueError(f"{old_plan.get('name', bid)} 周考分数无效")
+                if not (0 <= ex_score <= 100):
+                    raise ValueError(f"{old_plan.get('name', bid)} 周考分数需在 0~100 之间")
+
+            bot_plans[bid] = _recompute_bot_plan(
+                old_plan,
+                new_deltas,
+                locked_days=locked_days,
+                daily_reserve=daily_reserve,
+                exam_score=ex_score,
+            )
+
+        sched["bots"] = bot_plans
+        self._save_schedule(user, ws, sched)
+        return sched
+
+    def sprint_schedule(
+        self,
+        plan_store,
+        user: str,
+        bot_ids: Optional[list[str]] = None,
+        week_start: Optional[str] = None,
+    ) -> dict:
+        """一键冲刺提前完成全部周作业：
+        - 日期已过（< locked_days）的分数保持不变；
+        - 今日（或未来周周一）冲刺完成全部剩余周作业并解锁全清满贯奖；
+        - 后续每一天自动为「每日学习内容（微练习等）」预留 daily_reserve 分，周日满 600 分。
+        """
+        now_dt = now_cn()
+        ws = (week_start or monday_of(now_dt.date()).isoformat())[:10]
+        locked_days, _ = _schedule_day_bounds(now_dt, ws)
+        if locked_days >= 7:
+            raise ValueError("历史周已封板，不能冲刺修改")
+
+        cfg = self.get_settings()
+        sched = self.get_or_create_schedule(user, ws, cfg)
+        bot_plans = sched.get("bots") or {}
+        daily_reserve, _ = self._week_daily_reserve(plan_store, user, ws)
+
+        targets = [str(b) for b in (bot_ids or []) if str(b) in bot_plans]
+        if not targets:
+            targets = [b["id"] for b in cfg["bots"] if b["id"] in bot_plans]
+
+        sprint_day = locked_days
+        future_days = 6 - sprint_day
+
+        for bid in targets:
+            old_plan = bot_plans[bid]
+            old_deltas = list(old_plan.get("daily_deltas") or [0] * 7)
+            past_deltas = [int(v) for v in old_deltas[:locked_days]]
+            past_sum = sum(past_deltas)
+            rem = max(0, HOMEWORK_MODULES_MAX - past_sum)
+
+            if future_days <= 0:
+                new_deltas = past_deltas + [rem]
+                ac_day = 6
+            elif rem >= daily_reserve * future_days:
+                fut = [daily_reserve] * future_days
+                sprint_delta = rem - daily_reserve * future_days
+                new_deltas = past_deltas + [sprint_delta] + fut
+                ac_day = sprint_day
+            else:
+                base, extra = divmod(rem, future_days)
+                fut = [base + (1 if j < extra else 0) for j in range(future_days)]
+                new_deltas = past_deltas + [0] + fut
+                ac_day = sprint_day
+
+            bot_plans[bid] = _recompute_bot_plan(
+                old_plan,
+                new_deltas,
+                locked_days=locked_days,
+                daily_reserve=daily_reserve,
+                all_clear_day_override=ac_day,
+            )
+
+        sched["bots"] = bot_plans
+        self._save_schedule(user, ws, sched)
+        return sched
+
     def _simulate_bot_week(
         self, bot: dict, week_start: str, now_dt: datetime,
         wv: dict, difficulty: str, bot_plan: Optional[dict] = None,
@@ -636,8 +887,6 @@ class LeagueStore:
                 full_preview or day_idx > ac_day or (day_idx == ac_day and intra >= 0.85)
             )
         )
-        if ac_unlocked:
-            module_points = HOMEWORK_MODULES_MAX
         all_clear_bonus = ALL_CLEAR_BONUS if ac_unlocked else 0
         hw_points = module_points + all_clear_bonus
 
@@ -882,6 +1131,9 @@ class LeagueStore:
         else:
             exam_win["submitted"] = False
 
+        locked_days, today_idx = _schedule_day_bounds(now_dt, ws)
+        daily_reserve, has_daily_mod = _daily_learning_reserve(hw)
+
         payload = {
             "enabled": bool(cfg.get("enabled", True)),
             "difficulty": cfg.get("difficulty", "standard"),
@@ -901,6 +1153,13 @@ class LeagueStore:
             "entries": entries,
             "feed": feed_out,
             "daily_schedule": [bot_plans[b["id"]] for b in cfg["bots"] if b["id"] in bot_plans],
+            "schedule_meta": {
+                "locked_days": locked_days,
+                "today_idx": today_idx,
+                "daily_reserve": daily_reserve,
+                "has_daily_module": has_daily_mod,
+                "total_modules": hw["total_modules"],
+            },
             "from_snapshot": False,
         }
 
