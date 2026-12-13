@@ -275,3 +275,62 @@ def test_league_schedule_edit_and_sprint_respects_past_and_daily(league_env):
             "user": "malin", "week_start": "2026-12-07",
             "bots": [{"id": "bot_leo", "exam_score": 88}],
         }).status_code == 422
+
+
+def test_cross_module_recycling_exam_to_micro_and_nf_lookup_to_recite(league_env):
+    """周考答错的 m<id> 语法/短语题回流微练习；Non-Fiction 同一生词查满 2 次自动入艾宾浩斯复习环。"""
+    c = _client(league_env)
+    hs = _login(c, "malin", "123456")
+    ht = _login(c, "teacher", "123456")
+
+    con = sqlite3.connect(league_env / "fce.db")
+    for i in range(6):
+        con.execute(
+            "INSERT INTO micro_question (category, topic, stem, options_json, answer, explain, status)"
+            " VALUES ('phrasal', ?, ?, ?, 'A', '解析', 'published')",
+            (f"tp{i}", f"Stem {i}", json.dumps(["A. one", "B. two", "C. three", "D. four"])),
+        )
+    con.commit()
+    con.close()
+
+    with freeze_clock(datetime(2026, 12, 5, 20, 0, tzinfo=CN_TZ)):
+        assert c.put("/league/settings", headers=ht, json={"exam_open_override": True}).status_code == 200
+        st = c.post("/league/exam/start", headers=hs, json={}).json()["data"]
+        # 故意把所有 m<id> 选择题选 B（标准答案为 A）
+        ans = {q["id"]: ("word0" if q["kind"] == "vocab_spell" else "B") for q in st["questions"]}
+        sub = c.post("/league/exam/submit", headers=hs, json={"answers": ans, "duration_sec": 300})
+        assert sub.status_code == 200
+        sd = sub.json()["data"]
+        assert sd["recycled_questions"] >= 1
+
+    # 次日拉取微练习 + 验证 today() 完成后直接返回 correct_n
+    with freeze_clock(datetime(2026, 12, 6, 9, 0, tzinfo=CN_TZ)):
+        td0 = c.get("/micro/today", headers=hs).json()["data"]
+        assert td0["done"] is False and td0["correct_n"] is None
+        qids = [q["id"] for q in td0["questions"]]
+        assert len(qids) == 3
+        sub_m = c.post("/micro/submit", headers=hs, json={
+            "answers": [{"id": qid, "choice": "A"} for qid in qids],
+        })
+        assert sub_m.status_code == 200
+        td1 = c.get("/micro/today", headers=hs).json()["data"]
+        assert td1["done"] is True and td1["correct_n"] is not None
+
+    # Non-Fiction 查词闭环：第 1 次不入复习环，第 2 次自动入艾宾浩斯，第 3 次不重复累加 wrong_count
+    ps = PlanStore(str(league_env / "fce.db"), exam_db_path=str(league_env / "exam.db"),
+                   grammar_db_path=str(league_env / "grammar.db"))
+    ps.put_week("2026-11-30", {"nonfiction_ids": ["nf-w1-01"]}, "", user="malin")
+
+    r1 = c.post("/nonfiction/articles/nf-w1-01/lookup", headers=hs, json={"word": "curious"}).json()["data"]
+    assert r1["lookup_count"] == 1 and r1["in_review"] is False
+    r2 = c.post("/nonfiction/articles/nf-w1-01/lookup", headers=hs, json={"word": "curious"}).json()["data"]
+    assert r2["lookup_count"] == 2 and r2["in_review"] is True
+    r3 = c.post("/nonfiction/articles/nf-w1-01/lookup", headers=hs, json={"word": "curious"}).json()["data"]
+    assert r3["lookup_count"] == 3 and r3["in_review"] is False
+
+    con2 = sqlite3.connect(league_env / "fce.db")
+    wc = con2.execute(
+        "SELECT wrong_count FROM recite_review WHERE user='malin' AND word='curious'"
+    ).fetchone()[0]
+    con2.close()
+    assert wc == 1

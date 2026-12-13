@@ -222,12 +222,14 @@ class MicroStore:
             row = self._daily_row(conn, user, day)
             answered_raw = loads_dict(row["answered_json"]) if row else {}
             qmap: dict[int, dict] = {}
+            ans_map: dict[int, str] = {}
             if qids:
                 marks = ",".join("?" * len(qids))
                 for r in conn.execute(
-                    f"SELECT id, category, topic, stem, options_json"
+                    f"SELECT id, category, topic, stem, options_json, answer"
                     f" FROM micro_question WHERE id IN ({marks})", qids,
                 ):
+                    ans_map[r["id"]] = r["answer"]
                     qmap[r["id"]] = {
                         "id": r["id"], "category": r["category"],
                         "topic": r["topic"], "stem": r["stem"],
@@ -240,11 +242,16 @@ class MicroStore:
             except (TypeError, ValueError):
                 continue
         done = bool(row["done"]) if row else False
+        correct_n = (
+            sum(1 for qid, ch in answered.items() if ans_map.get(qid) == _norm_choice(ch))
+            if done else None
+        )
         return {
             "date": day,
             "questions": [qmap[q] for q in qids if q in qmap],
             "answered": answered,
             "done": done,
+            "correct_n": correct_n,
             **self._checkin_flags(day, today_iso, done, bool(row)),
         }
 
@@ -308,6 +315,63 @@ class MicroStore:
                           and (cat == "wrong" or q in recent_wrong))
         except (sqlite3.Error, ValueError):
             return []
+
+    def record_external_wrong(
+        self,
+        user: str,
+        items: list[tuple[int, str]] | list[int],
+        day: Optional[str] = None,
+    ) -> int:
+        """将外部测验（如线上周末周考）中答错的 micro_question 写入 micro_log 回炉队列，
+        使次日微练习优先级①自动追击复现。同日同题已记过错的不重复写入。
+        """
+        user = (user or "").strip()[:32]
+        if not user or not items:
+            return 0
+        day_iso = (day or today_cn().isoformat())[:10]
+        pairs: list[tuple[int, str]] = []
+        seen: set[int] = set()
+        for it in items:
+            try:
+                if isinstance(it, (tuple, list)) and len(it) >= 2:
+                    qid, raw_ch = int(it[0]), _norm_choice(it[1]) or "X"
+                else:
+                    qid, raw_ch = int(it), "X"  # type: ignore[arg-type]
+            except (TypeError, ValueError):
+                continue
+            if qid > 0 and qid not in seen:
+                seen.add(qid)
+                pairs.append((qid, raw_ch))
+        if not pairs:
+            return 0
+
+        inserted = 0
+        with self._connect() as conn:
+            marks = ",".join("?" * len(pairs))
+            valid_qids = {
+                r[0] for r in conn.execute(
+                    f"SELECT id FROM micro_question WHERE id IN ({marks}) AND status = 'published'",
+                    [q for q, _ in pairs],
+                ).fetchall()
+            }
+            already_wrong_today = {
+                r[0] for r in conn.execute(
+                    "SELECT qid FROM micro_log WHERE user = ? AND date = ? AND is_correct = 0",
+                    (user, day_iso),
+                ).fetchall()
+            }
+            to_insert = [
+                (user, qid, day_iso, ch, 0)
+                for qid, ch in pairs
+                if qid in valid_qids and qid not in already_wrong_today
+            ]
+            if to_insert:
+                conn.executemany(
+                    "INSERT INTO micro_log (user, qid, date, choice, is_correct) VALUES (?,?,?,?,?)",
+                    to_insert,
+                )
+                inserted = len(to_insert)
+        return inserted
 
     def _pick_daily(self, user: str, day: str) -> list[int]:
         """抽题（见模块 docstring 优先级）。返回 qid 有序列表（≤3）。"""

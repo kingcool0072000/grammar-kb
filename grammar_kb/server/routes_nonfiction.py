@@ -49,20 +49,46 @@ def register_nonfiction(app, ctx):
 
     @app.post("/nonfiction/articles/{article_id}/lookup")
     def nf_record_lookup(article_id: str, payload: dict, request: "fastapi.Request"):
-        """静默记录学生在 Non-Fiction 中划词/双击查过的词。"""
+        """静默记录学生在 Non-Fiction 中划词/双击查过的词；累计查 ≥2 次或显式指定时自动送入艾宾浩斯复习环。"""
         user = _request_user(request)
         if not isinstance(payload, dict):
             raise HTTPException(status_code=422, detail="参数格式错误")
         try:
-            return _ok(nf.record_lookup(
+            res = nf.record_lookup(
                 user, article_id,
                 word=str(payload.get("word") or ""),
                 role=request.state.role,
-            ))
+            )
         except PermissionError as e:
             raise HTTPException(status_code=403, detail=str(e))
         except ValueError as e:
             raise HTTPException(status_code=422, detail=str(e))
+
+        force_add = bool(payload.get("add_to_review"))
+        cnt = int(res.get("lookup_count") or 0)
+        in_review = False
+        # 仅在首次达到 2 次阈值（cnt == 2）或显式点击加入时触发一次 enter_review，避免后续每次点击重复累加 wrong_count
+        if request.state.role != "teacher" and (force_add or cnt == 2):
+            w = res["word"]
+            levels = {}
+            try:
+                import sqlite3 as _sq
+                from .. import dbreg as _dbreg
+                with _sq.connect(_dbreg.grammar_db_path()) as gconn:
+                    row = gconn.execute(
+                        "SELECT level FROM vocab_word WHERE lower(word) = ?", (w,)
+                    ).fetchone()
+                    if row is not None:
+                        levels[w] = int(row[0])
+            except Exception:
+                pass
+            try:
+                added = ctx.recite.enter_review(user, [w], levels=levels)
+                in_review = added > 0
+            except Exception:
+                in_review = False
+        res["in_review"] = in_review
+        return _ok(res)
 
     @app.get("/nonfiction-admin/lookups")
     def nf_admin_lookups(request: "fastapi.Request", user: str = "malin"):

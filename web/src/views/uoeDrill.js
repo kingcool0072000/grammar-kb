@@ -219,5 +219,10 @@ export async function mountUoeDrill(el, { role = 'student', defaultCategory = 'a
     })
   }
 
-  await loadList()
+  const deepId = new URLSearchParams((location.hash.split('?')[1] || '')).get('id')
+  if (deepId) {
+    await openSet(deepId)
+  } else {
+    await loadList()
+  }
 }

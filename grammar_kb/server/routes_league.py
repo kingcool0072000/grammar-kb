@@ -62,6 +62,7 @@ def register_league(app, ctx):
                 duration_sec=int(payload.get("duration_sec") or 0),
                 week_start=payload.get("week_start"),
                 recite_store=recite,
+                micro_store=ctx.micro,
             )
             res["board"] = league.board(plan, recite, user, week_start=res["week_start"])
             return _ok(res)

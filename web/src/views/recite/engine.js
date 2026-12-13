@@ -39,22 +39,47 @@ function maskWord(word) {
   return [...w].map((c, i) => (pick.has(i) ? '_' : c)).join('')
 }
 
-/**
- * 生成一道题。
- * - 'zh2en'  中译英（看中文释义，拼出单词）
- * - 'en2zh'  英译中（认词）
- * - 'cloze'  拼写挖空（缺字母补全）
- */
-function makeQuestion(e) {
-  const answer = e.display || e.word
-  const roll = Math.random()
-  if (roll < 0.5) return { type: 'zh2en', entry: e, answer, meaning: entryMeaning(e) }
-  if (roll < 0.75) return { type: 'en2zh', entry: e, answer: '', meaning: entryMeaning(e) }
-  return { type: 'cloze', entry: e, answer, masked: maskWord(answer), meaning: entryMeaning(e) }
+export function spellHintFor(word) {
+  const w = String(word || '').trim()
+  if (!w) return ''
+  const lettersOnly = w.replace(/[^A-Za-z]/g, '')
+  const head = w[0]
+  const rest = [...w.slice(1)].map((ch) => (/[A-Za-z]/.test(ch) ? '_' : ch)).join(' ')
+  return `${head}${rest ? ' ' + rest : ''}（共 ${lettersOnly.length || w.length} 字母）`
 }
 
-function buildQuiz(pool, size) {
-  return shuffle(pool).slice(0, size).map((e) => makeQuestion(e))
+/**
+ * 生成一道题。
+ * - 'spell' 顽固词真拼写门禁（艾宾浩斯复习环 mode==='conquer' 下：历史错 ≥2 次、重现题必考，其余 45% 抽考键盘拼写）
+ * - 'zh2en' 中译英（看中文释义，翻面自评）
+ * - 'en2zh' 英译中（认词）
+ * - 'cloze' 拼写挖空（缺字母补全）
+ */
+export function makeQuestion(e, { mode = 'flip', isRetry = false } = {}) {
+  const answer = e.display || e.word
+  const meaning = entryMeaning(e)
+  const canSpell = /^[A-Za-z][A-Za-z' -]*$/.test(String(answer || '').trim()) && meaning !== '—'
+  if (
+    mode === 'conquer'
+    && canSpell
+    && (isRetry || Number(e.wrong_count || 0) >= 2 || Number(e.stage || 0) >= 2 || Math.random() < 0.45)
+  ) {
+    return {
+      type: 'spell',
+      entry: e,
+      answer,
+      meaning,
+      spellHint: spellHintFor(answer),
+    }
+  }
+  const roll = Math.random()
+  if (roll < 0.5) return { type: 'zh2en', entry: e, answer, meaning }
+  if (roll < 0.75) return { type: 'en2zh', entry: e, answer: '', meaning }
+  return { type: 'cloze', entry: e, answer, masked: maskWord(answer), meaning }
+}
+
+function buildQuiz(pool, size, mode = 'flip') {
+  return shuffle(pool).slice(0, size).map((e) => makeQuestion(e, { mode }))
 }
 
 // ---- 判定 ----------------------------------------------------------------- //
@@ -126,7 +151,7 @@ export function startSession(rootEl, { pool, size, mode, scope = '', onFinish })
   sessionActive = true
   const releaseSession = () => { sessionActive = false }
   // 播放队列：初始题 + 错词重现（答错后间隔 3 题再插一次）
-  let queue = buildQuiz(pool, size)
+  let queue = buildQuiz(pool, size, mode)
   let done = 0
   const wrongEntries = []
   const details = [] // 逐词对错明细（首答），随组上报云端逐词进度
@@ -142,7 +167,7 @@ export function startSession(rootEl, { pool, size, mode, scope = '', onFinish })
 
   function requeue(entry) {
     const at = Math.min(idx + 4, queue.length) // 间隔 3 题重现
-    queue.splice(at, 0, makeQuestion(entry))
+    queue.splice(at, 0, makeQuestion(entry, { mode, isRetry: true }))
   }
 
   async function finish() {

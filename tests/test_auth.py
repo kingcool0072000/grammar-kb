@@ -119,11 +119,46 @@ def test_bad_token_401(client):
     assert client.get("/stats", headers=h).status_code == 401
 
 
-def test_mxy_default_user_seeded(tmp_path):
+def test_mxy_default_user_seeded(tmp_path, monkeypatch):
     """mxy/mxy123 学生账号随默认播种（2026-09-13 预置）。"""
-    import os
-    os.environ["GRAMMAR_KB_USERS"] = str(tmp_path / "users.json")
+    monkeypatch.setenv("GRAMMAR_KB_USERS", str(tmp_path / "users.json"))
     from grammar_kb.auth import UserStore
     s = UserStore()
     assert s.verify("mxy", "mxy123") == "student"
     assert s.verify("mxy", "wrong") is None
+
+
+def test_auth_respects_data_dir_and_refuses_corrupt_overwrite(tmp_path, monkeypatch):
+    """未设 GRAMMAR_KB_USERS 时跟随 GRAMMAR_KB_DATA_DIR；已有文件损坏时绝不覆盖重置默认弱口令。"""
+    monkeypatch.delenv("GRAMMAR_KB_USERS", raising=False)
+    monkeypatch.delenv("GRAMMAR_KB_AUTH_SECRET", raising=False)
+    monkeypatch.setenv("GRAMMAR_KB_DATA_DIR", str(tmp_path))
+
+    s = UserStore()
+    assert s.verify("teacher", "123456") == "teacher"
+    assert (tmp_path / "users.json").exists()
+
+    # 模拟 users.json 损坏：必须抛 RuntimeError 且保留原损坏文件内容不被覆盖
+    bad_content = "{corrupt-json"
+    (tmp_path / "users.json").write_text(bad_content, encoding="utf-8")
+    s2 = UserStore()
+    with pytest.raises(RuntimeError, match="拒绝重置默认密码"):
+        s2.verify("teacher", "123456")
+    assert (tmp_path / "users.json").read_text(encoding="utf-8") == bad_content
+
+
+def test_login_rate_limiter_blocks_brute_force(client, monkeypatch):
+    """连续输错密码达到阈值后返回 429，成功登录或重置后恢复。"""
+    from grammar_kb.auth import reset_login_limiter
+    reset_login_limiter()
+    monkeypatch.setenv("GRAMMAR_KB_LOGIN_MAX_FAILS", "3")
+    try:
+        for _ in range(3):
+            r = client.post("/auth/login", json={"user": "malin", "password": "wrong"})
+            assert r.status_code == 401
+        r_blocked = client.post("/auth/login", json={"user": "malin", "password": "123456"})
+        assert r_blocked.status_code == 429
+        # 其他账号不受连带封禁
+        assert client.post("/auth/login", json={"user": "teacher", "password": "123456"}).status_code == 200
+    finally:
+        reset_login_limiter()

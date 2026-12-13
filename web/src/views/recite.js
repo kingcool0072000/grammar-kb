@@ -260,11 +260,13 @@ export async function mountRecite(el, { vocabPromise, role }) {
       || { word, pos: [], meanings: [], gloss: '', level: -1, example: {}, extra: {} }
     const gloss = e.gloss || ''
     const meanings = (e.meanings && e.meanings.length) ? e.meanings : []
+    const prog = wordProgress.get(word) || wordProgress.get(String(word || '').toLowerCase())
     return {
       ...e,
       gloss,
       meanings,
       display: '',
+      wrong_count: Number((prog && prog.wrong) || e.wrong_count || 0),
       examples: e.example && e.example.en ? [e.example] : (e.examples || []),
     }
   }

@@ -276,3 +276,54 @@ def test_plan_editor_video_pool_and_one_per_day(video_env):
     todo = c.get("/plan/week-todo?user=malin", headers=t).json()["data"]
     assert todo["goals"]["videos"] == four
     assert date.fromisoformat(friday).weekday() == 4
+
+
+def test_audio_offload_to_disk_and_legacy_migration(assigned_env):
+    """新录音自动落盘（库内 audio_b64 为空）；存量 audio_b64 可通过迁移脚本无损落盘并回放。"""
+    import sqlite3
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from migrate_audio_to_disk import migrate_db_audio_to_disk
+
+    c = _client(assigned_env)
+    video_env = assigned_env
+    t, s = _login(c, "teacher"), _login(c, "malin")
+    vid = c.get("/video-study?include_disabled=1", headers=t).json()["data"][0]["vid"]
+    import base64
+    b64 = base64.b64encode(b"\x1a\x45\xdf\xa3" + b"0" * 1024).decode()
+
+    r = c.post("/video-study/retells", headers=s, json={
+        "vid": vid, "audio_b64": b64, "mime": "audio/mp4", "duration_sec": 12,
+    })
+    assert r.status_code == 200
+    rid = r.json()["data"]["id"]
+
+    fce_db = video_env / "fce.db"
+    con = sqlite3.connect(fce_db)
+    ab, ap = con.execute("SELECT audio_b64, audio_path FROM video_retell WHERE id = ?", (rid,)).fetchone()
+    assert ab == ""
+    assert ap.startswith("audio/submissions/video_retell/")
+    assert (video_env / ap).is_file()
+
+    # 模拟一条历史存量 base64 行，测试迁移脚本与回放兼容
+    con.execute(
+        "INSERT INTO video_retell (user, vid, audio_b64, audio_path, mime, duration_sec, status, created_at)"
+        " VALUES ('malin', ?, ?, '', 'audio/mp4', 8, 'pending', '2026-10-01T00:00:00Z')",
+        (vid, b64),
+    )
+    legacy_id = con.execute("SELECT last_insert_rowid()").fetchone()[0]
+    con.commit()
+    con.close()
+
+    # 迁移前也能正常回放
+    assert c.get(f"/video-study/retells/{legacy_id}/audio", headers=t).status_code == 200
+
+    res = migrate_db_audio_to_disk(str(fce_db), vacuum=True)
+    assert res["migrated"]["video_retell"] == 1
+    con2 = sqlite3.connect(fce_db)
+    ab2, ap2 = con2.execute("SELECT audio_b64, audio_path FROM video_retell WHERE id = ?", (legacy_id,)).fetchone()
+    con2.close()
+    assert ab2 == "" and ap2.startswith("audio/submissions/video_retell/")
+    assert c.get(f"/video-study/retells/{legacy_id}/audio", headers=t).status_code == 200

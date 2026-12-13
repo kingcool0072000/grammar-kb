@@ -363,7 +363,11 @@ class NonFictionStore:
                 " VALUES (?, ?, ?, ?)",
                 (user, article_id, w, now),
             )
-        return {"article_id": article_id, "word": w, "created_at": now}
+            cnt = conn.execute(
+                "SELECT COUNT(*) FROM nonfiction_lookups WHERE user = ? AND word = ?",
+                (user, w),
+            ).fetchone()[0]
+        return {"article_id": article_id, "word": w, "created_at": now, "lookup_count": int(cnt)}
 
     def lookup_analytics(self, user: str, grammar_db_path: Optional[str] = None) -> dict:
         """按文章汇总阅读认真度（时长/正确率/查词数/查词列表）+ 跨文章生词频次榜。"""

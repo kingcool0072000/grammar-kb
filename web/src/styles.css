@@ -4600,3 +4600,47 @@ button.tt-task {
 .pe-budget-bar { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
 .pe-budget-bar i { display: block; height: 100%; border-radius: 999px; background: #16a34a; transition: width .2s; }
 .pe-budget-row.over .pe-budget-bar i { background: #d97706; }
+
+/* 顽固词键盘真拼写门禁 */
+.rc-spell-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brand-ink, #0e7490);
+}
+.rc-spell-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 380px;
+  margin: 14px auto 0;
+}
+.rc-spell-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--line, #cbd5e1);
+  background: var(--bg, #fff);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.rc-spell-input:focus {
+  border-color: #0e7490;
+  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+}
+.rc-spell-actions { width: 100%; flex-wrap: wrap; }
+.rc-word.rc-spell-ok { color: #15803d; }
+.rc-word.rc-spell-bad { color: #b42318; }
+.rc-spell-diff {
+  margin: 8px 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft, #475569);
+}

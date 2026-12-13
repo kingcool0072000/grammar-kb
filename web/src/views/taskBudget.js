@@ -53,25 +53,81 @@ export function estimateItemMinutes(item) {
   }
 }
 
+/** 从任务项提取专项 ID（优先显式字段，其次 key 前缀如 nf:xxx / ml:xxx / uoe:xxx）。 */
+function extractSpecialId(item, field, prefix) {
+  const explicit = item && item[field]
+  if (explicit != null && String(explicit).trim()) return String(explicit).trim()
+  const key = String((item && item.key) || '')
+  if (prefix && key.startsWith(prefix)) {
+    const rest = key.slice(prefix.length).trim()
+    if (rest) return rest
+  }
+  return ''
+}
+
 /** 任务项对应的学生端跳转 hash（boost 走独立回调，不靠 hash）。 */
 export function itemHref(item) {
   if (!item || typeof item !== 'object') return ''
   const ty = String(item.type || '')
-  if (ty === 'micro') return '#/micro'
+  if (ty === 'micro' || ty === 'micro_drill') return '#/micro'
   if (ty === 'vocab' || ty === 'vocab_review' || ty === 'wrong_words' || ty === 'paper') return '#/recite'
   if (ty === 'lecture' || ty === 'hw_paper') return '#/topics'
-  if (ty === 'nonfiction') return '#/nonfiction'
-  if (ty === 'micro_listen') return '#/microListen'
-  if (ty === 'uoe_drill') return '#/uoeDrill'
+  if (ty === 'nonfiction') {
+    const aid = extractSpecialId(item, 'article_id', 'nf:')
+    return aid ? `#/nonfiction?id=${encodeURIComponent(aid)}` : '#/nonfiction'
+  }
+  if (ty === 'micro_listen') {
+    const cid = extractSpecialId(item, 'clip_id', 'ml:')
+    return cid ? `#/microListen?id=${encodeURIComponent(cid)}` : '#/microListen'
+  }
+  if (ty === 'uoe_drill') {
+    const sid = extractSpecialId(item, 'set_id', 'uoe:')
+    return sid ? `#/uoeDrill?id=${encodeURIComponent(sid)}` : '#/uoeDrill'
+  }
   if (ty === 'fce') return '#/fcePapers'
   if (ty === 'reading') return '#/library'
   if (ty === 'video') {
-    return item.video_id ? `#/videoStudy?vid=${encodeURIComponent(item.video_id)}` : '#/videoStudy'
+    const vid = extractSpecialId(item, 'video_id', 'video:')
+    return vid ? `#/videoStudy?vid=${encodeURIComponent(vid)}` : '#/videoStudy'
   }
   if (ty === 'nce2') {
-    return item.lesson_id != null ? `#/nce2?lid=${encodeURIComponent(item.lesson_id)}` : '#/nce2'
+    const lid = item.lesson_id != null ? String(item.lesson_id) : extractSpecialId(item, 'lesson_id', 'nce2:')
+    return lid ? `#/nce2?lid=${encodeURIComponent(lid)}` : '#/nce2'
   }
   return ''
+}
+
+const STRUCTURED_POOL_TYPES = new Set([
+  'micro_listen', 'nce2', 'uoe_drill', 'nonfiction', 'video', 'fce', 'hw_paper', 'lecture', 'paper',
+])
+
+/**
+ * 工作日防堆积推进项：当周池（week_pool）仍有结构化专项未完成时，
+ * 为「今日闭环」推荐 1 个耗时最短的待办项（若今日已做完至少 1 个结构化周池项，则视为今日推进已达成）。
+ */
+export function pickWeekdayPoolStep(weekPool = [], dateIso = '', todayDoneTasks = []) {
+  if (!Array.isArray(weekPool) || !weekPool.length || isWeekendIso(dateIso)) return null
+  const structured = weekPool.filter((t) => t && STRUCTURED_POOL_TYPES.has(String(t.type || '')))
+  if (!structured.length) return null
+
+  const doneToday = Array.isArray(todayDoneTasks)
+    && todayDoneTasks.some((t) => t && t.done && STRUCTURED_POOL_TYPES.has(String(t.type || '')))
+  const todos = structured.filter((t) => !t.done)
+  if (!todos.length) {
+    return { allCleared: true, done: true, countLeft: 0, item: null }
+  }
+  todos.sort((a, b) => estimateItemMinutes(a) - estimateItemMinutes(b))
+  const pick = todos[0]
+  return {
+    allCleared: false,
+    done: Boolean(doneToday),
+    countLeft: todos.length,
+    item: {
+      ...pick,
+      minutes: estimateItemMinutes(pick),
+      href: itemHref(pick),
+    },
+  }
 }
 
 /**

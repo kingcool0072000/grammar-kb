@@ -416,12 +416,102 @@ function reportsSectionHtml(reports, activeIdx = 0) {
   </section>`
 }
 
+function modulesSectionHtml(mods) {
+  if (!mods || typeof mods !== 'object') return ''
+  const mc = mods.micro || {}
+  const sp = mods.speaking || {}
+  const fd = mods.fce_drills || {}
+  const lg = mods.league_exams || {}
+
+  const hasAny = (mc.done_days || mc.total_answered || sp.nce2_count || sp.video_count
+    || sp.pattern_count || fd.nonfiction_done || fd.micro_listen_done || fd.uoe_done || lg.count)
+  if (!hasAny) return ''
+
+  const nfPct = fd.nonfiction_total ? Math.round(fd.nonfiction_correct / fd.nonfiction_total * 100) : null
+  const mlPct = fd.micro_listen_total ? Math.round(fd.micro_listen_correct / fd.micro_listen_total * 100) : null
+  const uoePct = fd.uoe_total ? Math.round(fd.uoe_correct / fd.uoe_total * 100) : null
+
+  const lookups = Array.isArray(fd.top_lookups) && fd.top_lookups.length
+    ? `<div style="margin-top:12px">
+        <p class="sub" style="margin-bottom:6px">Non-Fiction 阅读高频查词：</p>
+        <div class="chips">${fd.top_lookups.map((w) =>
+          `<span class="chip">${esc(fmt(w.word))}<b>×${esc(fmt(w.count))}</b></span>`
+        ).join('')}</div>
+      </div>`
+    : ''
+
+  const lgRows = Array.isArray(lg.items) && lg.items.length
+    ? `<div style="margin-top:14px">
+        <p class="sub" style="margin-bottom:6px">线上周排位考明细（月均 <b>${esc(fmt(lg.avg_score))}</b> 分）：</p>
+        <table>
+          <thead><tr><th>周次</th><th>得分</th><th>答对/总题</th><th>用时</th></tr></thead>
+          <tbody>
+            ${lg.items.map((it) => {
+              const cls = it.score >= 75 ? 'score' : (it.score >= 60 ? 'score warn' : 'score bad')
+              const m = Math.floor((it.duration_sec || 0) / 60)
+              const s = String((it.duration_sec || 0) % 60).padStart(2, '0')
+              return `<tr>
+                <td>${esc(fmt(it.week_start))}</td>
+                <td><span class="${cls}">${esc(fmt(it.score))}</span></td>
+                <td>${esc(fmt(it.correct_n))}/${esc(fmt(it.total_n))}</td>
+                <td>${m}′${s}″</td>
+              </tr>`
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`
+    : ''
+
+  return `<section>
+    <h2>专项闭环与听说输出（实时聚合）</h2>
+    <p class="sub">覆盖微练习、NCE2 跟读、复述、Non-Fiction、听力微精听、语用微操与线上周排位考。</p>
+    <table>
+      <thead><tr><th>模块</th><th>本月完成量</th><th>质量 / 得分</th><th>细分诊断</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>每日微练习</b></td>
+          <td>打卡 <b>${esc(fmt(mc.done_days))}</b> 天（${esc(fmt(mc.total_answered))} 题）</td>
+          <td>综合正确率 <b>${esc(fmt(mc.accuracy_pct))}%</b></td>
+          <td class="lecs">${mc.wrong_review_total ? `历史错题回炉 ${mc.wrong_review_correct}/${mc.wrong_review_total}（${mc.wrong_review_pct}%）` : '暂无错题回炉记录'}</td>
+        </tr>
+        <tr>
+          <td><b>NCE2 听力跟读</b></td>
+          <td>提交 <b>${esc(fmt(sp.nce2_count))}</b> 课（已批 ${esc(fmt(sp.nce2_graded))}）</td>
+          <td>批改均分 <b>${sp.nce2_graded ? `${esc(fmt(sp.nce2_avg))}/10` : '—'}</b></td>
+          <td class="lecs">句型复述 ${esc(fmt(sp.pattern_count))} 条${sp.pattern_count ? `（均分 ${esc(fmt(sp.pattern_avg))}）` : ''} · 视频复述 ${esc(fmt(sp.video_count))} 条${sp.video_count ? `（均分 ${esc(fmt(sp.video_avg))}）` : ''}</td>
+        </tr>
+        <tr>
+          <td><b>Non-Fiction 精读</b></td>
+          <td>完成 <b>${esc(fmt(fd.nonfiction_done))}</b> 篇</td>
+          <td>${nfPct != null ? `理解题 <b>${fd.nonfiction_correct}/${fd.nonfiction_total}（${nfPct}%）</b>` : '—'}</td>
+          <td class="lecs">${fd.top_lookups?.length ? `查词覆盖 ${fd.top_lookups.length} 个高频词` : '暂无查词记录'}</td>
+        </tr>
+        <tr>
+          <td><b>FCE 听力微精听</b></td>
+          <td>完成 <b>${esc(fmt(fd.micro_listen_done))}</b> 段</td>
+          <td>${mlPct != null ? `正确 <b>${fd.micro_listen_correct}/${fd.micro_listen_total}（${mlPct}%）</b>` : '—'}</td>
+          <td class="lecs">短切片盲听 + 拆坑二听闭环</td>
+        </tr>
+        <tr>
+          <td><b>FCE 语用微操</b></td>
+          <td>完成 <b>${esc(fmt(fd.uoe_done))}</b> 组</td>
+          <td>${uoePct != null ? `正确 <b>${fd.uoe_correct}/${fd.uoe_total}（${uoePct}%）</b>` : '—'}</td>
+          <td class="lecs">固定搭配 / 词形变形专项</td>
+        </tr>
+      </tbody>
+    </table>
+    ${lookups}
+    ${lgRows}
+  </section>`
+}
+
 function reportBody(d, reports = [], activeRepIdx = 0) {
   const data = d && typeof d === 'object' ? d : {}
   return [
     reportsSectionHtml(reports, activeRepIdx),
     flagsHtml(data.flags),
     `<div class="cards">${cardsHtml(data.cards)}</div>`,
+    modulesSectionHtml(data.modules),
     `<section>
       <h2>本月成绩</h2>
       <p class="sub">得分标色：≥75 达标 / 70–74 临界 / &lt;70 需关注。</p>

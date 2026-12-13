@@ -174,7 +174,13 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
         feature: 'nonfiction',
         onLookup: (word) => {
           if (role !== 'teacher' && word) {
-            api.nonfictionRecordLookup(a.id, word).catch(() => {})
+            api.nonfictionRecordLookup(a.id, word)
+              .then((res) => {
+                if (res && res.in_review && Number(res.lookup_count) === 2) {
+                  toast(`已将高频查词「${word}」自动加入生词复习本`)
+                }
+              })
+              .catch(() => {})
           }
         },
       })
@@ -203,5 +209,10 @@ export async function mountNonfiction(el, { role = 'student' } = {}) {
     })
   }
 
-  await loadList()
+  const deepId = new URLSearchParams((location.hash.split('?')[1] || '')).get('id')
+  if (deepId) {
+    await openArticle(deepId)
+  } else {
+    await loadList()
+  }
 }

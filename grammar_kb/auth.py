@@ -18,8 +18,11 @@ import hmac
 import json
 import os
 import secrets
+import threading
 import time
 from pathlib import Path
+
+from . import dbreg
 
 DEFAULT_USERS = {
     "malin": ("123456", "student"),
@@ -27,18 +30,13 @@ DEFAULT_USERS = {
     "teacher": ("123456", "teacher"),
 }
 TOKEN_TTL = 30 * 24 * 3600  # 30 天
-
-_DATA_DIRS = (
-    Path(__file__).resolve().parent.parent / "data",
-    Path(__file__).resolve().parent / "data",
-)
+LOGIN_WINDOW_SEC = 300.0
+DEFAULT_LOGIN_MAX_FAILS = 10
 
 
 def _default_dir() -> Path:
-    for d in _DATA_DIRS:
-        if d.exists():
-            return d
-    return _DATA_DIRS[0]
+    """统一跟随 dbreg.data_dir()（支持 $GRAMMAR_KB_DATA_DIR 整目录隔离）。"""
+    return Path(dbreg.data_dir())
 
 
 def _pbkdf2(password: str, salt: str) -> str:
@@ -58,10 +56,14 @@ class UserStore:
             return self._users
         if self.path.exists():
             try:
-                self._users = json.loads(self.path.read_text(encoding="utf-8"))
-                return self._users
-            except Exception:
-                pass  # 损坏则重建（重播种默认账号）
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+            except Exception as exc:
+                # 严禁在已有 users.json 读取/解析失败时静默覆盖重置为默认弱密码！
+                raise RuntimeError(f"账号文件损坏或无法解析，拒绝重置默认密码: {self.path}") from exc
+            if not isinstance(data, dict):
+                raise RuntimeError(f"账号文件格式非法（需为 JSON 对象）: {self.path}")
+            self._users = data
+            return self._users
         users = {}
         for name, (pwd, role) in DEFAULT_USERS.items():
             salt = secrets.token_hex(8)
@@ -153,6 +155,67 @@ def _load_secret() -> bytes:
 def _reset_secret_cache() -> None:
     """测试/换钥钩子：清空秘钥缓存，下次 _load_secret 重新读盘/生成。"""
     _secret_cache.clear()
+
+
+class LoginRateLimiter:
+    """基于内存滑动窗口的登录失败防爆破限流器（按 IP+用户名 计数）。"""
+
+    def __init__(self, window_sec: float = LOGIN_WINDOW_SEC, max_fails: int = DEFAULT_LOGIN_MAX_FAILS):
+        self.window_sec = window_sec
+        self.max_fails = max_fails
+        self._fails: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
+    def _limit(self) -> int:
+        raw = os.environ.get("GRAMMAR_KB_LOGIN_MAX_FAILS")
+        if raw is not None:
+            try:
+                return max(1, int(raw))
+            except ValueError:
+                pass
+        return self.max_fails
+
+    def check_allowed(self, key: str) -> bool:
+        now = time.monotonic()
+        cutoff = now - self.window_sec
+        limit = self._limit()
+        with self._lock:
+            ts_list = [t for t in self._fails.get(key, []) if t > cutoff]
+            if ts_list:
+                self._fails[key] = ts_list
+            else:
+                self._fails.pop(key, None)
+            return len(ts_list) < limit
+
+    def record_failure(self, key: str) -> None:
+        now = time.monotonic()
+        cutoff = now - self.window_sec
+        with self._lock:
+            if len(self._fails) > 2048:
+                for k in list(self._fails):
+                    kept = [t for t in self._fails[k] if t > cutoff]
+                    if kept:
+                        self._fails[k] = kept
+                    else:
+                        self._fails.pop(k, None)
+            ts_list = [t for t in self._fails.get(key, []) if t > cutoff]
+            ts_list.append(now)
+            self._fails[key] = ts_list
+
+    def clear(self, key: str) -> None:
+        with self._lock:
+            self._fails.pop(key, None)
+
+    def reset_all(self) -> None:
+        with self._lock:
+            self._fails.clear()
+
+
+login_limiter = LoginRateLimiter()
+
+
+def reset_login_limiter() -> None:
+    login_limiter.reset_all()
 
 
 def make_token(user: str, role: str, ttl: int = TOKEN_TTL) -> str:

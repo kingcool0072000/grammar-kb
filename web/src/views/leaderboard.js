@@ -725,10 +725,23 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
 
     const subBtn = el.querySelector('#lg-exam-submit')
     if (subBtn) {
-      const doSubmit = async () => {
+      const doSubmit = async (isTimeout = false) => {
+        const dur = Math.max(1, Math.round((Date.now() - examStartedAt) / 1000))
+        if (!isTimeout) {
+          const unanswered = qs.filter((q) => !String(examAnswers[q.id] ?? '').trim()).length
+          const leftSec = Math.max(0, limitSec - dur)
+          if (unanswered > 0 && leftSec > 15) {
+            if (!confirm(`还有 ${unanswered} 道题未作答（剩余约 ${Math.ceil(leftSec / 60)} 分钟），确定现在交卷吗？`)) {
+              return
+            }
+          } else if (dur < 240 && leftSec > 180 && qs.length >= 10) {
+            if (!confirm(`目前仅用时 ${Math.floor(dur / 60)}分${dur % 60}秒（还剩约 ${Math.ceil(leftSec / 60)} 分钟），建议先检查一遍单词拼写与语法题。确定现在交卷吗？`)) {
+              return
+            }
+          }
+        }
         clearTimer()
         subBtn.disabled = true
-        const dur = Math.max(1, Math.round((Date.now() - examStartedAt) / 1000))
         try {
           const res = await api.leagueExamSubmit({
             weekStart: data.week_start,
@@ -751,14 +764,14 @@ export async function mountLeaderboard(el, { role = 'student' } = {}) {
           alert('交卷失败：' + e.message)
         }
       }
-      subBtn.addEventListener('click', doSubmit)
+      subBtn.addEventListener('click', () => doSubmit(false))
       const timerEl = el.querySelector('#lg-timer')
       examTimer = setInterval(() => {
         const left = Math.max(0, limitSec - Math.floor((Date.now() - examStartedAt) / 1000))
         if (timerEl) {
           timerEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`
         }
-        if (left <= 0) doSubmit()
+        if (left <= 0) doSubmit(true)
       }, 1000)
     }
   }

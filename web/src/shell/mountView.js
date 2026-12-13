@@ -1,35 +1,30 @@
 import { routeSegs } from './dom.js'
-import { mountCourses } from '../views/courses.js'
-import { mountRecite } from '../views/recite.js'
-import { mountTaxonomy } from '../views/taxonomy.js'
-import { mountExams } from '../views/exams.js'
-import { mountFcePapers } from '../views/fcePapers.js'
-import { mountFceListen } from '../views/fceListen.js'
 import { mountTimetable } from '../views/timetable.js'
-import { mountConquered } from '../views/conquered.js'
-import { mountLibraryShelf } from '../views/library/shelf.js'
-import { mountLibraryReader } from '../views/library/reader.js'
-import { mountLibrarySettings } from '../views/library/settings.js'
-import { mountGrading } from '../views/grading.js'
-import { mountPrep } from '../views/prep.js'
-import { mountPlan } from '../views/plan.js'
-import { mountStudents } from '../views/students.js'
-import { mountPaperAdmin } from '../views/paperAdmin.js'
-import { mountVocabLevel } from '../views/vocabLevel.js'
-import { mountConfig } from '../views/config.js'
-import { mountVocabExam } from '../views/vocabExam.js'
 
-/** 按路由挂视图。教师壳 / 学生壳共用这一处，页签各自维护。 */
+/**
+ * 按路由动态按需挂载视图（仅保留学生默认首页 timetable 静态首屏，其余按需懒加载，
+ * 彻底剥离 epubjs 与教师重型后台视图出首屏主包）。
+ */
 export function mountView(route, container, { role, state, ctx, pointsById }) {
-  if (route === 'grading') return mountGrading(container)
-  if (route === 'prep') return mountPrep(container, ctx)
-  if (route === 'plan') return mountPlan(container)
-  if (route === 'courses') {
-    return mountCourses(container, { lectures: state.lectures, openLecture: ctx.openLecture })
-  }
-  // 词汇表走 Promise（启动时后台预取，见 main.js bootstrap）：recite 页自行 await
-  if (route === 'recite') return mountRecite(container, { vocabPromise: state.vocabPromise, role })
   if (route === 'timetable') return mountTimetable(container)
+
+  if (route === 'grading') {
+    return import('../views/grading.js').then(({ mountGrading }) => mountGrading(container))
+  }
+  if (route === 'prep') {
+    return import('../views/prep.js').then(({ mountPrep }) => mountPrep(container, ctx))
+  }
+  if (route === 'plan') {
+    return import('../views/plan.js').then(({ mountPlan }) => mountPlan(container))
+  }
+  if (route === 'courses') {
+    return import('../views/courses.js').then(({ mountCourses }) =>
+      mountCourses(container, { lectures: state.lectures, openLecture: ctx.openLecture }))
+  }
+  if (route === 'recite') {
+    return import('../views/recite.js').then(({ mountRecite }) =>
+      mountRecite(container, { vocabPromise: state.vocabPromise, role }))
+  }
   if (route === 'leaderboard') {
     return import('../views/leaderboard.js').then(({ mountLeaderboard }) =>
       mountLeaderboard(container, { role }))
@@ -76,7 +71,10 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/feedback.js').then(({ mountFeedback }) =>
       mountFeedback(container, { role }))
   }
-  if (route === 'conquered') return mountConquered(container, { role })
+  if (route === 'conquered') {
+    return import('../views/conquered.js').then(({ mountConquered }) =>
+      mountConquered(container, { role }))
+  }
   if (route === 'topics') {
     return import('../views/topics.js').then(({ mountTopics }) =>
       mountTopics(container, { role }))
@@ -85,7 +83,6 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/topicsAdmin.js').then(({ mountTopicsAdmin }) =>
       mountTopicsAdmin(container))
   }
-  // 微练习：学生答题页（课程表入口卡进）+ 教师题库管理
   if (route === 'micro') {
     return import('../views/micro.js').then(({ mountMicro }) =>
       mountMicro(container, { role }))
@@ -94,22 +91,29 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/microAdmin.js').then(({ mountMicroAdmin }) =>
       mountMicroAdmin(container, { role }))
   }
-  // 微练习完成度（教师）：按学生汇总 + 逐天明细
   if (route === 'microProgress') {
     return import('../views/microProgress.js').then(({ mountMicroProgress }) =>
       mountMicroProgress(container))
   }
-  // 句型素材管理（教师）：清单 / 编辑 / 删除 / 新增
   if (route === 'microPatterns') {
     return import('../views/microPatterns.js').then(({ mountMicroPatterns }) =>
       mountMicroPatterns(container))
   }
-  if (route === 'config') return mountConfig(container)
-  if (route === 'taxonomy') {
-    return mountTaxonomy(container, { pointsById, openKp: ctx.openKp })
+  if (route === 'config') {
+    return import('../views/config.js').then(({ mountConfig }) => mountConfig(container))
   }
-  if (route === 'fcePapers') return mountFcePapers(container, { role })
-  if (route === 'fceListen') return mountFceListen(container)
+  if (route === 'taxonomy') {
+    return import('../views/taxonomy.js').then(({ mountTaxonomy }) =>
+      mountTaxonomy(container, { pointsById, openKp: ctx.openKp }))
+  }
+  if (route === 'fcePapers') {
+    return import('../views/fcePapers.js').then(({ mountFcePapers }) =>
+      mountFcePapers(container, { role }))
+  }
+  if (route === 'fceListen') {
+    return import('../views/fceListen.js').then(({ mountFceListen }) =>
+      mountFceListen(container))
+  }
   if (route === 'videoAdmin') {
     return import('../views/videoAdmin.js').then(({ mountVideoAdmin }) =>
       mountVideoAdmin(container))
@@ -126,24 +130,43 @@ export function mountView(route, container, { role, state, ctx, pointsById }) {
     return import('../views/videoStudy.js').then(({ mountVideoStudy }) =>
       mountVideoStudy(container, { role }))
   }
-  // NCE2 听力跟读（学生任务制页；教师打开为只读预览）
   if (route === 'nce2') {
     return import('../views/nce2Study.js').then(({ mountNce2Study }) =>
       mountNce2Study(container, { role }))
   }
-  if (route === 'library') return mountLibraryShelf(container, { role })
-  if (route === 'libraryReader') {
-    return mountLibraryReader(container, { role, bookId: Number(routeSegs()[1]) })
+  if (route === 'library') {
+    return import('../views/library/shelf.js').then(({ mountLibraryShelf }) =>
+      mountLibraryShelf(container, { role }))
   }
-  if (route === 'librarySettings') return mountLibrarySettings(container)
+  if (route === 'libraryReader') {
+    return import('../views/library/reader.js').then(({ mountLibraryReader }) =>
+      mountLibraryReader(container, { role, bookId: Number(routeSegs()[1]) }))
+  }
+  if (route === 'librarySettings') {
+    return import('../views/library/settings.js').then(({ mountLibrarySettings }) =>
+      mountLibrarySettings(container))
+  }
   if (route === 'vocabLevel') {
     const raw = routeSegs()[1]
     const lv = raw != null && raw !== '' && Number.isFinite(Number(raw)) ? Number(raw) : null
-    return mountVocabLevel(container, { level: lv })
+    return import('../views/vocabLevel.js').then(({ mountVocabLevel }) =>
+      mountVocabLevel(container, { level: lv }))
   }
-  if (route === 'paperAdmin') return mountPaperAdmin(container)
-  if (route === 'students') return mountStudents(container)
-  if (route === 'vocabExam') return mountVocabExam(container)
-  if (route === 'exams') return mountExams(container, { lectures: state.lectures })
+  if (route === 'paperAdmin') {
+    return import('../views/paperAdmin.js').then(({ mountPaperAdmin }) =>
+      mountPaperAdmin(container))
+  }
+  if (route === 'students') {
+    return import('../views/students.js').then(({ mountStudents }) =>
+      mountStudents(container))
+  }
+  if (route === 'vocabExam') {
+    return import('../views/vocabExam.js').then(({ mountVocabExam }) =>
+      mountVocabExam(container))
+  }
+  if (route === 'exams') {
+    return import('../views/exams.js').then(({ mountExams }) =>
+      mountExams(container, { lectures: state.lectures }))
+  }
   return undefined
 }

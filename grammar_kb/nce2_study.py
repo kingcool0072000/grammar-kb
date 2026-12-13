@@ -30,9 +30,15 @@ from pathlib import Path
 from typing import Optional
 
 from . import dbreg
-from .audioutil import MAX_AUDIO_B64, transcode_for_safari
+from .audioutil import (
+    MAX_AUDIO_B64,
+    delete_submission_audio,
+    load_submission_audio_b64,
+    save_submission_audio,
+    transcode_for_safari,
+)
 from .clock import today_cn
-from .store_base import connect
+from .store_base import add_column, connect
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +56,8 @@ CREATE TABLE IF NOT EXISTS nce2_submission (
   teacher_score REAL,
   teacher_comment TEXT,
   graded_at TEXT,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  audio_path TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_nce2_sub_user_date ON nce2_submission(user, date);
 """
@@ -97,14 +104,26 @@ def _lesson_id_of(les: dict) -> Optional[int]:
         return None
 
 
+_MANIFEST_CACHE: tuple[tuple[str, int, int], dict] | None = None
+
+
 def load_manifest() -> dict:
-    """读课本 manifest（静态文件，量小不缓存，每请求现读）。
+    """读课本 manifest（按 (path, mtime_ns, size) 内存缓存，避免每请求重复读盘解析 JSON）。
 
     缺文件/坏 JSON/结构不对 → ``{"book": "NCE2", "lessons": []}``：清单
-    缺失只降级不崩接口。返回 dict 原样带出 manifest 其余键（book 标题等）。
+    缺失只降级不崩接口。文件改动或环境变量切换路径时自动失效更新。
     """
+    global _MANIFEST_CACHE
+    p = Path(nce2_book_path())
     try:
-        data = json.loads(Path(nce2_book_path()).read_text(encoding="utf-8"))
+        st = p.stat()
+    except OSError:
+        return {"book": "NCE2", "lessons": []}
+    cache_key = (str(p), st.st_mtime_ns, st.st_size)
+    if _MANIFEST_CACHE is not None and _MANIFEST_CACHE[0] == cache_key:
+        return _MANIFEST_CACHE[1]
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"book": "NCE2", "lessons": []}
     if not isinstance(data, dict):
@@ -112,6 +131,7 @@ def load_manifest() -> dict:
     if not isinstance(data.get("lessons"), list):
         data["lessons"] = []
     data.setdefault("book", "NCE2")
+    _MANIFEST_CACHE = (cache_key, data)
     return data
 
 
@@ -173,8 +193,15 @@ def lesson_meta(les: dict) -> dict:
     }
 
 
-def _sub_out(r: sqlite3.Row, with_audio: bool = False) -> dict:
+_NCE2_LIST_COLS = (
+    "id, user, lesson_id, date, kind, mime, duration_sec,"
+    " status, teacher_score, teacher_comment, graded_at, created_at, audio_path"
+)
+
+
+def _sub_out(r: sqlite3.Row, with_audio: bool = False, db_path: str = "") -> dict:
     """提交行 → 前端 dict（MB 级音频默认不带，列表端点绝不能漏出去）。"""
+    keys = r.keys()
     d = {
         "id": r["id"], "user": r["user"], "lesson_id": r["lesson_id"],
         "date": r["date"], "kind": r["kind"],
@@ -184,7 +211,9 @@ def _sub_out(r: sqlite3.Row, with_audio: bool = False) -> dict:
         "created_at": r["created_at"], "graded_at": r["graded_at"],
     }
     if with_audio:
-        d["audio_b64"] = r["audio_b64"]
+        ap = r["audio_path"] if "audio_path" in keys else ""
+        ab = r["audio_b64"] if "audio_b64" in keys else ""
+        d["audio_b64"] = load_submission_audio_b64(db_path, ap, ab) if db_path else ab
     return d
 
 
@@ -198,6 +227,8 @@ class Nce2Store:
         # 幂等建表（无种子：课文清单在 book.json，不在库里）
         with self._connect() as conn:
             conn.executescript(NCE2_SCHEMA)
+            add_column(conn, "nce2_submission", "audio_path",
+                       "ALTER TABLE nce2_submission ADD COLUMN audio_path TEXT NOT NULL DEFAULT ''")
 
     def _connect(self):
         return connect(self.db_path)
@@ -266,15 +297,18 @@ class Nce2Store:
         with self._connect() as conn:
             cur = conn.execute(
                 "INSERT INTO nce2_submission"
-                " (user, lesson_id, date, kind, audio_b64, mime, duration_sec,"
+                " (user, lesson_id, date, kind, audio_b64, audio_path, mime, duration_sec,"
                 " status, created_at)"
-                " VALUES (?,?,?,'shadow',?,?,?, 'pending', ?)",
-                (user, lid, day, audio_b64, mime or "audio/webm", dur, _now()),
+                " VALUES (?,?,?,'shadow','','',?,?, 'pending', ?)",
+                (user, lid, day, mime or "audio/webm", dur, _now()),
             )
+            sid = cur.lastrowid
+            rel_path = save_submission_audio(self.db_path, "nce2", sid, audio_b64, mime or "audio/webm")
+            conn.execute("UPDATE nce2_submission SET audio_path = ? WHERE id = ?", (rel_path, sid))
             row = conn.execute(
-                "SELECT * FROM nce2_submission WHERE id = ?",
-                (cur.lastrowid,)).fetchone()
-        return _sub_out(row)
+                f"SELECT {_NCE2_LIST_COLS} FROM nce2_submission WHERE id = ?",
+                (sid,)).fetchone()
+        return _sub_out(row, db_path=self.db_path)
 
     # ---- 查询 ----
 
@@ -287,7 +321,7 @@ class Nce2Store:
         today = _today()
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT * FROM nce2_submission WHERE user = ? ORDER BY id",
+                f"SELECT {_NCE2_LIST_COLS} FROM nce2_submission WHERE user = ? ORDER BY id",
                 (user,),
             ).fetchall()
         out: dict[int, dict] = {}
@@ -314,7 +348,7 @@ class Nce2Store:
     def list_all(self, status: Optional[str] = None, user: Optional[str] = None,
                  limit: int = 200) -> list[dict]:
         """提交流水（新→旧，不含音频）。教师批改队列与学生个人历史共用。"""
-        sql = "SELECT * FROM nce2_submission"
+        sql = f"SELECT {_NCE2_LIST_COLS} FROM nce2_submission"
         conds, args = [], []
         if status:
             conds.append("status = ?")
@@ -343,7 +377,7 @@ class Nce2Store:
             row = conn.execute(
                 "SELECT * FROM nce2_submission WHERE id = ?",
                 (submission_id,)).fetchone()
-        return _sub_out(row, with_audio=True) if row else None
+        return _sub_out(row, with_audio=True, db_path=self.db_path) if row else None
 
     # ---- 批改 / 删除 ----
 
@@ -381,6 +415,11 @@ class Nce2Store:
 
     def delete(self, submission_id: int) -> bool:
         with self._connect() as conn:
+            old = conn.execute(
+                "SELECT audio_path FROM nce2_submission WHERE id = ?", (submission_id,)
+            ).fetchone()
             cur = conn.execute(
                 "DELETE FROM nce2_submission WHERE id = ?", (submission_id,))
-            return cur.rowcount > 0
+        if cur.rowcount > 0 and old:
+            delete_submission_audio(self.db_path, old["audio_path"])
+        return cur.rowcount > 0

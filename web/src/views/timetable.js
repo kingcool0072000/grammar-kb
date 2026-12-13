@@ -6,10 +6,9 @@ import {
   boostClickFromRows, boostTasksForDate, openBoostFromClick,
 } from './boostNav.js'
 import { mountVocabCalendar } from './recite/calendar.js'
-import { mountLeaguePanel } from './leaderboard.js'
 import {
   buildDailyCandidates, defaultDailyTarget, estimateItemMinutes,
-  itemHref, presetsForDate, suggestDailyPick,
+  itemHref, pickWeekdayPoolStep, presetsForDate, suggestDailyPick,
 } from './taskBudget.js'
 
 // 学生版 · 课程表：教师计划看板-周计划的只读镜像（/plan/my-week，
@@ -19,7 +18,8 @@ const WEEK_CN = ['周一', '周二', '周三', '周四', '周五', '周六', '�
 const TYPE_ICON = {
   lecture: '📚', fce: '🎧', paper: '📝', hw_paper: '🗒', article: '📄',
   reading: '📖', vocab: '🔤', speak: '🎤', wrong_words: '🔤',
-  micro_drill: '✏️', video: '🎬', history: '•', plan: '•',
+  micro_drill: '✏️', video: '🎬', nce2: '🗣', nonfiction: '📰',
+  micro_listen: '🎧', uoe_drill: '🧩', history: '•', plan: '•',
 }
 
 export async function mountTimetable(el) {
@@ -122,9 +122,11 @@ export async function mountTimetable(el) {
         ${ok ? '<span class="tt-task-check">✓</span>' : ''}`
       if (t.type === 'article')
         return `<div class="tt-task ok" title="${escapeHtml(tip || '精读已结束，这篇记录留在学习日志')}">${inner}</div>`
-      if (t.type === 'video' && t.video_id)
-        return `<a class="tt-task link ${ok ? 'ok' : 'plan'}" href="#/videoStudy?vid=${encodeURIComponent(t.video_id)}"
-          title="${escapeHtml(tip || '看视频并复述')}">${inner}</a>`
+      const href = itemHref(t)
+      if (href) {
+        return `<a class="tt-task link ${ok ? 'ok' : 'plan'}" href="${escAttr(href)}"
+          title="${escapeHtml(tip || '点击直达练习')}">${inner}</a>`
+      }
       return `<div class="tt-task ${ok ? 'ok' : 'plan'}" title="${escapeHtml(tip)}">${inner}</div>`
     }
     // 已完成的学习（课程表=学习记录视角）：完成计划任务 +
@@ -178,6 +180,9 @@ export async function mountTimetable(el) {
       </section>`
   }
 
+  const todayObj = days.find((x) => x && x.date === loopDate) || null
+  const poolStep = pickWeekdayPoolStep(d.week_pool || [], loopDate, todayObj?.tasks || [])
+
   el.innerHTML = `
     <div class="view-head">
       <h1>课程表</h1>
@@ -185,9 +190,8 @@ export async function mountTimetable(el) {
     </div>
     <div id="tt-league"></div>
     <div id="tt-daily-pick"></div>
-    ${loop ? loopCardHtml(loop) : ''}
-    <div id="tt-micro"></div>
-    <div id="tt-loop"></div>
+    ${loop ? loopCardHtml(loop, poolStep) : ''}
+    <div id="tt-cal-host"></div>
     ${summary.length ? `<div class="tt-summary">${summary.map((s) => `<span>${s}</span>`).join('')}</div>` : ''}
     ${checkinStripHtml(d.micro_checkins)}
     ${weekPoolHtml(d.week_pool)}
@@ -203,7 +207,7 @@ export async function mountTimetable(el) {
     </div>
   `
   // 周计划 notes 仍由接口返回、教师保存时原样写回。学生课程表不再画这一块。
-  if (loop) bindLoopCard(el, loop, boostRows)
+  if (loop) bindLoopCard(el, loop, boostRows, poolStep)
   bindBoostRows(el, boostRows)
   mountDailyPicker(el.querySelector('#tt-daily-pick'), {
     weekStart: d.week_start || '',
@@ -215,14 +219,16 @@ export async function mountTimetable(el) {
     rootEl: el,
   })
   bindPoolLinks(el, boostRows)
-  mountLeaguePanel(el.querySelector('#tt-league'), { role: 'student' })
-  renderReviewStrip(el.querySelector('#tt-loop'))
-  renderMicroCard(el.querySelector('#tt-micro'), d.micro_enabled, d.micro_checkins)
+  const leagueHost = el.querySelector('#tt-league')
+  import('./leaderboard.js').then(({ mountLeaguePanel }) => {
+    if (leagueHost?.isConnected) mountLeaguePanel(leagueHost, { role: 'student' })
+  })
+  renderCompactReviewCal(el.querySelector('#tt-cal-host'))
 }
 
 // ---------- 今日闭环卡（v3 日闭环：到期背词/微练习/泛读/提升档） ----------
 // 数据来自 /plan/my-week 的 today.loop；字段缺失按 falsy 兜底，不白屏。
-function loopCardHtml(loop) {
+function loopCardHtml(loop, poolStep = null) {
   const recite = loop.recite || {}
   const micro = loop.micro || {}
   const reading = loop.reading || {}
@@ -290,6 +296,21 @@ function loopCardHtml(loop) {
             : { name: '⭐ 提升档', state: boost.label || '今日提升任务', boost: true })
   }
 
+  if (poolStep) {
+    if (poolStep.allCleared) {
+      cells.push({ name: '📌 周池专项', done: true, state: '本周专项已全清' })
+    } else if (poolStep.done) {
+      cells.push({ name: '📌 平日推进', done: true, state: `今日已推进（剩 ${poolStep.countLeft} 项）` })
+    } else if (poolStep.item) {
+      cells.push({
+        name: '📌 平日推进',
+        state: `${poolStep.item.text || '推进 1 项'}（防周末堆积）`,
+        go: 'pool-step',
+        goText: '去推进',
+      })
+    }
+  }
+
   // 全绿判定：未配置提升任务（na）不算欠账，不挡闭环达成
   const allGreen = cells.every((c) => c.done || c.na)
   const bday = allGreen ? finishBlessing('loop') : ''
@@ -318,7 +339,7 @@ function loopCardHtml(loop) {
     </section>`
 }
 
-function bindLoopCard(el, loop, boostRows) {
+function bindLoopCard(el, loop, boostRows, poolStep = null) {
   el.querySelectorAll('[data-loop-go]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const which = btn.dataset.loopGo
@@ -333,6 +354,8 @@ function bindLoopCard(el, loop, boostRows) {
         location.hash = '/micro'
       } else if (which === 'reading') {
         location.hash = '/library'
+      } else if (which === 'pool-step' && poolStep?.item?.href) {
+        location.hash = poolStep.item.href.replace(/^#/, '')
       }
     })
   })
@@ -403,55 +426,8 @@ function markBoostDone(el, itemRef = '') {
   })
 }
 
-// 微练习入口卡：未做 → 去做题；已做 → 点开回看。
-// 本周计划未启用微练习（my-week 的 micro_enabled === false）时不渲染卡；
-// undefined（旧后端）/true 照常显示。接口失败或今天没题也静默隐藏。
-async function renderMicroCard(host, microEnabled, checkins) {
-  if (!host) return
-  if (microEnabled === false) { host.innerHTML = ''; return }
-  const rows = Array.isArray(checkins) ? checkins : []
-  const open = rows.find((x) => x && x.status === 'open' && x.required !== false)
-  if (rows.length && !open) {
-    host.innerHTML = `<div class="tt-micro-card off"><span class="tt-micro-main">今天不用打卡</span><small>周一到周日各一次，过了当天不能补</small></div>`
-    return
-  }
-  let d
-  try {
-    d = await api.microToday()
-  } catch {
-    host.innerHTML = ''
-    return
-  }
-  d = d || {}
-  const qs = (d.questions || []).length
-  if (!d.done && !qs) { host.innerHTML = ''; return }
-  let inner
-  if (d.done) {
-    // correct_n 不在 today 返回里：拿 answered 幂等重放一次提交换回对错数
-    let score = ''
-    const known = Object.entries(d.answered || {})
-      .map(([id, choice]) => ({ id: Number(id), choice }))
-    if (known.length) {
-      try {
-        const res = await api.microSubmit(known)
-        if (res && res.correct_n != null) {
-          score = `（答对 ${res.correct_n}/${(res.results || []).length || known.length}）`
-        }
-      } catch { /* 拿不到对错就只报完成 */ }
-    }
-    inner = `<span class="tt-micro-main">今日打卡已完成 ✓${score}</span><small>点开回看</small>`
-  } else if (d.slot === false) {
-    inner = `<span class="tt-micro-main">今天不用打卡</span><small>周一到周日各一次</small>`
-  } else {
-    inner = `<span class="tt-micro-main">今日打卡 · ${qs} 题</span><small>现在打卡 →</small>`
-  }
-  host.innerHTML = `<button type="button" class="tt-micro-card ${d.done ? 'done' : ''}">${inner}</button>`
-  host.querySelector('.tt-micro-card').addEventListener('click', () => {
-    location.hash = '/micro'
-  })
-}
-
-async function renderReviewStrip(host) {
+// 仅挂载紧凑复习日历（到期/逾期与微练习入口已统一收拢到「今日闭环」，不再重复渲染卡片与重放 POST /micro/submit）
+async function renderCompactReviewCal(host) {
   if (!host) return
   let s
   try {
@@ -460,37 +436,16 @@ async function renderReviewStrip(host) {
     host.innerHTML = ''
     return
   }
-  const due = Number(s.due_today || 0)
   const over = Number(s.overdue || 0)
-  const d7 = Number((s.conquered_n && s.conquered_n.d7) || 0)
-  const go = (which) => {
-    if (which === 'conquered') {
-      location.hash = '/conquered'
-      return
-    }
-    if ((which === 'overdue' ? over : due) <= 0) return
-    sessionStorage.setItem('gkb-recite-review', which === 'overdue' ? 'overdue' : 'due')
-    location.hash = '/recite'
-  }
-  host.innerHTML = `
-    <div class="rc-loop tt-loop">
-      <button type="button" class="rc-loop-card due" ${due ? '' : 'disabled'} data-go="due">
-        <b>${due}</b><span>到期</span><small>去复习</small>
-      </button>
-      <button type="button" class="rc-loop-card over" ${over ? '' : 'disabled'} data-go="overdue">
-        <b>${over}</b><span>逾期</span><small>去复习</small>
-      </button>
-      <button type="button" class="rc-loop-card cq" data-go="conquered">
-        <b>${d7}</b><span>近7日攻克</span><small>打开词本</small>
-      </button>
-    </div>
-    <div id="tt-cal"></div>`
-  host.querySelectorAll('[data-go]').forEach((btn) => {
-    btn.addEventListener('click', () => go(btn.dataset.go))
-  })
+  const due = Number(s.due_today || 0)
+  host.innerHTML = '<div id="tt-cal"></div>'
   mountVocabCalendar(host.querySelector('#tt-cal'), s, {
     compact: true,
-    onTodayReview: () => go(over > 0 ? 'overdue' : 'due'),
+    onTodayReview: () => {
+      if ((over > 0 ? over : due) <= 0) return
+      sessionStorage.setItem('gkb-recite-review', over > 0 ? 'overdue' : 'due')
+      location.hash = '/recite'
+    },
   })
 }
 

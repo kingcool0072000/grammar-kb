@@ -491,6 +491,157 @@ def wrong_words_top(fc, user: str, lo: str, hi: str, limit: int = _WRONG_WORDS_T
             for w, c in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
 
 
+def active_modules_summary(fc, user: str, month: str, lo: str, hi: str) -> dict:
+    """聚合 11-12 月主力使用的 6 大模块：微练习、NCE2 跟读、视频/句型复述、
+    Non-Fiction（含查词）、FCE 听力微精听、语用微操、线上周排位考。
+    """
+    d_lo, d_hi = month_date_bounds(month)
+
+    # 1) 微练习（北京日历列 date）
+    md_row = _one(
+        fc,
+        "SELECT COUNT(*) AS days, COALESCE(SUM(done), 0) AS done_days"
+        " FROM micro_daily WHERE user = ? AND date >= ? AND date < ?",
+        (user, d_lo, d_hi),
+    )
+    ml_row = _one(
+        fc,
+        "SELECT COUNT(*) AS total, COALESCE(SUM(is_correct), 0) AS ok"
+        " FROM micro_log WHERE user = ? AND date >= ? AND date < ?",
+        (user, d_lo, d_hi),
+    )
+    mw_row = _one(
+        fc,
+        "SELECT COUNT(*) AS total, COALESCE(SUM(l.is_correct), 0) AS ok"
+        " FROM micro_log l JOIN micro_question q ON q.id = l.qid"
+        " WHERE l.user = ? AND l.date >= ? AND l.date < ? AND q.category = 'wrong'",
+        (user, d_lo, d_hi),
+    )
+    m_tot = int(ml_row["total"]) if ml_row else 0
+    m_ok = int(ml_row["ok"]) if ml_row else 0
+    mw_tot = int(mw_row["total"]) if mw_row else 0
+    mw_ok = int(mw_row["ok"]) if mw_row else 0
+    micro = {
+        "done_days": int(md_row["done_days"]) if md_row else 0,
+        "total_answered": m_tot,
+        "correct_n": m_ok,
+        "accuracy_pct": _r1(m_ok / m_tot * 100) if m_tot else 0.0,
+        "wrong_review_total": mw_tot,
+        "wrong_review_correct": mw_ok,
+        "wrong_review_pct": _r1(mw_ok / mw_tot * 100) if mw_tot else 0.0,
+    }
+
+    # 2) 听说输出：NCE2 跟读（date 北京日历列） + 视频/句型复述（created_at UTC 归一）
+    nce2_row = _one(
+        fc,
+        "SELECT COUNT(*) AS n,"
+        " SUM(CASE WHEN teacher_score IS NOT NULL THEN 1 ELSE 0 END) AS graded,"
+        " AVG(teacher_score) AS avg_sc"
+        " FROM nce2_submission"
+        " WHERE user = ? AND kind = 'shadow' AND date >= ? AND date < ?",
+        (user, d_lo, d_hi),
+    )
+    vr_rows = _rows(
+        fc,
+        "SELECT COALESCE(NULLIF(ref_kind, ''), 'video') AS rk,"
+        " COUNT(*) AS n, AVG(teacher_score) AS avg_sc"
+        " FROM video_retell"
+        " WHERE user = ? AND datetime(created_at) >= ? AND datetime(created_at) < ?"
+        " GROUP BY rk",
+        (user, lo, hi),
+    )
+    vr_map = {r["rk"]: r for r in vr_rows}
+    v_r = vr_map.get("video")
+    p_r = vr_map.get("pattern")
+    speaking = {
+        "nce2_count": int(nce2_row["n"] or 0) if nce2_row else 0,
+        "nce2_graded": int(nce2_row["graded"] or 0) if nce2_row else 0,
+        "nce2_avg": _r1(nce2_row["avg_sc"]) if (nce2_row and nce2_row["avg_sc"] is not None) else 0.0,
+        "video_count": int(v_r["n"] or 0) if v_r else 0,
+        "video_avg": _r1(v_r["avg_sc"]) if (v_r and v_r["avg_sc"] is not None) else 0.0,
+        "pattern_count": int(p_r["n"] or 0) if p_r else 0,
+        "pattern_avg": _r1(p_r["avg_sc"]) if (p_r and p_r["avg_sc"] is not None) else 0.0,
+    }
+
+    # 3) FCE 专项：Non-Fiction（含查词 Top 10）/ 听力微精听 / 语用微操
+    nf_row = _one(
+        fc,
+        "SELECT COUNT(*) AS n, COALESCE(SUM(correct_n), 0) AS ok, COALESCE(SUM(total_n), 0) AS tot"
+        " FROM nonfiction_attempts"
+        " WHERE user = ? AND datetime(submitted_at) >= ? AND datetime(submitted_at) < ?",
+        (user, lo, hi),
+    )
+    nf_lookups = [
+        {"word": r["word"], "count": int(r["c"])}
+        for r in _rows(
+            fc,
+            "SELECT word, COUNT(*) AS c FROM nonfiction_lookups"
+            " WHERE user = ? AND datetime(created_at) >= ? AND datetime(created_at) < ?"
+            " GROUP BY word ORDER BY c DESC, word ASC LIMIT 10",
+            (user, lo, hi),
+        )
+    ]
+    ml_clip = _one(
+        fc,
+        "SELECT COUNT(*) AS n, COALESCE(SUM(correct_n), 0) AS ok, COALESCE(SUM(total_n), 0) AS tot"
+        " FROM fce_listen_attempts"
+        " WHERE user = ? AND datetime(submitted_at) >= ? AND datetime(submitted_at) < ?",
+        (user, lo, hi),
+    )
+    uoe_row = _one(
+        fc,
+        "SELECT COUNT(*) AS n, COALESCE(SUM(correct_n), 0) AS ok, COALESCE(SUM(total_n), 0) AS tot"
+        " FROM uoe_drill_attempts"
+        " WHERE user = ? AND datetime(submitted_at) >= ? AND datetime(submitted_at) < ?",
+        (user, lo, hi),
+    )
+    fce_drills = {
+        "nonfiction_done": int(nf_row["n"] or 0) if nf_row else 0,
+        "nonfiction_correct": int(nf_row["ok"] or 0) if nf_row else 0,
+        "nonfiction_total": int(nf_row["tot"] or 0) if nf_row else 0,
+        "top_lookups": nf_lookups,
+        "micro_listen_done": int(ml_clip["n"] or 0) if ml_clip else 0,
+        "micro_listen_correct": int(ml_clip["ok"] or 0) if ml_clip else 0,
+        "micro_listen_total": int(ml_clip["tot"] or 0) if ml_clip else 0,
+        "uoe_done": int(uoe_row["n"] or 0) if uoe_row else 0,
+        "uoe_correct": int(uoe_row["ok"] or 0) if uoe_row else 0,
+        "uoe_total": int(uoe_row["tot"] or 0) if uoe_row else 0,
+    }
+
+    # 4) 线上周排位考走势
+    lg_rows = _rows(
+        fc,
+        "SELECT week_start, score, correct_n, total_n, duration_sec, submitted_at"
+        " FROM league_exam_attempts"
+        " WHERE user = ? AND submitted_at IS NOT NULL AND submitted_at != ''"
+        " AND datetime(submitted_at) >= ? AND datetime(submitted_at) < ?"
+        " ORDER BY week_start",
+        (user, lo, hi),
+    )
+    lg_items = [
+        {
+            "week_start": r["week_start"],
+            "score": int(r["score"] or 0),
+            "correct_n": int(r["correct_n"] or 0),
+            "total_n": int(r["total_n"] or 0),
+            "duration_sec": int(r["duration_sec"] or 0),
+        }
+        for r in lg_rows
+    ]
+    league_exams = {
+        "count": len(lg_items),
+        "avg_score": _r1(sum(x["score"] for x in lg_items) / len(lg_items)) if lg_items else 0.0,
+        "items": lg_items,
+    }
+
+    return {
+        "micro": micro,
+        "speaking": speaking,
+        "fce_drills": fce_drills,
+        "league_exams": league_exams,
+    }
+
+
 # ---------------------------------------------------------------- flags
 
 def build_flags(cards: dict, daily: dict) -> list[dict]:
@@ -591,6 +742,7 @@ def build_summary(user: str, month: Optional[str] = None,
         }
         daily = {"recite_days": days, "gaps": month_gaps(days, m, today)}
         wrong_words = wrong_words_top(fc, user, lo, hi)
+        modules = active_modules_summary(fc, user, m, lo, hi)
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {
@@ -598,6 +750,7 @@ def build_summary(user: str, month: Optional[str] = None,
         "month": m,
         "generated_at": generated_at,
         "cards": cards,
+        "modules": modules,
         "scores": scores,
         "wrong_words": wrong_words,
         "daily": daily,

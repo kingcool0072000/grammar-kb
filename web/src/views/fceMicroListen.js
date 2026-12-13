@@ -560,5 +560,10 @@ export async function mountFceMicroListen(el, { role = 'student' } = {}) {
     })
   }
 
-  await loadList()
+  const deepId = new URLSearchParams((location.hash.split('?')[1] || '')).get('id')
+  if (deepId) {
+    await openClip(deepId)
+  } else {
+    await loadList()
+  }
 }

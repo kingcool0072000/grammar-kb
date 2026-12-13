@@ -370,3 +370,39 @@ def test_student_forbidden(client):
     r = client.get("/analytics/summary", params={"user": "malin", "month": "2026-10"},
                    headers={"Authorization": f"Bearer {student}"})
     assert r.status_code == 403
+
+
+def test_active_modules_aggregation(client):
+    """新增 6 大模块（微练习 / NCE2 跟读 / 复述 / Non-Fiction+查词 / 微精听 / 语用微操 / 周排位考）月度聚合。"""
+    cache_clear()
+    con = sqlite3.connect(os.environ["GRAMMAR_KB_FCE_DB"])
+    con.execute("INSERT INTO micro_question (id, category, topic, stem, options_json, answer, status)"
+                " VALUES (901, 'wrong', '时态', 'Q1', '[\"A\",\"B\"]', 'A', 'published')")
+    con.execute("INSERT INTO micro_daily (user, date, done) VALUES ('malin', '2026-10-12', 1)")
+    con.execute("INSERT INTO micro_log (user, qid, date, choice, is_correct) VALUES ('malin', 901, '2026-10-12', 'A', 1)")
+    con.execute("INSERT INTO nce2_submission (user, lesson_id, date, kind, status, teacher_score, created_at)"
+                " VALUES ('malin', 15, '2026-10-14', 'shadow', 'graded', 7.2, '2026-10-14T10:00:00Z')")
+    con.execute("INSERT INTO nonfiction_attempts (user, article_id, correct_n, total_n, duration_sec, submitted_at)"
+                " VALUES ('malin', 'nf-w1-01', 2, 2, 180, '2026-10-15T20:00:00+08:00')")
+    con.execute("INSERT INTO nonfiction_lookups (user, article_id, word, created_at)"
+                " VALUES ('malin', 'nf-w1-01', 'absurd', '2026-10-15T20:01:00+08:00')")
+    con.execute("INSERT INTO fce_listen_attempts (user, clip_id, correct_n, total_n, duration_sec, submitted_at)"
+                " VALUES ('malin', 't1_p1_q1', 1, 1, 120, '2026-10-16T20:00:00+08:00')")
+    con.execute("INSERT INTO uoe_drill_attempts (user, set_id, correct_n, total_n, duration_sec, submitted_at)"
+                " VALUES ('malin', 'col-01', 5, 6, 200, '2026-10-17T20:00:00+08:00')")
+    con.execute("INSERT INTO league_exam_attempts (user, week_start, score, correct_n, total_n, duration_sec, submitted_at)"
+                " VALUES ('malin', '2026-10-12', 85, 17, 20, 310, '2026-10-18T19:00:00+08:00')")
+    con.commit()
+    con.close()
+
+    mods = _summary(client)["modules"]
+    assert mods["micro"]["done_days"] == 1
+    assert mods["micro"]["accuracy_pct"] == 100.0
+    assert mods["micro"]["wrong_review_pct"] == 100.0
+    assert mods["speaking"]["nce2_count"] == 1 and mods["speaking"]["nce2_avg"] == 7.2
+    assert mods["speaking"]["video_count"] == 1
+    assert mods["fce_drills"]["nonfiction_done"] == 1 and mods["fce_drills"]["nonfiction_correct"] == 2
+    assert mods["fce_drills"]["top_lookups"] == [{"word": "absurd", "count": 1}]
+    assert mods["fce_drills"]["micro_listen_done"] == 1
+    assert mods["fce_drills"]["uoe_done"] == 1 and mods["fce_drills"]["uoe_correct"] == 5
+    assert mods["league_exams"]["count"] == 1 and mods["league_exams"]["avg_score"] == 85.0

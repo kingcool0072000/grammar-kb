@@ -3,7 +3,6 @@
 // → 章导航链接注入 → themes 注入 → locations 进度精化。
 // 所有 display/next/prev 经 navChain 序列化（单步 20s 超时），避免恢复进度与用户导航乱序覆盖。
 
-import ePub from 'epubjs'
 import { api } from '../../api.js'
 
 /** 清洗 TOC 标签：去出版方编号前缀（"1: •"、"2    "）与项目符号 */
@@ -413,7 +412,10 @@ export function createEpubRenderer(bookId, container, themeStyle, callbacks = {}
 
   async function load() {
     try {
-      const blob = await api.libraryFileBlob(bookId)
+      const [{ default: ePub }, blob] = await Promise.all([
+        import('epubjs'),
+        api.libraryFileBlob(bookId),
+      ])
       const buf = await blob.arrayBuffer()
       if (destroyed) return
       book = ePub(buf)

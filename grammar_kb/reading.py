@@ -16,7 +16,14 @@ from pathlib import Path
 from typing import Optional
 
 from . import dbreg
-from .audioutil import MAX_AUDIO_B64, transcode_for_safari
+from .audioutil import (
+    MAX_AUDIO_B64,
+    delete_submission_audio,
+    load_submission_audio_b64,
+    load_submission_audio_bytes,
+    save_submission_audio,
+    transcode_for_safari,
+)
 from .reading_build import READING_SCHEMA, word_count
 from .store_base import add_column, connect, ensure_schema
 from .wordutil import (_FUNCTION_WORDS, _lookup_level, _proper_nouns,
@@ -28,9 +35,11 @@ def _now() -> str:
 
 
 def _ensure_selected_text_column(conn: sqlite3.Connection) -> None:
-    """老库补列（selected_text 后加的字段，ALTER 幂等）。"""
+    """老库补列（selected_text / audio_path 后加的字段，ALTER 幂等）。"""
     add_column(conn, "reading_recordings", "selected_text",
                "ALTER TABLE reading_recordings ADD COLUMN selected_text TEXT DEFAULT ''")
+    add_column(conn, "reading_recordings", "audio_path",
+               "ALTER TABLE reading_recordings ADD COLUMN audio_path TEXT NOT NULL DEFAULT ''")
 
 
 class ReadingStore:
@@ -181,23 +190,31 @@ class ReadingStore:
             if art is None:
                 raise KeyError(f"文章 id={article_id} 不存在")
             cur = conn.execute(
-                "INSERT INTO reading_recordings (user, article_id, audio_b64, mime,"
+                "INSERT INTO reading_recordings (user, article_id, audio_b64, audio_path, mime,"
                 " duration_sec, selected_text, status, created_at)"
-                " VALUES (?,?,?,?,?,?, 'pending', ?)",
-                (user, article_id, audio_b64, mime or "audio/webm", dur,
+                " VALUES (?,?,'','',?,?,?, 'pending', ?)",
+                (user, article_id, mime or "audio/webm", dur,
                  (selected_text or "")[:4000], _now()),
             )
+            rid = cur.lastrowid
+            rel_path = save_submission_audio(self.db_path, "reading", rid, audio_b64, mime or "audio/webm")
+            conn.execute("UPDATE reading_recordings SET audio_path = ? WHERE id = ?", (rel_path, rid))
             row = conn.execute(
-                "SELECT * FROM reading_recordings WHERE id = ?", (cur.lastrowid,)
+                "SELECT id, user, article_id, mime, duration_sec, selected_text,"
+                " status, teacher_score, teacher_comment, created_at, graded_at, audio_path"
+                " FROM reading_recordings WHERE id = ?", (rid,)
             ).fetchone()
-        return _rec_out(row, with_audio=False)
+        return _rec_out(row, with_audio=False, db_path=self.db_path)
 
     def list_recordings(
         self, user: Optional[str] = None, status: Optional[str] = None,
         limit: int = 100,
     ) -> list[dict]:
         sql = (
-            "SELECT r.*, a.title AS article_title, a.base_key, a.kind AS article_kind"
+            "SELECT r.id, r.user, r.article_id, r.mime, r.duration_sec,"
+            " r.selected_text, r.status, r.teacher_score, r.teacher_comment,"
+            " r.created_at, r.graded_at, r.audio_path,"
+            " a.title AS article_title, a.base_key, a.kind AS article_kind"
             " FROM reading_recordings r JOIN reading_article a ON a.id = r.article_id"
         )
         conds, args = [], []
@@ -222,7 +239,7 @@ class ReadingStore:
                 " WHERE r.id = ?",
                 (rec_id,),
             ).fetchone()
-        return _rec_out(row, with_audio=with_audio) if row else None
+        return _rec_out(row, with_audio=with_audio, db_path=self.db_path) if row else None
 
     def grade_recording(
         self, rec_id: int, score: int, comment: str
@@ -248,10 +265,15 @@ class ReadingStore:
     def delete_recording(self, rec_id: int) -> bool:
         """删除一条录音提交（教师清理数据）。"""
         with self._connect() as conn:
+            old = conn.execute(
+                "SELECT audio_path FROM reading_recordings WHERE id = ?", (rec_id,)
+            ).fetchone()
             cur = conn.execute(
                 "DELETE FROM reading_recordings WHERE id = ?", (rec_id,)
             )
-            return cur.rowcount > 0
+        if cur.rowcount > 0 and old:
+            delete_submission_audio(self.db_path, old["audio_path"])
+        return cur.rowcount > 0
 
     def export_recordings(self, out_dir: str, user: Optional[str] = None) -> list[Path]:
         """把录音导出为音频文件（附朗读选段文本），返回文件路径列表。
@@ -265,7 +287,7 @@ class ReadingStore:
         out = Path(out_dir)
         out.mkdir(parents=True, exist_ok=True)
         sql = (
-            "SELECT r.id, r.user, r.mime, r.audio_b64, r.selected_text,"
+            "SELECT r.id, r.user, r.mime, r.audio_path, r.audio_b64, r.selected_text,"
             " r.created_at, a.title FROM reading_recordings r"
             " JOIN reading_article a ON a.id = r.article_id"
         )
@@ -284,7 +306,7 @@ class ReadingStore:
                 when = _re.sub(r"[-:T]", "", (r["created_at"] or "")[:16])
                 name = f"rec{r['id']}_{r['user']}_{when}.{ext}"
                 p = out / name
-                p.write_bytes(base64.b64decode(r["audio_b64"]))
+                p.write_bytes(load_submission_audio_bytes(self.db_path, r["audio_path"], r["audio_b64"]))
                 files.append(p)
                 if r["selected_text"]:
                     tp = out / f"rec{r['id']}_selected_text.txt"
@@ -304,20 +326,23 @@ def _art_out(r: sqlite3.Row, with_text: bool = False) -> dict:
     return d
 
 
-def _rec_out(r: sqlite3.Row, with_audio: bool = False) -> dict:
+def _rec_out(r: sqlite3.Row, with_audio: bool = False, db_path: str = "") -> dict:
+    keys = r.keys()
     d = {
         "id": r["id"], "user": r["user"], "article_id": r["article_id"],
-        "article_title": r["article_title"] if "article_title" in r.keys() else "",
-        "base_key": r["base_key"] if "base_key" in r.keys() else "",
-        "article_kind": r["article_kind"] if "article_kind" in r.keys() else "",
+        "article_title": r["article_title"] if "article_title" in keys else "",
+        "base_key": r["base_key"] if "base_key" in keys else "",
+        "article_kind": r["article_kind"] if "article_kind" in keys else "",
         "mime": r["mime"], "duration_sec": r["duration_sec"],
-        "selected_text": r["selected_text"] if "selected_text" in r.keys() else "",
+        "selected_text": r["selected_text"] if "selected_text" in keys else "",
         "status": r["status"], "teacher_score": r["teacher_score"],
         "teacher_comment": r["teacher_comment"],
         "created_at": r["created_at"], "graded_at": r["graded_at"],
     }
     if with_audio:
-        d["audio_b64"] = r["audio_b64"]
+        ap = r["audio_path"] if "audio_path" in keys else ""
+        ab = r["audio_b64"] if "audio_b64" in keys else ""
+        d["audio_b64"] = load_submission_audio_b64(db_path, ap, ab) if db_path else ab
     return d
 
 

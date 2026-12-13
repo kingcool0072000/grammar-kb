@@ -15,6 +15,33 @@ function entryPos(e) {
   return (e.pos || []).filter((p) => POS_CN[p]).slice(0, 3)
 }
 
+export function spellDiffHtml(answer, input) {
+  const a = String(answer || '').trim().toLowerCase()
+  const b = String(input || '').trim().toLowerCase()
+  let out = ''
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (i >= b.length) {
+      out += `<span class="diff-ch missing">${escapeHtml(a[i])}</span>`
+    } else if (i >= a.length || b[i] !== a[i]) {
+      out += `<span class="diff-ch wrong">${escapeHtml(b[i])}</span>`
+    } else {
+      out += `<span class="diff-ch">${escapeHtml(a[i])}</span>`
+    }
+  }
+  return out
+}
+
+export function isSpellMatch(entry, expected, rawInput) {
+  const got = String(rawInput || '').trim().toLowerCase()
+  if (!got) return false
+  const accepted = new Set([String(expected || '').trim().toLowerCase()])
+  for (const sp of entry.special_spellings || []) {
+    const clean = String(sp || '').trim().toLowerCase()
+    if (clean && /^[a-z' -]+$/.test(clean)) accepted.add(clean)
+  }
+  return accepted.has(got)
+}
+
 // ---- 单张卡片 -------------------------------------------------------------- //
 
 export function renderCard(overlay, { q, idx, total, mode, onAnswer, onQuit }) {
@@ -37,8 +64,11 @@ export function renderCard(overlay, { q, idx, total, mode, onAnswer, onQuit }) {
       : q.type === 'cloze'
         ? `<div class="rc-word rc-cloze">${escapeHtml(q.masked)}</div>
            <div class="rc-phonetic">${posTags} ${escapeHtml(q.meaning)}</div>`
-        : `<div class="rc-meaning">${escapeHtml(q.meaning)}</div>
-           <div class="rc-phonetic">${posTags}${e.phonetic ? ' 音标稍后揭晓' : ''}</div>`
+        : q.type === 'spell'
+          ? `<div class="rc-meaning">${escapeHtml(q.meaning)}</div>
+             <div class="rc-phonetic">${posTags} <span class="rc-spell-hint">${escapeHtml(q.spellHint || '')}</span></div>`
+          : `<div class="rc-meaning">${escapeHtml(q.meaning)}</div>
+             <div class="rc-phonetic">${posTags}${e.phonetic ? ' 音标稍后揭晓' : ''}</div>`
 
   overlay.innerHTML = `
     <div class="rc-top">
@@ -109,7 +139,63 @@ export function renderCard(overlay, { q, idx, total, mode, onAnswer, onQuit }) {
     })
   }
 
-  {
+  if (q.type === 'spell') {
+    // 顽固词键盘真拼写门禁：防止看词形眼熟假过关
+    $card.dataset.state = 'front'
+    $area.innerHTML = `
+      <form class="rc-spell-form" autocomplete="off">
+        <input class="rc-spell-input" type="text" autocomplete="off" autocapitalize="off"
+          spellcheck="false" placeholder="输入完整英文单词，按回车核对"/>
+        <div class="rc-self rc-spell-actions">
+          <button type="button" class="rc-btn wrong" data-giveup="1">不会，看答案</button>
+          <button type="submit" class="rc-btn right">核对拼写</button>
+        </div>
+      </form>`
+    const $form = $area.querySelector('.rc-spell-form')
+    const $inp = $area.querySelector('.rc-spell-input')
+    setTimeout(() => { try { $inp?.focus() } catch { /* ignore */ } }, 20)
+
+    let judged = false
+    let passed = false
+    const judge = (rawVal, gaveUp = false) => {
+      if (judged) return
+      judged = true
+      passed = !gaveUp && isSpellMatch(e, q.answer, rawVal)
+      $card.dataset.state = 'back'
+      revealDetail()
+      if (ttsOn()) playPronunciation(wordAudioUrl(e.atlas, getAccent()), e.display || e.word)
+      const diff = !passed && String(rawVal || '').trim()
+        ? `<div class="rc-spell-diff">你的输入：${spellDiffHtml(q.answer, rawVal)}</div>`
+        : ''
+      $area.innerHTML = `
+        <div class="rc-word ${passed ? 'rc-spell-ok' : 'rc-spell-bad'}">
+          ${passed ? '✓ ' : '✗ '}${escapeHtml(q.answer)}
+        </div>
+        ${diff}
+        <div class="rc-self">
+          <button type="button" class="rc-btn ${passed ? 'right' : 'wrong'}" id="rc-spell-next">
+            ${passed ? '拼写正确 · 下一词 (Enter)' : '记住了，稍后重拼 (Enter)'}
+          </button>
+        </div>`
+      const $next = $area.querySelector('#rc-spell-next')
+      $next?.addEventListener('click', () => onAnswer(passed))
+      setTimeout(() => { try { $next?.focus() } catch { /* ignore */ } }, 20)
+    }
+
+    $form.addEventListener('submit', (ev) => {
+      ev.preventDefault()
+      judge($inp.value, false)
+    })
+    $area.querySelector('[data-giveup]')?.addEventListener('click', () => judge('', true))
+    const onKey = (ev) => {
+      if (judged && ev.key === 'Enter') {
+        ev.preventDefault()
+        onAnswer(passed)
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    overlay.__removeKey = () => document.removeEventListener('keydown', onKey)
+  } else {
     // 统一翻面自评：正面看提示（释义/词/挖空），翻面看答案 + 自动发音 + 三键自评
     $card.dataset.state = 'front'
     $area.innerHTML = '<div class="rc-hint">点击卡片或按空格键翻面</div>'

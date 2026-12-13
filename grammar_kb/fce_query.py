@@ -202,15 +202,17 @@ class FcePaperStore:
 
 def _question_out(q: sqlite3.Row) -> dict:
     options = loads_json(q["options_json"], {})
+    qtype = q["type"] or ""
+    ans = clean_ocr_answer_key(qtype, q["answer"] or "")
     return {
         "qnum": q["qnum"],
-        "type": q["type"],
+        "type": qtype,
         "stem": q["stem"] or "",
         "stem2": q["stem2"] or "",
         "keyword": q["keyword"] or "",
         # 选项数组：[["A", "text"], ...] 顺序稳定，前端无需关心 key 序
         "options": sorted(options.items()),
-        "answer": q["answer"] or "",
+        "answer": ans,
     }
 
 # --------------------------------------------------------------------------- #
@@ -249,46 +251,221 @@ _ESSAY_TYPES = {"essay", "essayOption"}
 
 
 def _norm_word(s: str) -> str:
-    """填空答案归一化：去空白/标点，小写。"""
-    return _re.sub(r"[^a-z0-9]", "", (s or "").lower())
+    """填空答案归一化：展开常见缩写后去空白/标点，小写。"""
+    t = (s or "").lower().replace("’", "'").strip()
+    # 常见否定与助动词缩写归一，确保 didn't == did not、would've == would have 等等价
+    for pat, rep in (
+        (r"\bwon't\b", "will not"),
+        (r"\bcan't\b", "cannot"),
+        (r"\bshan't\b", "shall not"),
+        (r"n't\b", " not"),
+        (r"'ve\b", " have"),
+        (r"'re\b", " are"),
+        (r"'ll\b", " will"),
+        (r"\bi'm\b", "i am"),
+    ):
+        t = _re.sub(pat, rep, t)
+    return _re.sub(r"[^a-z0-9]", "", t)
+
+
+def clean_ocr_answer_key(qtype: str, raw: str) -> str:
+    """修复剑桥 FCE 答案库中的 OCR 竖线（|）误识（如孤立 ' l ' 或非主语代词 ' I '）。"""
+    s = (raw or "").strip()
+    if not s or qtype != "transform":
+        return s
+    # 1) 两侧带空格的小写孤立 l 必为竖线 |
+    s = _re.sub(r"\s+l\s+", " | ", s)
+    # 2) 特例：WISH I had / 'd / paid (more) 中第二个 / 实为 |
+    s = _re.sub(r"(WISH\s+I\s+had\s*/\s*'d)\s*/\s*(paid\b)", r"\1 | \2", s)
+    # 3) 逐个 OR 分支检查：若分支内尚无 |，将非主语位置的孤立大写 I 还原为 |
+    branches = _re.split(r"\bOR\b", s)
+    fixed_branches = []
+    for br in branches:
+        b = br.strip()
+        if "|" not in b:
+            # 真正代词 I 只出现在分支开头、WISH 后、/ 后
+            b = _re.sub(r"(?<!^)(?<!WISH)(?<!/)\s+I\s+", " | ", b)
+            # 清理多余空格
+            b = _re.sub(r"\s{2,}", " ", b).strip()
+        fixed_branches.append(b)
+    return " OR ".join(fixed_branches)
+
+
+def clean_db_answer_keys(db_path: Optional[str] = None) -> int:
+    """幂等清洗 fce.db 中 fce_question 表的 OCR 竖线误识，返回更新行数。"""
+    path = db_path or dbreg.fce_db_path()
+    if not Path(path).exists():
+        return 0
+    updated = 0
+    with connect(path) as conn:
+        has = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fce_question'"
+        ).fetchone()
+        if not has:
+            return 0
+        rows = conn.execute(
+            "SELECT id, type, answer FROM fce_question WHERE type = 'transform' AND answer != ''"
+        ).fetchall()
+        for r in rows:
+            cleaned = clean_ocr_answer_key(r["type"], r["answer"])
+            if cleaned != r["answer"]:
+                conn.execute(
+                    "UPDATE fce_question SET answer = ? WHERE id = ?",
+                    (cleaned, r["id"]),
+                )
+                updated += 1
+    return updated
+
+
+def _expand_parens(text: str, max_variants: int = 32) -> list[str]:
+    """展开括号可选内容，如 'recording(s)' -> ['recording', 'recordings']，
+    'lecturer at (a/the) university' -> 含 '' / 'a' / 'the' 三种。"""
+    results = [text]
+    for _ in range(5):
+        next_res = []
+        changed = False
+        for item in results:
+            m = _re.search(r"\(([^()]*)\)", item)
+            if not m:
+                next_res.append(item)
+                continue
+            changed = True
+            inner = m.group(1)
+            alts = [""] + [p.strip() for p in inner.split("/") if p.strip()]
+            for a in alts:
+                cand = item[:m.start()] + a + item[m.end():]
+                if len(next_res) < max_variants:
+                    next_res.append(cand)
+        results = next_res
+        if not changed:
+            break
+    return results
+
+
+def _expand_slash_segment(seg: str, max_variants: int = 64) -> set[str]:
+    """展开单个半句/短语内的 '/' 备选（含单双词短语如 'would have / would\\'ve / \\'d have'、
+    'put / written'、'did not / didn\\'t'）以及 'd -> had/would 双解，输出归一化字符串集合。"""
+    out: set[str] = set()
+    for base in _expand_parens(seg):
+        # 统一把 ' / ' 紧缩为 '/'，便于按空白与斜杠分组
+        compact = _re.sub(r"\s*/\s*", "/", base.strip())
+        if "/" not in compact:
+            cands = [compact]
+        else:
+            # 处理多词备选：如 "would have/would've/'d have been/arrived on/in TIME"
+            # 先把常见双词助动词粘成单 token（展开后再还原为空格）
+            glued = compact
+            for multi in (
+                "would have", "could have", "should have", "might have", "must have",
+                "'d have", "have not", "has not", "had not", "did not", "was not",
+                "were not", "is not", "are not", "do not", "does not", "will not",
+                "I had", "I would", "I could", "I'd",
+            ):
+                glued = _re.sub(rf"(?i)\b{_re.escape(multi)}\b", multi.replace(" ", "_"), glued)
+            tokens = glued.split()
+            cands_toks: list[list[str]] = [[]]
+            for tok in tokens:
+                opts = [o.replace("_", " ") for o in tok.split("/") if o]
+                if not opts:
+                    continue
+                new_list = []
+                for prefix in cands_toks:
+                    for o in opts:
+                        if len(new_list) < max_variants:
+                            new_list.append(prefix + [o])
+                cands_toks = new_list
+            cands = [" ".join(x) for x in cands_toks]
+
+        for c in cands:
+            out.add(_norm_word(c))
+            # 'd 既可能是 had 也可能是 would
+            if "'d" in c.lower() or "’d" in c.lower():
+                c_low = c.lower().replace("’", "'")
+                out.add(_norm_word(_re.sub(r"'d\b", " had", c_low)))
+                out.add(_norm_word(_re.sub(r"'d\b", " would", c_low)))
+    out.discard("")
+    return out
+
+
+def _norm_user_variants(given: str) -> set[str]:
+    """将学生输入归一化（同时兼容学生写的 'd 对应 had / would）。"""
+    raw = (given or "").lower().replace("’", "'").strip()
+    out = {_norm_word(raw)}
+    if "'d" in raw:
+        out.add(_norm_word(_re.sub(r"'d\b", " had", raw)))
+        out.add(_norm_word(_re.sub(r"'d\b", " would", raw)))
+    out.discard("")
+    return out
+
+
+def grade_answer_detail(qtype: str, expected: str, given: str) -> dict:
+    """细粒度自动判分：
+    - transform（Part 4）含 '|' 时满分 2 分（左半句 1 分 + 右半句 1 分），points==2 才算 correct=True；
+    - 其余题型满分 1 分。
+    """
+    cleaned_exp = clean_ocr_answer_key(qtype, expected or "")
+    if given is None or not str(given).strip() or not cleaned_exp:
+        max_pts = 2 if (qtype == "transform" and "|" in cleaned_exp) else 1
+        return {"correct": False, "points": 0, "max_points": max_pts, "expected": cleaned_exp}
+
+    if qtype in _LETTER_TYPES:
+        ok = str(given).strip().upper()[:1] == cleaned_exp.strip().upper()[:1]
+        return {"correct": ok, "points": 1 if ok else 0, "max_points": 1, "expected": cleaned_exp}
+
+    g_vars = _norm_user_variants(str(given))
+    if not g_vars:
+        return {"correct": False, "points": 0, "max_points": 1, "expected": cleaned_exp}
+
+    if qtype == "transform":
+        has_pipe = "|" in cleaned_exp
+        max_pts = 2 if has_pipe else 1
+        best_pts = 0
+        for alt in _re.split(r"\bOR\b", cleaned_exp):
+            alt = alt.strip()
+            if not alt:
+                continue
+            parts = [p.strip() for p in alt.split("|")] if "|" in alt else [alt]
+            if len(parts) >= 2:
+                left_set = _expand_slash_segment(parts[0])
+                right_set = _expand_slash_segment(" ".join(parts[1:]))
+                full_set = {l + r for l in left_set for r in right_set}
+                if g_vars & full_set:
+                    return {"correct": True, "points": 2, "max_points": 2, "expected": cleaned_exp}
+                # 半句得分判定：左半句前缀命中 或 右半句后缀命中 各计 1 分（防单半句冒充全对）
+                left_hit = any(g.startswith(l) for g in g_vars for l in left_set if l)
+                right_hit = any(g.endswith(r) for g in g_vars for r in right_set if r)
+                pts = (1 if left_hit else 0) + (1 if right_hit else 0)
+                if pts == 2:
+                    # 仅当左右拼接长度与作答一致才给满 2 分，中间夹杂错词最多 1 分
+                    pts = 1
+                best_pts = max(best_pts, pts)
+            else:
+                full_set = _expand_slash_segment(parts[0])
+                if g_vars & full_set:
+                    return {"correct": True, "points": max_pts, "max_points": max_pts, "expected": cleaned_exp}
+        return {
+            "correct": best_pts >= max_pts,
+            "points": best_pts,
+            "max_points": max_pts,
+            "expected": cleaned_exp,
+        }
+
+    # cloze / wordFormation / gapFill：按 '/' 或 'OR' 切分备选，再展开每个备选内的括号可选项
+    alts: set[str] = set()
+    for chunk in _re.split(r"\bOR\b", cleaned_exp):
+        # 注意括号内可能含 '/'（如 lecturer at (a/the) university），先展开括号再按 '/' 切分
+        for expanded in _expand_parens(chunk):
+            for sub in expanded.split("/"):
+                n = _norm_word(sub)
+                if n:
+                    alts.add(n)
+    ok = bool(g_vars & alts)
+    return {"correct": ok, "points": 1 if ok else 0, "max_points": 1, "expected": cleaned_exp}
 
 
 def grade_answer(qtype: str, expected: str, given: str) -> bool:
-    """单题自动批改。
-
-    - 字母题：比对首字母（忽略大小写/粘连）；
-    - 填空/词形变换：expected 按 "/"、"OR" 切出可接受答案（"had / held" 表示
-      两个都对），任一归一化相等即对；
-    - 关键词改写（transform）：key 里的 "|" 标记句子空档位置而非备选——
-      接受「任一侧片段 / 两侧拼接的全句 / 片段包含在作答里」。
-    """
-    if given is None or not str(given).strip():
-        return False
-    if not expected:
-        return False
-    if qtype in _LETTER_TYPES:
-        return str(given).strip().upper()[:1] == expected.strip().upper()[:1]
-    g = _norm_word(given)
-    if qtype == "transform":
-        # key 结构：备选答案以 "OR" 分隔；每个备选内部 "|" 标记空档位置、
-        # "/" 标记可替换词（含 'd 缩写等）。接受「与某备选全句相等 / 命中
-        # 空档片段 / 与某备选高相似（缩写差异兜底）」。
-        import difflib
-
-        for alt in _re.split(r"\bOR\b", expected):
-            joined = _norm_word(alt)
-            if not joined:
-                continue
-            if g == joined or difflib.SequenceMatcher(None, g, joined).ratio() >= 0.85:
-                return True
-            for frag in _re.split(r"\|", alt):
-                f = _norm_word(frag)
-                if f and (g == f or (len(f) > 5 and f in g)):
-                    return True
-        return False
-    alts = {_norm_word(a) for a in _re.split(r"/|\bOR\b", expected)}
-    alts.discard("")
-    return g in alts
+    """单题自动批改布尔接口（向后兼容）：完全答对返回 True。"""
+    return bool(grade_answer_detail(qtype, expected, given)["correct"])
 
 
 class FceSubmissionStore:
@@ -327,11 +504,17 @@ class FceSubmissionStore:
             if not (q["answer"] or "").strip():
                 continue  # 无标准答案的题不计数
             total += 1
-            ok = grade_answer(q["type"], q["answer"], str(given))
+            res = grade_answer_detail(q["type"], q["answer"], str(given))
+            ok = res["correct"]
             score += 1 if ok else 0
-            detail.append(
-                {"qnum": q["qnum"], "given": str(given), "expected": q["answer"], "correct": ok}
-            )
+            detail.append({
+                "qnum": q["qnum"],
+                "given": str(given),
+                "expected": res["expected"],
+                "correct": ok,
+                "points": res["points"],
+                "max_points": res["max_points"],
+            })
 
         status = "pending" if is_essay else "auto"
         now = datetime.now(_tz.utc).isoformat(timespec="seconds")

@@ -8,6 +8,7 @@ import {
   estimateWeeklyPlanMinutes,
   isWeekendIso,
   itemHref,
+  pickWeekdayPoolStep,
   presetsForDate,
   suggestDailyPick,
 } from '../src/views/taskBudget.js'
@@ -34,11 +35,39 @@ test('单项耗时与跳转链接映射准确', () => {
   assert.equal(estimateItemMinutes({ type: 'boost', boost: { kind: 'memory' } }), 4)
 
   assert.equal(itemHref({ type: 'micro_listen' }), '#/microListen')
+  assert.equal(itemHref({ type: 'micro_listen', clip_id: 't1_p1_q1' }), '#/microListen?id=t1_p1_q1')
+  assert.equal(itemHref({ type: 'micro_listen', key: 'ml:t1_p1_q2' }), '#/microListen?id=t1_p1_q2')
   assert.equal(itemHref({ type: 'uoe_drill' }), '#/uoeDrill')
+  assert.equal(itemHref({ type: 'uoe_drill', set_id: 'col-01' }), '#/uoeDrill?id=col-01')
   assert.equal(itemHref({ type: 'nonfiction' }), '#/nonfiction')
+  assert.equal(itemHref({ type: 'nonfiction', article_id: 'nf-w1-02' }), '#/nonfiction?id=nf-w1-02')
+  assert.equal(itemHref({ type: 'nonfiction', key: 'nf:nf-w5-01' }), '#/nonfiction?id=nf-w5-01')
   assert.equal(itemHref({ type: 'video', video_id: 'abc123' }), '#/videoStudy?vid=abc123')
   assert.equal(itemHref({ type: 'nce2', lesson_id: 19 }), '#/nce2?lid=19')
+  assert.equal(itemHref({ type: 'nce2', key: 'nce2:21' }), '#/nce2?lid=21')
   assert.equal(itemHref({ type: 'lecture' }), '#/topics')
+})
+
+test('工作日防堆积推进项：工作日自动选最短待办周池专项，周末或已做则不催', () => {
+  const pool = [
+    { key: 'nf:nf-w1-01', type: 'nonfiction', text: 'Non-Fiction《Trees》', done: false },
+    { key: 'ml:t1_p1_q1', type: 'micro_listen', text: '微精听 Q1', done: false },
+  ]
+  // 周二（工作日）且今日未做任何周池专项 → 选 6 分钟的微精听并带深链
+  const step = pickWeekdayPoolStep(pool, '2026-12-08', [])
+  assert.equal(step.done, false)
+  assert.equal(step.countLeft, 2)
+  assert.equal(step.item.key, 'ml:t1_p1_q1')
+  assert.equal(step.item.href, '#/microListen?id=t1_p1_q1')
+
+  // 今日已完成 1 项结构化任务 → 今日推进达成
+  const stepDone = pickWeekdayPoolStep(pool, '2026-12-08', [
+    { key: 'nce2:19', type: 'nce2', done: true },
+  ])
+  assert.equal(stepDone.done, true)
+
+  // 周六不触发工作日推进格
+  assert.equal(pickWeekdayPoolStep(pool, '2026-12-12', []), null)
 })
 
 test('今日自选推荐：优先当日必清与短任务，不强塞课余泛读，凑齐约 20 分钟', () => {

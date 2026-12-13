@@ -53,6 +53,15 @@ export default defineConfig({
         entryFileNames: 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
+        manualChunks(id) {
+          if (id.includes('node_modules/epubjs') || id.includes('node_modules/jszip') || id.includes('node_modules/lodash') || id.includes('node_modules/@xmldom')) {
+            return 'epub-vendor'
+          }
+          if (id.includes('node_modules/marked') || id.includes('node_modules/dompurify')) {
+            return 'md-vendor'
+          }
+          return undefined
+        },
       },
     },
   },

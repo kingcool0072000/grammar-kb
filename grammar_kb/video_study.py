@@ -23,7 +23,13 @@ from typing import Optional
 
 from . import dbreg, patterns
 from .store_base import add_column, connect, loads_json
-from .audioutil import MAX_AUDIO_B64, transcode_for_safari
+from .audioutil import (
+    MAX_AUDIO_B64,
+    delete_submission_audio,
+    load_submission_audio_b64,
+    save_submission_audio,
+    transcode_for_safari,
+)
 from .clock import CN_TZ, today_cn
 
 logger = logging.getLogger(__name__)
@@ -59,7 +65,8 @@ CREATE TABLE IF NOT EXISTS video_retell (
     teacher_comment TEXT DEFAULT '',
     created_at      TEXT,
     graded_at       TEXT,
-    ref_kind        TEXT NOT NULL DEFAULT 'video'  -- video=视频复述 / pattern=句型复述
+    ref_kind        TEXT NOT NULL DEFAULT 'video',  -- video=视频复述 / pattern=句型复述
+    audio_path      TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_video_retell_user ON video_retell(user, created_at);
 """
@@ -242,19 +249,22 @@ def _vid_out(r: sqlite3.Row) -> dict:
     }
 
 
-def _retell_out(r: sqlite3.Row, with_audio: bool = False) -> dict:
+def _retell_out(r: sqlite3.Row, with_audio: bool = False, db_path: str = "") -> dict:
+    keys = r.keys()
     d = {
         "id": r["id"], "user": r["user"], "vid": r["vid"],
-        "video_title": (r["video_title"] or "") if "video_title" in r.keys() else "",
+        "video_title": (r["video_title"] or "") if "video_title" in keys else "",
         "mime": r["mime"], "duration_sec": r["duration_sec"],
         "status": r["status"], "teacher_score": r["teacher_score"],
         "teacher_comment": r["teacher_comment"],
         "created_at": r["created_at"], "graded_at": r["graded_at"],
         # 老库迁移前的行无该列，按 video 归类（存量行本就全是视频复述）
-        "ref_kind": (r["ref_kind"] if "ref_kind" in r.keys() else "") or "video",
+        "ref_kind": (r["ref_kind"] if "ref_kind" in keys else "") or "video",
     }
     if with_audio:
-        d["audio_b64"] = r["audio_b64"]
+        ap = r["audio_path"] if "audio_path" in keys else ""
+        ab = r["audio_b64"] if "audio_b64" in keys else ""
+        d["audio_b64"] = load_submission_audio_b64(db_path, ap, ab) if db_path else ab
     return d
 
 
@@ -284,10 +294,13 @@ class VideoStore:
 
     @staticmethod
     def _migrate_ref_kind(conn: sqlite3.Connection) -> None:
-        """老库补列（ref_kind 后加的字段，ALTER 幂等；存量行默认 'video' 不动）。"""
+        """老库补列（ref_kind / audio_path 后加的字段，ALTER 幂等）。"""
         add_column(conn, "video_retell", "ref_kind",
                    "ALTER TABLE video_retell"
                    " ADD COLUMN ref_kind TEXT NOT NULL DEFAULT 'video'")
+        add_column(conn, "video_retell", "audio_path",
+                   "ALTER TABLE video_retell"
+                   " ADD COLUMN audio_path TEXT NOT NULL DEFAULT ''")
 
     @staticmethod
     def _seed(conn: sqlite3.Connection) -> None:
@@ -421,12 +434,14 @@ class VideoStore:
             self._require_today_boost(user, f"retell:{pid}")
             with self._connect() as conn:
                 cur = conn.execute(
-                    "INSERT INTO video_retell (user, vid, audio_b64, mime,"
+                    "INSERT INTO video_retell (user, vid, audio_b64, audio_path, mime,"
                     " duration_sec, status, ref_kind, created_at)"
-                    " VALUES (?,?,?,?,?,'pending','pattern',?)",
-                    (user, pid, audio_b64, mime or "audio/webm", dur, _now()),
+                    " VALUES (?,?,'','',?,?,'pending','pattern',?)",
+                    (user, pid, mime or "audio/webm", dur, _now()),
                 )
                 rid = cur.lastrowid
+                rel_path = save_submission_audio(self.db_path, "video_retell", rid, audio_b64, mime or "audio/webm")
+                conn.execute("UPDATE video_retell SET audio_path = ? WHERE id = ?", (rel_path, rid))
             try:
                 boost.record(user, _today(), f"retell:{pid}", "retell", passed=True)
             except Exception:  # noqa: BLE001  打卡失败不拦提交成功
@@ -434,8 +449,10 @@ class VideoStore:
                                pid, user, exc_info=True)
             with self._connect() as conn:
                 row = conn.execute(
-                    "SELECT * FROM video_retell WHERE id = ?", (rid,)).fetchone()
-            return _retell_out(row, with_audio=False)
+                    "SELECT id, user, vid, mime, duration_sec, status, teacher_score,"
+                    " teacher_comment, created_at, graded_at, ref_kind, audio_path"
+                    " FROM video_retell WHERE id = ?", (rid,)).fetchone()
+            return _retell_out(row, with_audio=False, db_path=self.db_path)
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT vid, enabled FROM video_item WHERE vid = ?", (vid,)).fetchone()
@@ -444,21 +461,30 @@ class VideoStore:
             if not row["enabled"]:
                 raise ValueError("该视频已下架，不能提交复述")
             cur = conn.execute(
-                "INSERT INTO video_retell (user, vid, audio_b64, mime,"
+                "INSERT INTO video_retell (user, vid, audio_b64, audio_path, mime,"
                 " duration_sec, status, ref_kind, created_at)"
-                " VALUES (?,?,?,?,?,'pending','video',?)",
-                (user, vid, audio_b64, mime or "audio/webm", dur, _now()),
+                " VALUES (?,?,'','',?,?,'pending','video',?)",
+                (user, vid, mime or "audio/webm", dur, _now()),
             )
+            rid = cur.lastrowid
+            rel_path = save_submission_audio(self.db_path, "video_retell", rid, audio_b64, mime or "audio/webm")
+            conn.execute("UPDATE video_retell SET audio_path = ? WHERE id = ?", (rel_path, rid))
             row = conn.execute(
-                "SELECT r.*, v.title AS video_title FROM video_retell r"
-                " JOIN video_item v ON v.vid = r.vid WHERE r.id = ?",
-                (cur.lastrowid,)).fetchone()
-        return _retell_out(row, with_audio=False)
+                "SELECT r.id, r.user, r.vid, r.mime, r.duration_sec, r.status,"
+                " r.teacher_score, r.teacher_comment, r.created_at, r.graded_at,"
+                " r.ref_kind, r.audio_path, v.title AS video_title"
+                " FROM video_retell r JOIN video_item v ON v.vid = r.vid WHERE r.id = ?",
+                (rid,)).fetchone()
+        return _retell_out(row, with_audio=False, db_path=self.db_path)
 
     def list_retells(self, user: Optional[str] = None,
                      status: Optional[str] = None, limit: int = 100) -> list[dict]:
-        sql = ("SELECT r.*, v.title AS video_title FROM video_retell r"
-               " LEFT JOIN video_item v ON v.vid = r.vid")
+        sql = (
+            "SELECT r.id, r.user, r.vid, r.mime, r.duration_sec, r.status,"
+            " r.teacher_score, r.teacher_comment, r.created_at, r.graded_at,"
+            " r.ref_kind, r.audio_path, v.title AS video_title"
+            " FROM video_retell r LEFT JOIN video_item v ON v.vid = r.vid"
+        )
         conds, args = [], []
         if user:
             conds.append("r.user = ?")
@@ -495,7 +521,7 @@ class VideoStore:
                 "SELECT r.*, v.title AS video_title FROM video_retell r"
                 " LEFT JOIN video_item v ON v.vid = r.vid WHERE r.id = ?",
                 (retell_id,)).fetchone()
-        return _retell_out(row, with_audio=with_audio) if row else None
+        return _retell_out(row, with_audio=with_audio, db_path=self.db_path) if row else None
 
     def retell_stats(self, user: str) -> dict[str, dict]:
         """某生逐视频复述统计：{vid: {n, best, pending, last_at, last_comment}}。
@@ -563,5 +589,10 @@ class VideoStore:
 
     def delete_retell(self, retell_id: int) -> bool:
         with self._connect() as conn:
+            old = conn.execute(
+                "SELECT audio_path FROM video_retell WHERE id = ?", (retell_id,)
+            ).fetchone()
             cur = conn.execute("DELETE FROM video_retell WHERE id = ?", (retell_id,))
-            return cur.rowcount > 0
+        if cur.rowcount > 0 and old:
+            delete_submission_audio(self.db_path, old["audio_path"])
+        return cur.rowcount > 0

@@ -70,7 +70,7 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     from fastapi.responses import JSONResponse, ORJSONResponse
 
     from ..exam_store import ExamStore, default_exam_db_path
-    from ..auth import UserStore, make_token, read_token
+    from ..auth import UserStore, login_limiter, make_token, read_token
     from ..fce_query import FcePaperStore, FceSubmissionStore
     from ..library import LibraryStore
     from ..reading import ReadingStore
@@ -204,6 +204,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
                         # 词光插画/录音：<img>/<audio> 带不上 Authorization。
                         # 内容是 CC BY 公开素材，不是学生进度。
                         "/atlas-media",)
+    guwen_upstream = os.environ.get("GRAMMAR_KB_GUWEN_UPSTREAM", "").strip()
+    _AUTH_OPEN_PREFIXES = ("/guwen", "/guwen/") if guwen_upstream else ()
     # 学生角色可访问的 (method, path 前缀)：背单词所需数据 + 提交成绩 + FCE 真题练习
     _STUDENT_ALLOW = (
         ("GET", "/stats"),
@@ -311,7 +313,8 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         if request.method == "OPTIONS":
             return await call_next(request)
         path = request.url.path.rstrip("/") or "/"
-        if path in _AUTH_OPEN or path.startswith(_STATIC_PREFIXES):
+        if (path in _AUTH_OPEN or path.startswith(_STATIC_PREFIXES)
+                or (_AUTH_OPEN_PREFIXES and path.startswith(_AUTH_OPEN_PREFIXES))):
             return await call_next(request)
         auth_header = request.headers.get("Authorization", "")
         token = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
@@ -341,10 +344,16 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
         return await call_next(request)
 
     @app.post("/auth/login")
-    def auth_login(rec: LoginIn):
+    def auth_login(rec: LoginIn, request: fastapi.Request):
+        client_ip = (request.client.host if request.client else "") or "unknown"
+        rate_key = f"{client_ip}:{rec.user}"
+        if not login_limiter.check_allowed(rate_key):
+            raise HTTPException(status_code=429, detail="登录失败次数过多，请 5 分钟后再试")
         role = users.verify(rec.user, rec.password)
         if role is None:
+            login_limiter.record_failure(rate_key)
             raise HTTPException(status_code=401, detail="用户名或密码错误")
+        login_limiter.clear(rate_key)
         return _ok({"user": rec.user, "role": role, "token": make_token(rec.user, role)})
 
     @app.get("/me/birthday")
@@ -443,6 +452,43 @@ def create_app(db_path: Optional[str] = None, exam_db_path: Optional[str] = None
     register_fce_think(app, ctx)
     # 做题 SOP 错题断点贴标与教师审计
     register_sop(app, ctx)
+
+    # 可选：/guwen 反向代理（生产配置 GRAMMAR_KB_GUWEN_UPSTREAM=http://127.0.0.1:8765 时开启，消除线上脏工作区）
+    if guwen_upstream:
+        import httpx as _httpx
+        from starlette.responses import Response as _ProxyResponse
+
+        @app.api_route("/guwen", methods=["GET"], include_in_schema=False)
+        @app.api_route(
+            "/guwen/{path:path}",
+            methods=["GET", "POST", "PUT", "DELETE", "PATCH"],
+            include_in_schema=False,
+        )
+        async def _guwen_proxy(request: fastapi.Request, path: str = ""):
+            url = "/" + path
+            try:
+                async with _httpx.AsyncClient(base_url=guwen_upstream, timeout=30) as cli:
+                    r = await cli.request(
+                        request.method,
+                        url,
+                        headers={
+                            k: v for k, v in request.headers.items()
+                            if k.lower() not in ("host", "content-length")
+                        },
+                        params=dict(request.query_params),
+                        content=await request.body(),
+                    )
+                    skip = {"content-encoding", "content-length", "transfer-encoding", "connection"}
+                    return _ProxyResponse(
+                        r.content,
+                        status_code=r.status_code,
+                        headers={k: v for k, v in r.headers.items() if k.lower() not in skip},
+                        media_type=r.headers.get("content-type"),
+                    )
+            except Exception as exc:
+                import logging
+                logging.getLogger("grammar_kb").exception("guwen proxy error: %s", exc)
+                return JSONResponse({"detail": "guwen upstream unavailable"}, status_code=502)
 
     # ---- 静态前端（可选）：web/dist 构建产物由本进程直接服务 ----
     # 前端以 /api 调后端；开发期走 Vite 代理（剥前缀），部署期由下面
