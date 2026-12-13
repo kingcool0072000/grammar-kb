@@ -1,0 +1,365 @@
+{
+  "entries": [],
+  "questions": [
+    {
+      "topic": "定语从句",
+      "stem": "The girl ____ won first prize in the speech competition is my deskmate.",
+      "options": [
+        "who",
+        "which",
+        "whom",
+        "whose"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主句 The girl is my deskmate，中间为限制性定语从句修饰先行词 The girl。\n② 锚点：先行词 The girl 指人，且从句缺主语（直接接谓语 won）。\n③ 约束：指人且在定语从句中作主语，关系代词选 who（或 that）。\n④ 答案：A. who（B which 指物；C whom 只作宾语不作主语；D whose 表所属，后须接名词）。"
+    },
+    {
+      "topic": "定语从句",
+      "stem": "This is the small village ____ my grandfather grew up sixty years ago.",
+      "options": [
+        "which",
+        "where",
+        "that",
+        "what"
+      ],
+      "answer": "B",
+      "explain": "① 结构：先行词为 the small village，后接定语从句 my grandfather grew up sixty years ago。\n② 锚点：从句主谓完整（grow up 为不及物短语，不缺宾语），先行词在从句中作地点状语（in the village）。\n③ 约束：表地点状语用关系副词 where（= in which）。\n④ 答案：B. where（A/C which 与 that 作主语或宾语，此处从句不缺宾语；D what 不能引导定语从句）。"
+    },
+    {
+      "topic": "定语从句",
+      "stem": "That's the most inspiring documentary ____ I have ever watched.",
+      "options": [
+        "which",
+        "who",
+        "that",
+        "what"
+      ],
+      "answer": "C",
+      "explain": "① 结构：先行词为 the most inspiring documentary，后接定语从句，从句 watched 缺宾语。\n② 锚点：先行词被最高级 the most inspiring 修饰 → 定语从句只能用 that，不用 which。\n③ 约束：that 指物且在从句中作 watched 的宾语。\n④ 答案：C. that（A 先行词含最高级时忌用 which；B who 只指人；D what 不能引导定语从句）。"
+    },
+    {
+      "topic": "宾语从句",
+      "stem": "Could you please tell me ____?",
+      "options": [
+        "where is the nearest post office",
+        "where was the nearest post office",
+        "how can I get to the post office",
+        "where the nearest post office is"
+      ],
+      "answer": "D",
+      "explain": "① 结构：Could you please tell me 后接特殊疑问词引导的宾语从句。\n② 锚点：宾语从句三大铁律之一——必须用「陈述语序」（连接词 + 主语 + 谓语）。\n③ 约束：Could 此处表委婉请求而非过去时，从句询问客观位置用一般现在时 is。\n④ 答案：D. where the nearest post office is（A/B/C 均为疑问语序，将 is/was/can 置于主语前，不符合宾语从句规则）。"
+    },
+    {
+      "topic": "宾语从句",
+      "stem": "I'm not sure ____ he will come to the party tonight, because he has a fever.",
+      "options": [
+        "whether",
+        "that",
+        "what",
+        "which"
+      ],
+      "answer": "A",
+      "explain": "① 结构：I'm not sure 后接宾语从句，从句主谓状完整（he will come to the party tonight）。\n② 锚点：not sure（不确定）+ because he has a fever 提示语义为“是否”。\n③ 约束：从句不缺成分且表疑问“是否”，用连词 whether（或 if）。\n④ 答案：A. whether（B that 表肯定事实，与 not sure 矛盾；C/D what/which 须在从句中充当成分，而此从句成分完整）。"
+    },
+    {
+      "topic": "宾语从句",
+      "stem": "The teacher asked Tim why ____ late for the morning assembly.",
+      "options": [
+        "was he",
+        "he was",
+        "is he",
+        "he is"
+      ],
+      "answer": "B",
+      "explain": "① 结构：asked Tim 后接 why 引导的宾语从句。\n② 锚点：宾语从句需同时满足「陈述语序」和「主过从过」（主句 asked 为过去时）。\n③ 约束：主语 he 在前，be 动词用过去式 was，构成 he was。\n④ 答案：B. he was（A/C 语序错误，用了疑问语序；D he is 未与主句过去时 asked 保持时态呼应）。"
+    },
+    {
+      "topic": "状语从句",
+      "stem": "____ it was raining heavily, the volunteers still delivered meals to the elderly on time.",
+      "options": [
+        "Because",
+        "Unless",
+        "Although",
+        "Since"
+      ],
+      "answer": "C",
+      "explain": "① 结构：逗号连接主从复合句，前句“雨下得很大”，后句“志愿者仍按时送餐”。\n② 锚点：前后分句形成明显让步转折（大雨 vs 仍按时送达），且句中无 but。\n③ 约束：引导让步状语从句用 Although（注意英语中 although 与 but 不可连用）。\n④ 答案：C. Although（A/D 表原因，逻辑相反；B 表条件“除非”，语义不通）。"
+    },
+    {
+      "topic": "状语从句",
+      "stem": "You won't make real progress in speaking ____ you practice talking aloud every day.",
+      "options": [
+        "if",
+        "because",
+        "so that",
+        "unless"
+      ],
+      "answer": "D",
+      "explain": "① 结构：主句否定（won't make real progress），空格引导条件状语从句。\n② 锚点：语义为“除非你每天大声练习，否则不会有真正进步” → 否定条件连词 unless（= if...not）。\n③ 约束：从句为肯定陈述 you practice，与 unless 搭配语义完整。\n④ 答案：D. unless（A if 表“如果”，代入后意思变成“如果每天练就不会进步”，逻辑相反；B 表原因；C 表目的）。"
+    },
+    {
+      "topic": "状语从句",
+      "stem": "He spoke slowly and clearly ____ everyone in the back row could hear him.",
+      "options": [
+        "so that",
+        "in order to",
+        "such that",
+        "even though"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主句 He spoke slowly and clearly，空格后接完整句子 everyone... could hear him。\n② 锚点：说话慢而清晰是为了让后排人听清，且后句含情态动词 could → 目的状语从句。\n③ 约束：so that 后接完整从句；in order to 后只能接动词原形。\n④ 答案：A. so that（B 后须接动词原形不能接句子；C 无此连词搭配；D 表让步“尽管”，逻辑不符）。"
+    },
+    {
+      "topic": "非谓语动词",
+      "stem": "My doctor advised me ____ more water and get enough sleep every night.",
+      "options": [
+        "drink",
+        "to drink",
+        "drinking",
+        "drank"
+      ],
+      "answer": "B",
+      "explain": "① 结构：主句谓语 advised，宾语 me，空格处作宾语补足语（并与后文 get 并列）。\n② 锚点：固定动词句型 advise sb to do sth（建议某人做某事）。\n③ 约束：advise 后接人作宾语时必须用带 to 的不定式 to drink。\n④ 答案：B. to drink（A 缺 to；C advise doing 仅用于无宾语时；D 过去式不能作宾补）。"
+    },
+    {
+      "topic": "非谓语动词",
+      "stem": "Would you mind ____ the window? It's a bit stuffy in here.",
+      "options": [
+        "open",
+        "to open",
+        "opening",
+        "opened"
+      ],
+      "answer": "C",
+      "explain": "① 结构：Would you mind... 礼貌请求句型，mind 后缺宾语。\n② 锚点：动词 mind（介意）属于只接动名词（V-ing）作宾语的高频动词。\n③ 约束：open 直接加 ing 变为 opening，构成 mind doing sth。\n④ 答案：C. opening（A 动词原形错误；B 不定式不可接在 mind 后；D 过去分词逻辑与语法均不符）。"
+    },
+    {
+      "topic": "非谓语动词",
+      "stem": "____ more about local history, we visited the provincial museum yesterday.",
+      "options": [
+        "Learn",
+        "Learned",
+        "Learning",
+        "To learn"
+      ],
+      "answer": "D",
+      "explain": "① 结构：逗号后为主句 we visited the provincial museum，句首短语表“参观博物馆的目的”。\n② 锚点：主句动作 visited 的目的是“了解更多当地历史” → 目的状语用动词不定式 To do。\n③ 约束：句首不定式 To learn 首字母大写，逻辑主语与主句主语 we 一致。\n④ 答案：D. To learn（A 动词原形无连词不能独立放句首；B 过去分词表被动/完成；C 动名词/现在分词不表目的）。"
+    },
+    {
+      "topic": "非谓语动词",
+      "stem": "The boy ____ next to the window is our new exchange student from Canada.",
+      "options": [
+        "sitting",
+        "sat",
+        "to sit",
+        "sits"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主句已有系动词 is，故 The boy 与 is 之间只能用非谓语动词作后置定语。\n② 锚点：The boy 与 sit（坐）之间是主动且正在进行的关系 → 现在分词 sitting。\n③ 约束：sit 为重读闭音节，双写 t 加 ing 为 sitting。\n④ 答案：A. sitting（B 过去分词表被动或完成，sit 无被动义；C 不定式表将来；D 三单谓语会导致一句双谓语错误）。"
+    },
+    {
+      "topic": "情态动词",
+      "stem": "— Must I hand in the book report today?\n— No, you ____. You can submit it before Friday.",
+      "options": [
+        "mustn't",
+        "needn't",
+        "can't",
+        "shouldn't"
+      ],
+      "answer": "B",
+      "explain": "① 结构：Must 开头的一般疑问句，答句以 No 开头并补充“周五前交即可”。\n② 锚点：Must 提问的否定回答固定用 No, you needn't / don't have to（不必）。\n③ 约束：mustn't 意为“禁止”，绝不能用来表示“不必”。\n④ 答案：B. needn't（A mustn't 表严令禁止，语义错误；C can't 表不能；D shouldn't 表不应该，均不匹配“周五前交即可”）。"
+    },
+    {
+      "topic": "情态动词",
+      "stem": "That tall man over there ____ be Mr. Li—he went to Guangzhou on business this morning.",
+      "options": [
+        "mustn't",
+        "needn't",
+        "can't",
+        "may not"
+      ],
+      "answer": "C",
+      "explain": "① 结构：破折号后给出明确依据（今早去了广州出差），前句对远处那人身份做否定推测。\n② 锚点：有确凿证据的否定推测“绝对不可能是” → 固定用情态动词 can't。\n③ 约束：can't be 表示“不可能是”，语气笃定。\n④ 答案：C. can't（A mustn't 表禁止不表推测；B needn't 表不必；D may not 表“可能不是”，语气太弱与确凿事实不符）。"
+    },
+    {
+      "topic": "情态动词",
+      "stem": "All passengers ____ fasten their seat belts before the plane takes off.",
+      "options": [
+        "may",
+        "might",
+        "could",
+        "must"
+      ],
+      "answer": "D",
+      "explain": "① 结构：before 引导时间状语从句，主句表达飞行安全强制规定。\n② 锚点：fasten their seat belts（系好安全带）+ plane takes off（飞机起飞）属于强制性义务。\n③ 约束：表达必须遵守的安全规定，情态动词选 must。\n④ 答案：D. must（A/B may/might 表允许或推测，约束力太弱；C could 表能力或委婉请求，不合航空强制规定）。"
+    },
+    {
+      "topic": "被动语态",
+      "stem": "Teenagers should ____ to make their own decisions about hobbies and study plans.",
+      "options": [
+        "be allowed",
+        "allow",
+        "be allowing",
+        "have allowed"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主语 Teenagers（青少年）是动作 allow（允许）的承受者，前有情态动词 should。\n② 锚点：情态动词被动语态公式 → 情态动词 + be + 过去分词（done）。\n③ 约束：should 后接 be allowed，构成 be allowed to do sth。\n④ 答案：A. be allowed（B/C/D 均为主动形式，逻辑上应为“青少年被允许”而非“青少年允许别人”）。"
+    },
+    {
+      "topic": "被动语态",
+      "stem": "The classroom looks so bright now because the windows ____ this morning.",
+      "options": [
+        "cleaned",
+        "were cleaned",
+        "are cleaning",
+        "clean"
+      ],
+      "answer": "B",
+      "explain": "① 结构：because 引导原因状语从句，从句主语 the windows（窗户）与 clean 为被动关系。\n② 锚点：this morning（今天早上）锁定过去时间 + 被动关系 → 一般过去时被动 were/was done。\n③ 约束：主语 the windows 为复数，助动词用 were，构成 were cleaned。\n④ 答案：B. were cleaned（A/C/D 均为主动语态，窗户不能自己擦自己）。"
+    },
+    {
+      "topic": "被动语态",
+      "stem": "English ____ as a working language in many international organizations around the world.",
+      "options": [
+        "uses",
+        "used",
+        "is used",
+        "is using"
+      ],
+      "answer": "C",
+      "explain": "① 结构：主语 English（英语）与动词 use 构成被动关系，后接 as a working language。\n② 锚点：描述全球普遍事实 → 一般现在时被动 am/is/are + done。\n③ 约束：English 为不可数名词作主语，助动词用 is，构成 is used。\n④ 答案：C. is used（A/B/D 均为主动语态，英语只能“被使用”）。"
+    },
+    {
+      "topic": "比较级与最高级",
+      "stem": "The harder you work on your pronunciation, the ____ your spoken English will become.",
+      "options": [
+        "good",
+        "well",
+        "best",
+        "better"
+      ],
+      "answer": "D",
+      "explain": "① 结构：「the + 比较级..., the + 比较级...」固定句型，意为“越……，就越……”。\n② 锚点：句首 The harder 触发后半句必须用 the + 比较级，且系动词 become 后需形容词。\n③ 约束：good 的比较级为不规则变化 better。\n④ 答案：D. better（A/B 为原级，不符合比较级句型；C 为最高级，此处无三者以上范围）。"
+    },
+    {
+      "topic": "比较级与最高级",
+      "stem": "Of all the mountains I have ever climbed, Mount Huangshan is by far ____.",
+      "options": [
+        "the most breathtaking",
+        "more breathtaking",
+        "most breathtaking",
+        "much breathtaking"
+      ],
+      "answer": "A",
+      "explain": "① 结构：句首介词短语 Of all the mountains 划定三者以上比较范围，主句 is by far 后缺表语。\n② 锚点：Of all...（在所有……之中）+ by far 强化最高级 → 必须用 the + 形容词最高级。\n③ 约束：breathtaking 为多音节词，最高级为 the most breathtaking，不可省略定冠词 the。\n④ 答案：A. the most breathtaking（B 为比较级；C 漏掉最高级定冠词 the；D much 修饰比较级而非原级）。"
+    },
+    {
+      "topic": "比较级与最高级",
+      "stem": "This electric car runs much ____ than the old petrol model.",
+      "options": [
+        "quiet",
+        "more quietly",
+        "most quietly",
+        "quietly"
+      ],
+      "answer": "B",
+      "explain": "① 结构：主语 This electric car，实义动词 runs，后有修饰词 much 与比较标志 than。\n② 锚点：much + 比较级 + than 锁定比较级；修饰实义动词 runs 必须用副词 quietly。\n③ 约束：quietly 为多音节副词，比较级前加 more，构成 more quietly。\n④ 答案：B. more quietly（A 形容词原级；C 最高级与 than 冲突；D 副词原级，未变比较级）。"
+    },
+    {
+      "topic": "主谓一致",
+      "stem": "Neither the coach nor the players ____ satisfied with the result of yesterday's match.",
+      "options": [
+        "was",
+        "is",
+        "were",
+        "are"
+      ],
+      "answer": "C",
+      "explain": "① 结构：Neither...nor... 连接并列主语，句尾有时间词 yesterday's match。\n② 锚点：Neither A nor B 遵循「就近原则」，谓语单复数由离它最近的 B（the players）决定。\n③ 约束：the players 为复数，且 yesterday's match 提示过去时，be 动词用 were。\n④ 答案：C. were（A was 误按单数 the coach 一致；B/D 为现在时，与 yesterday 冲突）。"
+    },
+    {
+      "topic": "主谓一致",
+      "stem": "The number of students joining the robotics club ____ doubled since last semester.",
+      "options": [
+        "have",
+        "are",
+        "were",
+        "has"
+      ],
+      "answer": "D",
+      "explain": "① 结构：主语核心词为 The number（……的数量），of students... 为后置定语，后接 doubled。\n② 锚点：辨析 the number of（……的数量，谓语用单数）与 a number of（许多，谓语用复数），且 since last semester 触发现在完成时。\n③ 约束：主语视为单数，现在完成时助动词用 has。\n④ 答案：D. has（A 误受复数名词 students 干扰；B/C 系动词与主动义 doubled 不构成正确完成时）。"
+    },
+    {
+      "topic": "主谓一致",
+      "stem": "Mr. Green, together with his two daughters, ____ going to visit the science fair this Sunday.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主语 Mr. Green 后紧跟插入语 together with his two daughters，后接 going to visit。\n② 锚点：A together with / with / as well as B 遵循「就远原则」，谓语只与前面主语 A 一致。\n③ 约束：真正主语 Mr. Green 为单数，this Sunday 表将来，be going to 用 is。\n④ 答案：A. is（B/C 误受复数 daughters 干扰；D have 不能与 going to 构成将来时）。"
+    },
+    {
+      "topic": "虚拟语气",
+      "stem": "If I ____ you, I would accept that scholarship opportunity without hesitation.",
+      "options": [
+        "am",
+        "were",
+        "was being",
+        "will be"
+      ],
+      "answer": "B",
+      "explain": "① 结构：If 引导非真实条件句，主句为 would accept（would + 动词原形）。\n② 锚点：与现在事实相反的虚拟语气（我不可能成为你）→ If 从句用一般过去时，be 动词一律用 were。\n③ 约束：主语为 I，正式英语与考试标准中虚拟条件句 be 动词固定选 were。\n④ 答案：B. were（A/D 为真实条件时态，与主句 would accept 冲突；C 过去进行时不符合虚拟公式）。"
+    },
+    {
+      "topic": "虚拟语气",
+      "stem": "I wish I ____ how to play the guitar so I could join the school band.",
+      "options": [
+        "know",
+        "will know",
+        "knew",
+        "have known"
+      ],
+      "answer": "C",
+      "explain": "① 结构：I wish 后接省略 that 的宾语从句，后文 so I could join 说明当前并不会弹吉他。\n② 锚点：wish 表达与现在事实相反的愿望 → 宾语从句谓语退一格，用一般过去时。\n③ 约束：know 的过去式为 knew。\n④ 答案：C. knew（A/B/D 均为现在或将来时态，未按 wish 虚拟语气规则回退时态）。"
+    },
+    {
+      "topic": "介词与冠词",
+      "stem": "My cousin is ____ honest boy who always returns anything he finds.",
+      "options": [
+        "a",
+        "the",
+        "/",
+        "an"
+      ],
+      "answer": "D",
+      "explain": "① 结构：主系表句，表语为可数名词单数 honest boy，泛指“一个诚实的男孩”。\n② 锚点：不定冠词 a/an 取决于紧邻词的「首音素」而非首字母；honest 的 h 不发音，以元音音素 /ɒ/ 开头。\n③ 约束：元音音素前用不定冠词 an。\n④ 答案：D. an（A 误看首字母 h 而选 a；B the 表特指，此处为泛指身份；C 可数名词单数不能裸奔）。"
+    },
+    {
+      "topic": "介词与冠词",
+      "stem": "The charity concert will take place ____ the evening of October 15th.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "by"
+      ],
+      "answer": "A",
+      "explain": "① 结构：时间状语 ____ the evening of October 15th，修饰 will take place。\n② 锚点：泛指早中晚用 in the evening，但一旦具体到「某一天的」早中晚（of October 15th）→ 介词必须改用 on。\n③ 约束：具体日期的上午/下午/晚上固定搭配 on。\n④ 答案：A. on（B in 仅用于泛指 in the evening；C at 用于具体钟点；D by 表“到……为止”，语义不符）。"
+    },
+    {
+      "topic": "介词与冠词",
+      "stem": "Don't be afraid ____ making mistakes when you practice speaking a foreign language.",
+      "options": [
+        "to",
+        "of",
+        "with",
+        "for"
+      ],
+      "answer": "B",
+      "explain": "① 结构：否定祈使句 Don't be afraid ____ making mistakes，后接动名词 making。\n② 锚点：形容词 afraid 固定搭配：be afraid of doing sth（害怕做某事，后接动名词）或 be afraid to do sth（后接动词原形）。\n③ 约束：空格后为动名词 making，必须选介词 of。\n④ 答案：B. of（A to 后应接动词原形 make，不接 making；C/D with 与 for 均不与 afraid 构成该搭配）。"
+    }
+  ]
+}

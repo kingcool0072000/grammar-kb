@@ -559,6 +559,146 @@
       "example_en": "The players warm up for twenty minutes before every match.",
       "example_zh": "每场比赛前，球员们热身二十分钟。",
       "level": "初中"
+    },
+    {
+      "phrase": "a piece of cake",
+      "meaning_zh": "小菜一碟；轻而易举的事",
+      "example_en": "For someone who practices every day, this piano piece is a piece of cake.",
+      "example_zh": "对于每天练习的人来说，这首钢琴曲简直是小菜一碟。",
+      "level": "中考"
+    },
+    {
+      "phrase": "once in a blue moon",
+      "meaning_zh": "千载难逢；极少",
+      "example_en": "My uncle lives abroad, so we only see him once in a blue moon.",
+      "example_zh": "我叔叔住在国外，所以我们很少见到他。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "under the weather",
+      "meaning_zh": "身体不适；有点不舒服",
+      "example_en": "I'm feeling a bit under the weather today, so I'll stay home and rest.",
+      "example_zh": "我今天觉得有点不舒服，所以在家休息。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "cost an arm and a leg",
+      "meaning_zh": "非常昂贵；花大价钱",
+      "example_en": "Repairing the damaged car engine cost an arm and a leg.",
+      "example_zh": "修理受损的汽车发动机花了一大笔钱。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "hit the books",
+      "meaning_zh": "埋头苦读；用功学习",
+      "example_en": "Final exams start next week, so I really need to hit the books tonight.",
+      "example_zh": "下周就要期末考试了，今晚我真得埋头苦读了。",
+      "level": "中考"
+    },
+    {
+      "phrase": "in the long run",
+      "meaning_zh": "从长远来看",
+      "example_en": "Buying a quality bicycle costs more now, but it saves money in the long run.",
+      "example_zh": "买一辆质量好的自行车现在花钱多，但从长远来看更省钱。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "out of the blue",
+      "meaning_zh": "出乎意料地；突然地",
+      "example_en": "An old classmate called me completely out of the blue after five years.",
+      "example_zh": "五年后，一位老同学毫无预兆地突然给我打来电话。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "on the tip of one's tongue",
+      "meaning_zh": "话到嘴边（却一时想不起来）",
+      "example_en": "Wait—I know the actor's name! It's right on the tip of my tongue.",
+      "example_zh": "等等——我知道那位演员的名字！就在我嘴边，一时想不起来。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "take it for granted",
+      "meaning_zh": "认为……理所当然",
+      "example_en": "We shouldn't take it for granted that clean water will always be available.",
+      "example_zh": "我们不应理所当然地认为干净的水永远都会有。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "make ends meet",
+      "meaning_zh": "收支平衡；勉强维持生计",
+      "example_en": "With rising rent, many young families struggle to make ends meet.",
+      "example_zh": "随着房租上涨，许多年轻家庭勉强维持收支平衡。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "all ears",
+      "meaning_zh": "洗耳恭听；全神贯注地听",
+      "example_en": "Tell me about your trip to Yunnan—I'm all ears!",
+      "example_zh": "跟我讲讲你的云南之行吧——我洗耳恭听！",
+      "level": "中考"
+    },
+    {
+      "phrase": "kill two birds with one stone",
+      "meaning_zh": "一举两得；一箭双雕",
+      "example_en": "Cycling to work kills two birds with one stone: it saves money and keeps me fit.",
+      "example_zh": "骑车上班一举两得：既省钱又能保持健康。",
+      "level": "中考"
+    },
+    {
+      "phrase": "in the same boat",
+      "meaning_zh": "同舟共济；处境相同",
+      "example_en": "None of us has finished the report yet, so we are all in the same boat.",
+      "example_zh": "我们谁都还没写完报告，所以大家处境都一样。",
+      "level": "中考"
+    },
+    {
+      "phrase": "burn the midnight oil",
+      "meaning_zh": "熬夜工作或学习",
+      "example_en": "She had to burn the midnight oil to finish her science project on time.",
+      "example_zh": "为了按时完成科学项目，她不得不熬夜赶工。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "by heart",
+      "meaning_zh": "凭记忆；背熟",
+      "example_en": "The little girl has learned the whole poem by heart.",
+      "example_zh": "这个小女孩已经把整首诗背得滚瓜烂熟。",
+      "level": "中考"
+    },
+    {
+      "phrase": "in vain",
+      "meaning_zh": "徒劳地；白费力气",
+      "example_en": "They searched for the lost key for two hours, but all their efforts were in vain.",
+      "example_zh": "他们找了两个小时丢失的钥匙，但一切努力都白费了。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "at first sight",
+      "meaning_zh": "乍一看；初看时",
+      "example_en": "The puzzle looks simple at first sight, but it is actually quite tricky.",
+      "example_zh": "这道谜题乍一看很简单，但其实相当棘手。",
+      "level": "中考"
+    },
+    {
+      "phrase": "make a difference",
+      "meaning_zh": "有影响；起重要作用",
+      "example_en": "Even small actions like recycling can make a big difference to our planet.",
+      "example_zh": "即使是垃圾回收这样的小举动，也能对地球产生巨大影响。",
+      "level": "中考"
+    },
+    {
+      "phrase": "take advantage of",
+      "meaning_zh": "利用（机会、条件等）",
+      "example_en": "You should take advantage of the school library to improve your reading.",
+      "example_zh": "你应该充分利用学校图书馆来提高阅读能力。",
+      "level": "FCE"
+    },
+    {
+      "phrase": "lose one's temper",
+      "meaning_zh": "发脾气；动怒",
+      "example_en": "Try to stay calm and don't lose your temper over such a small mistake.",
+      "example_zh": "尽量保持冷静，不要为这么小的失误发脾气。",
+      "level": "中考"
     }
   ],
   "questions": [
@@ -1521,6 +1661,246 @@
       ],
       "answer": "A",
       "explain": "warm up 指运动前热身，也可指天气变暖。"
+    },
+    {
+      "topic": "a piece of cake",
+      "stem": "Don't worry about the English quiz—you've studied so hard that it will be ____.",
+      "options": [
+        "a piece of cake",
+        "a cup of tea",
+        "a drop in the ocean",
+        "a storm in a teacup"
+      ],
+      "answer": "A",
+      "explain": "① 结构：so...that... 结果状语从句，从句为主系表结构，will be 后缺表语习语。\n② 锚点：Don't worry（别担心）+ studied so hard（学得很刻苦）提示测验会“轻而易举”。\n③ 约束：a piece of cake 作表语形容事情非常简单，契合鼓励语境。\n④ 答案：A. a piece of cake（B 某人喜欢的事物，常用于否定；C 沧海一粟；D 小题大做，均不合题意）。"
+    },
+    {
+      "topic": "once in a blue moon",
+      "stem": "Tom hates fast food, so he only eats a burger ____.",
+      "options": [
+        "around the clock",
+        "once in a blue moon",
+        "in no time",
+        "for the time being"
+      ],
+      "answer": "B",
+      "explain": "① 结构：so 连接结果并列句，后分句主谓宾完整，句尾缺频率状语习语。\n② 锚点：hates fast food（讨厌快餐）+ only（仅仅）提示吃汉堡的频率“极低”。\n③ 约束：once in a blue moon 意为“千载难逢/极少”，直接作状语修饰 eats。\n④ 答案：B. once in a blue moon（A 昼夜不停地；C 立刻/很快；D 暂时，均与极少吃快餐矛盾）。"
+    },
+    {
+      "topic": "under the weather",
+      "stem": "Lucy didn't come to basketball practice today because she was feeling a bit ____.",
+      "options": [
+        "over the moon",
+        "on cloud nine",
+        "under the weather",
+        "in hot water"
+      ],
+      "answer": "C",
+      "explain": "① 结构：because 引导原因状语从句，系动词 feeling 后缺形容身体状态的表语习语。\n② 锚点：didn't come to basketball practice（没来训练）+ a bit 提示“身体略有不适”。\n③ 约束：feel under the weather 为固定搭配，表示感觉身体不舒服。\n④ 答案：C. under the weather（A 欣喜若狂；B 乐不可支；D 陷入麻烦/困境，均不表示生病不适）。"
+    },
+    {
+      "topic": "cost an arm and a leg",
+      "stem": "I'd love to buy that professional camera, but it ____, so I'll keep saving.",
+      "options": [
+        "breaks the ice",
+        "hits the nail on the head",
+        "rings a bell",
+        "costs an arm and a leg"
+      ],
+      "answer": "D",
+      "explain": "① 结构：but 连接转折并列句，it 指代相机，后缺谓语动词短语，so 引导结果“继续攒钱”。\n② 锚点：keep saving（继续攒钱）说明相机“极其昂贵”。\n③ 约束：主语 it 为第三人称单数，一般现在时动词 cost 加 s 变为 costs an arm and a leg。\n④ 答案：D. costs an arm and a leg（A 打破僵局；B 一针见血；C 听起来耳熟，均与价格无关）。"
+    },
+    {
+      "topic": "hit the books",
+      "stem": "With the midterm exams only three days away, we really need to ____ this weekend.",
+      "options": [
+        "hit the books",
+        "hit the road",
+        "hit the sack",
+        "hit the ceiling"
+      ],
+      "answer": "A",
+      "explain": "① 结构：With 复合结构作原因状语，主句 need to 后缺动词原形习语。\n② 锚点：midterm exams only three days away（离期中考试仅剩三天）指向“埋头苦读”。\n③ 约束：need to 后接动词原形，hit the books 意为用功复习、啃书本。\n④ 答案：A. hit the books（B 出发上路；C 上床睡觉；D 勃然大怒，均不合考前冲刺语境）。"
+    },
+    {
+      "topic": "in the long run",
+      "stem": "Learning a second language takes years of effort, but it will benefit you greatly ____.",
+      "options": [
+        "in the short cut",
+        "in the long run",
+        "in the first place",
+        "in the same way"
+      ],
+      "answer": "B",
+      "explain": "① 结构：but 连接转折并列句，后分句主谓宾完整，句尾缺时间视角状语。\n② 锚点：takes years of effort（需要数年努力）与 benefit you greatly（极大受益）呼应“从长远来看”。\n③ 约束：in the long run 为固定介词短语，意为“从长远来看”。\n④ 答案：B. in the long run（A 搭配错误，应为 take a shortcut；C 首先/当初；D 以同样方式，均不如 B 贴合长远回报）。"
+    },
+    {
+      "topic": "out of the blue",
+      "stem": "We hadn't heard from Jack for years, and then ____ he sent us an invitation to his wedding.",
+      "options": [
+        "out of order",
+        "out of breath",
+        "out of the blue",
+        "out of control"
+      ],
+      "answer": "C",
+      "explain": "① 结构：and then 连接顺承分句，空格作状语修饰后句 he sent us an invitation。\n② 锚点：hadn't heard from Jack for years（多年没音讯）提示突然收到请柬“完全出乎意料”。\n③ 约束：out of the blue 表示毫无征兆、突然地，可置于主语前作状语。\n④ 答案：C. out of the blue（A 出故障/次序混乱；B 上气不接下气；D 失控，均不表示突然意外）。"
+    },
+    {
+      "topic": "on the tip of one's tongue",
+      "stem": "Don't tell me the answer yet! I know the writer's name—it's right ____.",
+      "options": [
+        "at the top of my lungs",
+        "in the palm of my hand",
+        "at the back of my mind",
+        "on the tip of my tongue"
+      ],
+      "answer": "D",
+      "explain": "① 结构：破折号后解释说明，主语 it 指代 the writer's name，is right 后缺介词短语表语。\n② 锚点：Don't tell me yet! I know the name（别告诉我，我知道）指向“话到嘴边却一时叫不出”。\n③ 约束：主语为第一人称语境，物主代词用 my，构成 on the tip of my tongue。\n④ 答案：D. on the tip of my tongue（A 声嘶力竭地；B 尽在掌握；C 在脑海深处隐约记得，均不如 D 精准表达话到嘴边）。"
+    },
+    {
+      "topic": "take it for granted",
+      "stem": "Many children ____ that their parents will always be there to solve every problem for them.",
+      "options": [
+        "take it for granted",
+        "take it easy",
+        "take it seriously",
+        "take it apart"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主句谓语 + 形式宾语 it + that 引导的真正宾语从句。\n② 锚点：parents will always be there（父母总会在那儿）暗示孩子们把父母的付出“视作理所当然”。\n③ 约束：take it for granted that... 是经典形式宾语结构，主语 Many children 用原形 take。\n④ 答案：A. take it for granted（B 放轻松，不接 that 从句；C 认真对待；D 拆开，均不符合句型与句意）。"
+    },
+    {
+      "topic": "make ends meet",
+      "stem": "After losing his part-time job, he had to cut back on dining out just to ____.",
+      "options": [
+        "make a fortune",
+        "make ends meet",
+        "make room",
+        "make sense"
+      ],
+      "answer": "B",
+      "explain": "① 结构：just to 后接动词原形短语作目的状语。\n② 锚点：losing his part-time job（丢了兼职）+ cut back on dining out（减少外出就餐）指向“维持收支平衡”。\n③ 约束：不定式 to 后用原形，make ends meet 意为量入为出、勉强维持生计。\n④ 答案：B. make ends meet（A 发大财；C 腾出空间；D 有意义/讲得通，均不合省钱度日的语境）。"
+    },
+    {
+      "topic": "all ears",
+      "stem": "You said you have a great plan for the class charity sale? Go ahead—I'm ____.",
+      "options": [
+        "all thumbs",
+        "all smiles",
+        "all ears",
+        "all fingers"
+      ],
+      "answer": "C",
+      "explain": "① 结构：Go ahead（说吧）后接主系表句，I'm 后缺表语习语。\n② 锚点：You said you have a great plan + Go ahead 提示“洗耳恭听”。\n③ 约束：be all ears 为固定习语，专指全神贯注地听对方讲话。\n④ 答案：C. all ears（A 笨手笨脚；B 满面笑容；D 无此独立习语，应为 all fingers and thumbs 笨手笨脚）。"
+    },
+    {
+      "topic": "kill two birds with one stone",
+      "stem": "Listening to English podcasts while jogging lets me ____: I get fit and improve my listening.",
+      "options": [
+        "put all my eggs in one basket",
+        "cry over spilled milk",
+        "bite off more than I can chew",
+        "kill two birds with one stone"
+      ],
+      "answer": "D",
+      "explain": "① 结构：lets me 后接不带 to 的不定式动词原形短语，冒号后具体解释双重收获。\n② 锚点：get fit（强身健体）and improve my listening（提升听力）指向“一举两得”。\n③ 约束：let sb do sth 结构要求动词原形 kill，构成 kill two birds with one stone。\n④ 答案：D. kill two birds with one stone（A 孤注一掷；B 覆水难收徒懊悔；C 贪多嚼不烂，均与双重好处不符）。"
+    },
+    {
+      "topic": "in the same boat",
+      "stem": "Don't feel bad about struggling with physics—almost everyone in our study group is ____.",
+      "options": [
+        "in the same boat",
+        "on the same page",
+        "at the same time",
+        "in the same breath"
+      ],
+      "answer": "A",
+      "explain": "① 结构：破折号后为主系表结构，主语 almost everyone，is 后缺介词短语表语。\n② 锚点：Don't feel bad about struggling（别因吃力而难过）安慰对方“大家处境相同”。\n③ 约束：be in the same boat 专指面临同样的困难或处境。\n④ 答案：A. in the same boat（B 意见一致/达成共识；C 与此同时；D 同时/异口同声，均不表同处困境）。"
+    },
+    {
+      "topic": "burn the midnight oil",
+      "stem": "With the essay deadline tomorrow morning, Mark had to ____ to finish it.",
+      "options": [
+        "miss the boat",
+        "burn the midnight oil",
+        "spill the beans",
+        "face the music"
+      ],
+      "answer": "B",
+      "explain": "① 结构：With 复合结构表原因，主句 had to 后缺动词原形习语，to finish it 表目的。\n② 锚点：deadline tomorrow morning（明早截止）提示必须“熬夜赶工”。\n③ 约束：had to 后接动词原形，burn the midnight oil 意为挑灯夜战、熬夜学习或工作。\n④ 答案：B. burn the midnight oil（A 错失良机；C 泄露秘密；D 承担后果，均不合熬夜赶稿语境）。"
+    },
+    {
+      "topic": "by heart",
+      "stem": "Before the speech contest, Lisa practiced so many times that she knew every word ____.",
+      "options": [
+        "by chance",
+        "by mistake",
+        "by heart",
+        "by hand"
+      ],
+      "answer": "C",
+      "explain": "① 结构：so...that... 结果状语从句，从句主谓宾完整，句尾缺方式状语。\n② 锚点：practiced so many times（练习了很多遍）+ knew every word 指向“背得滚瓜烂熟”。\n③ 约束：know/learn sth by heart 是固定搭配，表示凭记忆背熟。\n④ 答案：C. by heart（A 偶然地；B 错误地；D 用手工，均不能与 know every word 搭配表背熟）。"
+    },
+    {
+      "topic": "in vain",
+      "stem": "The doctors tried every possible treatment to save the ancient tree, yet all their efforts were ____.",
+      "options": [
+        "in advance",
+        "in common",
+        "in detail",
+        "in vain"
+      ],
+      "answer": "D",
+      "explain": "① 结构：yet 连接转折并列句，后分句主语 all their efforts，were 后缺表语短语。\n② 锚点：tried every possible treatment（尝试了一切办法）+ yet（然而）形成转折，提示“徒劳无功”。\n③ 约束：be in vain 为固定表语用法，意为白费力气、没有结果。\n④ 答案：D. in vain（A 提前；B 共同的；C 详细地，均不能与 yet 构成“尽力却失败”的转折）。"
+    },
+    {
+      "topic": "at first sight",
+      "stem": "____, the math problem seemed impossible, but once I drew a diagram it became clear.",
+      "options": [
+        "At first sight",
+        "At last",
+        "At once",
+        "At least"
+      ],
+      "answer": "A",
+      "explain": "① 结构：but 连接转折并列句，句首缺状语短语修饰 seemed impossible。\n② 锚点：seemed impossible（看似不可能）与 once I drew a diagram it became clear（画图后就清楚了）对比，指向“乍一看”。\n③ 约束：At first sight 置于句首首字母大写，表示初看时、乍一看。\n④ 答案：A. At first sight（B 终于；C 立刻；D 至少，均无法与后句“深入分析后变清晰”形成对比）。"
+    },
+    {
+      "topic": "make a difference",
+      "stem": "Volunteering for just two hours a week can really ____ to the elderly in our community.",
+      "options": [
+        "make a mess",
+        "make a difference",
+        "make a noise",
+        "make a living"
+      ],
+      "answer": "B",
+      "explain": "① 结构：动名词短语作主语，情态动词 can 后缺动词原形短语，后接介词 to 引出受影响对象。\n② 锚点：Volunteering（做志愿）+ to the elderly（对社区老人）指向“产生积极影响”。\n③ 约束：make a difference to sb/sth 为固定搭配，can 后用原形 make。\n④ 答案：B. make a difference（A 弄得一团糟；C 制造噪音；D 谋生，均不搭配 to the elderly 表积极作用）。"
+    },
+    {
+      "topic": "take advantage of",
+      "stem": "Since the weather is sunny today, let's ____ the nice afternoon and go hiking.",
+      "options": [
+        "take care of",
+        "take charge of",
+        "take advantage of",
+        "take notice of"
+      ],
+      "answer": "C",
+      "explain": "① 结构：Since 引导原因状语从句，主句 let's 后缺动词原形短语，宾语为 the nice afternoon。\n② 锚点：sunny today（今天晴朗）+ go hiking（去徒步）提示“好好利用”好天气。\n③ 约束：let's 后接动词原形，take advantage of 表示利用机会或有利条件。\n④ 答案：C. take advantage of（A 照顾；B 负责/掌管；D 注意到，均不表示利用好天气去郊游）。"
+    },
+    {
+      "topic": "lose one's temper",
+      "stem": "Even when customers are impolite, a good service worker should never ____.",
+      "options": [
+        "lose their way",
+        "lose their mind",
+        "lose their heart",
+        "lose their temper"
+      ],
+      "answer": "D",
+      "explain": "① 结构：Even when 引导让步状语从句，主句 should never 后缺动词原形短语。\n② 锚点：customers are impolite（顾客不礼貌）+ good service worker（优秀服务人员）指向“绝不能发脾气”。\n③ 约束：should never 后接原形，lose one's temper 意为发火、动怒（此处用单数泛指 their）。\n④ 答案：D. lose their temper（A 迷路；B 失去理智/发疯；C 搭配错误，气馁应为 lose heart 不加物主代词）。"
     }
   ]
 }

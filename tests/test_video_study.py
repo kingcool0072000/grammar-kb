@@ -59,9 +59,9 @@ def _fake_audio() -> str:
 def test_seed_videos_and_student_scope(video_env):
     c = _client(video_env)
     t, s = _login(c, "teacher"), _login(c, "malin")
-    # 教师全量：10 个种子，形状完整
+    # 教师全量：20 个种子，形状完整
     vids = c.get("/video-study?include_disabled=1", headers=t).json()["data"]
-    assert len(vids) == 10
+    assert len(vids) == 20
     for v in vids:
         assert len(v["vid"]) == 11 and v["title"] and v["duration_sec"] > 0
         assert v["vocab"] and v["hints"]

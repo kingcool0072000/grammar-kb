@@ -418,5 +418,1055 @@
         "explain": "第三段指出桌游是社交技能的安全演练场：协商交易、读表情、坦然面对输赢（handle losing gracefully），且没有网络匿名戾气，选 A。"
       }
     ]
+  },
+  {
+    "id": "nf-w5-01",
+    "week": 5,
+    "order": 1,
+    "topic": "Ocean & Climate",
+    "title": "The Underwater Rivers That Shape Our Weather",
+    "subtitle": "How giant ocean currents keep northern Europe unexpectedly mild",
+    "body": "Look at a world map and you will notice something surprising: London and Dublin lie at roughly the same latitude as the icy sub-arctic coasts of eastern Canada. Yet while harbours in Newfoundland freeze solid every winter, palm trees can survive in parts of south-west Ireland. The reason is not magic, nor is it simply wind direction. Beneath the surface of the Atlantic flows a vast system of ocean currents that acts like a planetary central-heating pipe, carrying warm tropical water thousands of kilometres northwards.\n\nOceanographers call this massive conveyor belt the Atlantic Meridional Overturning Circulation. As warm, salty water travels north from the equator, it releases heat into the chilly northern air, warming western Europe by several degrees. Once that water cools near Greenland and Iceland, it becomes denser and heavier than the water beneath it, causing it to sink nearly three kilometres towards the seabed. From there, it creeps slowly back south along the ocean floor, pulling fresh warm water northwards behind it in a continuous loop.\n\nIn recent years, climate scientists have begun monitoring this deep circulation with growing concern. As global temperatures rise, melting glaciers in Greenland are pouring billions of tonnes of cold fresh water into the North Atlantic. Because fresh water is less dense than salty seawater, it resists sinking and may weaken the engine that drives the entire current. Satellite records and deep-sea sensors cannot yet predict exactly how fast the circulation might slow, but researchers agree that even a partial slowdown could reshape rainfall across Africa, raise sea levels along the American coast and bring far harsher winters to northern Europe.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why does the warm Atlantic water sink when it reaches Greenland and Iceland?",
+        "options": [
+          "A. Cold northern winds push it downward toward the seabed.",
+          "B. It cools down while remaining salty, making it denser than deeper water.",
+          "C. Melting glaciers mix with it and add extra weight to the surface.",
+          "D. Underwater mountains block it from travelling any further north."
+        ],
+        "answer": "B",
+        "explain": "第二段说明温暖含盐海水在格陵兰和冰岛附近冷却后密度增大、变重（becomes denser and heavier），从而下沉近三公里，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What concern do climate scientists express in the final paragraph?",
+        "options": [
+          "A. Melting fresh water could slow the ocean current and alter weather worldwide.",
+          "B. Deep-sea sensors have stopped working because of rising Atlantic temperatures.",
+          "C. Northern Europe will soon become too warm for traditional winter crops.",
+          "D. Ocean currents have already stopped flowing south along the seabed."
+        ],
+        "answer": "A",
+        "explain": "第三段指出格陵兰冰川融化注入大量密度较低的淡水，可能削弱环流引擎，进而改变非洲降雨、推高美东海平面并让北欧冬季更严寒，选 A。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w5-02",
+    "week": 5,
+    "order": 2,
+    "topic": "Architecture & Design",
+    "title": "Why Skyscrapers Are Built to Sway",
+    "subtitle": "The counter-intuitive engineering that keeps tall towers standing",
+    "body": "If you stand on the observation deck of a supertall skyscraper during a fierce gale, you might notice the water in a glass tilting gently from side to side. To an ordinary visitor, a moving building sounds terrifying. To a structural engineer, however, that subtle sway is proof that the tower is doing its job. A completely rigid skyscraper made of solid stone or brittle concrete would crack and snap under the enormous pressure of high-altitude winds or sudden earthquakes.\n\nInstead of fighting nature with sheer stiffness, modern architects design tall towers to bend slightly like tall bamboo stems, absorbing energy before returning smoothly to centre. Yet too much movement creates a different problem: office workers on the eightieth floor can suffer from motion sickness if the building swings too noticeably. To solve this, engineers install giant counterweights called tuned mass dampers near the top of many skyscrapers. Inside Taiwan's famous Taipei 101 tower, for example, a golden steel sphere weighing six hundred and sixty tonnes hangs suspended from massive cables between the eighty-seventh and ninety-second floors.\n\nWhen a typhoon pushes the skyscraper to the left, the heavy pendulum swings to the right, cancelling out up to forty percent of the building's movement while hydraulic cylinders turn the excess kinetic energy into harmless heat. Similar hidden dampers now protect slender residential towers in New York and wind-swept bridges in Japan. The next time you admire a glass tower piercing the clouds, remember that its true strength lies not in refusing to move, but in knowing exactly how far to yield.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why do engineers avoid making skyscrapers completely rigid?",
+        "options": [
+          "A. Flexible materials are always cheaper than stone or concrete.",
+          "B. Office workers prefer feeling a gentle movement during storms.",
+          "C. A totally stiff structure would crack under strong winds or earthquakes.",
+          "D. Rigid buildings cannot support observation decks near the top."
+        ],
+        "answer": "C",
+        "explain": "第一段末句明确说明完全刚性的摩天大楼会在高空强风或地震压力下开裂折断（would crack and snap），选 C。"
+      },
+      {
+        "id": "q2",
+        "stem": "How does the giant steel sphere inside Taipei 101 reduce swaying?",
+        "options": [
+          "A. It locks the upper floors in place whenever a typhoon approaches.",
+          "B. It swings in the opposite direction to balance the wind's force.",
+          "C. It pumps water from the basement to weigh down the cables.",
+          "D. It generates electricity to power the building's hydraulic lifts."
+        ],
+        "answer": "B",
+        "explain": "第三段首句指出台风将大楼推向左时，重型摆球向右摆动，抵消高达 40% 的晃动，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w5-03",
+    "week": 5,
+    "order": 3,
+    "topic": "Psychology & Learning",
+    "title": "Why Getting Bored Can Make You More Creative",
+    "subtitle": "What happens in your brain when you stop reaching for your phone",
+    "body": "Think back to the last time you waited five minutes for a bus or stood in a slow supermarket queue. Chances are, within ten seconds your hand moved automatically towards your pocket to check messages, scroll through short videos or glance at the news. Modern smartphones have virtually eliminated those small gaps of boredom that used to punctuate every day. At first glance, that looks like a pure gain in entertainment and efficiency, yet cognitive psychologists are beginning to worry about what we lose when our minds never have a chance to idle.\n\nIn a well-known British study, researchers asked one group of volunteers to perform a painfully dull task—copying numbers out of a telephone directory—while a second group went straight into a creative brainstorming test. Afterwards, both groups were asked to invent as many unusual uses as possible for two plastic cups. Consistently, the bored participants produced significantly more original ideas than the group that had skipped the dull task. Brain scans offer a clear explanation: when we stop focusing on an external screen, the brain switches on its 'default mode network', a web of regions that quietly links distant memories, tests hypothetical scenarios and stitches unrelated facts into fresh insights.\n\nThis helps explain why breakthrough solutions so often appear in the shower or halfway through a quiet walk rather than while staring intently at a desk. Psychologists are not urging anyone to throw away their smartphone or seek out hours of misery. Simply leaving the device in a bag during a short commute, or staring out of a train window for ten minutes, gives the brain the unstructured space it needs to wander—and occasionally surprise us.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What did the British study with the telephone directory demonstrate?",
+        "options": [
+          "A. Copying numbers improves a person's long-term memory.",
+          "B. People who experienced boredom first generated more creative ideas.",
+          "C. Volunteers performed better when they checked their phones between tasks.",
+          "D. Plastic cups are difficult objects to brainstorm about under time pressure."
+        ],
+        "answer": "B",
+        "explain": "第二段指出先做枯燥抄写任务的受试者在随后的塑料杯创意测试中产生了明显更多原创想法，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What is the writer's main advice in the final paragraph?",
+        "options": [
+          "A. Give up smartphones completely during the working week.",
+          "B. Spend at least an hour each day practising difficult puzzles.",
+          "C. Allow brief, screen-free moments so the mind can wander freely.",
+          "D. Avoid taking notes while walking or travelling by train."
+        ],
+        "answer": "C",
+        "explain": "第三段说明心理学家并非要求扔掉手机，而是建议在通勤等短时段放下屏幕，给大脑留出自由漫游的空间，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w6-01",
+    "week": 6,
+    "order": 1,
+    "topic": "Food & Agriculture",
+    "title": "Farming Indoors Without a Single Field",
+    "subtitle": "The promise and limits of vertical farms inside modern cities",
+    "body": "Behind the plain brick walls of a former warehouse in east London or a basement beneath a Tokyo office block, rows of bright purple lights illuminate towers of crisp lettuce, basil and spinach. There is no soil, no tractor and no rain. Welcome to vertical farming, a method of growing crops in stacked indoor trays where roots sit in nutrient-rich water or fine mist. Because computers regulate temperature, humidity and light twenty-four hours a day, these urban farms can harvest fresh greens every week of the year, completely unaffected by frost, drought or hungry insects.\n\nThe environmental advantages are striking at first sight. Closed-loop water systems recycle nearly every drop, cutting water usage by up to ninety-five percent compared with open fields. Because the farms sit only a few kilometres from supermarkets and restaurants, salad leaves do not need to be flown thousands of miles in refrigerated aeroplanes, which dramatically reduces both transport emissions and food spoilage. No chemical pesticides are required either, since sealed rooms keep pests out.\n\nYet vertical farming is far from a miracle cure for global hunger. Replacing free sunlight with banks of LED lamps consumes huge amounts of electricity, making indoor produce significantly more expensive than field-grown vegetables—especially when energy prices spike. Furthermore, the economics work mainly for fast-growing, leafy herbs and salad greens, not calorie-dense staples such as wheat, rice or potatoes, which need far more space and light. Most agricultural experts therefore view vertical farms not as a replacement for traditional countryside farming, but as a clever partner suited to water-scarce cities.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "According to the second paragraph, why do vertical farms produce less food spoilage?",
+        "options": [
+          "A. They spray organic preservatives onto the lettuce roots.",
+          "B. They grow crops close to the cities where the food is sold.",
+          "C. They freeze salad leaves immediately after harvesting them.",
+          "D. They use genetically modified seeds that never go bad."
+        ],
+        "answer": "B",
+        "explain": "第二段指出垂直农场距超市和餐馆仅几公里，无需长途冷藏空运，从而大幅减少运输排放与食物损耗，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why can vertical farms not easily replace traditional agriculture for staple crops like rice or wheat?",
+        "options": [
+          "A. Staple crops cannot survive without chemical pesticides.",
+          "B. Consumers refuse to buy wheat grown under purple LED lights.",
+          "C. Staples require too much space and artificial lighting to be cost-effective indoors.",
+          "D. Closed-loop water systems do not supply enough moisture for grain."
+        ],
+        "answer": "C",
+        "explain": "第三段指出 LED 照明耗电巨大，且小麦、水稻等主粮需要更多空间和光照，室内种植在经济上不划算，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w6-02",
+    "week": 6,
+    "order": 2,
+    "topic": "Space & Astronomy",
+    "title": "Why We Still Cannot See Most of the Universe",
+    "subtitle": "How spinning galaxies revealed an invisible cosmic mystery",
+    "body": "Everything you have ever touched—your desk, the air in your lungs, the Earth beneath your feet and every shining star in the night sky—is made of ordinary atoms. For centuries, astronomers naturally assumed that this visible matter accounted for the entire universe. Yet over the past fifty years, telescopes have delivered a humbling surprise: ordinary atoms make up only about five percent of the cosmos. Roughly twenty-seven percent appears to be a mysterious, invisible substance known as dark matter, with the remainder consisting of an even stranger force called dark energy.\n\nThe strongest early clue came in the 1970s from American astronomer Vera Rubin, who was measuring how fast stars orbit the centres of spiral galaxies. According to Newton's laws of gravity, stars near the outer edge of a galaxy should move much more slowly than stars near the crowded bright core—just as Neptune orbits the Sun far more slowly than Mercury. To Rubin's astonishment, the outer stars were racing around just as fast as the inner ones. At those speeds, the galaxies should have torn themselves apart and flung their stars into empty space unless a huge halo of unseen mass was holding them together with extra gravity.\n\nScientists call this material 'dark' not because it is black, but because it neither emits nor reflects any form of light—passing straight through telescopes and even through our own bodies without leaving a trace. Deep inside abandoned gold mines in Europe and North America, physicists have built ultra-sensitive underground detectors hoping to catch a single dark-matter particle bumping into an ordinary atom. So far, the traps remain empty, reminding us that our map of the universe still has vast blank spaces waiting to be filled.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What surprised Vera Rubin when she observed spiral galaxies in the 1970s?",
+        "options": [
+          "A. Stars near the bright centre were moving slower than expected.",
+          "B. Outer stars orbited just as rapidly as inner stars instead of slowing down.",
+          "C. Spiral galaxies contained more ordinary atoms than astronomers had estimated.",
+          "D. Distant planets like Neptune were escaping from their solar systems."
+        ],
+        "answer": "B",
+        "explain": "第二段明确提到按牛顿定律外围恒星应更慢，但 Rubin 惊讶地发现外围恒星与内部恒星一样飞速旋转，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why do scientists describe this unseen substance as 'dark' matter?",
+        "options": [
+          "A. It is made of black dust clouds hidden inside deep mines.",
+          "B. It blocks starlight from reaching telescopes on Earth.",
+          "C. It absorbs all energy from nearby stars until they fade.",
+          "D. It neither produces nor reflects any kind of light."
+        ],
+        "answer": "D",
+        "explain": "第三段首句解释称其为 dark 并非因为它是黑色的，而是因为它既不发光也不反射任何形式的光（neither emits nor reflects any form of light），选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w6-03",
+    "week": 6,
+    "order": 3,
+    "topic": "Language & Communication",
+    "title": "How Whistled Languages Cross Deep Valleys",
+    "subtitle": "When human speech turns into melody across mountain ravines",
+    "body": "Stand on a rocky ridge on the small Canary Island of La Gomera and you may hear a sharp, bird-like melody echoing across a three-kilometre ravine. A moment later, a different series of notes drifts back from the opposite hillside. To tourists, it sounds like two songbirds calling to one another. In fact, it is a conversation in Silbo Gomero—an ancient whistled language that allows islanders to exchange detailed messages across steep volcanic valleys where a shouted voice would vanish into the wind.\n\nSilbo is not a separate language with its own grammar, nor is it a simple set of secret codes like 'one whistle means danger'. Instead, it translates ordinary spoken Spanish into whistled pitch and rhythm. By curling a finger inside the mouth to shape the airflow, a skilled 'silbador' maps Spanish vowels onto two distinct pitches and groups consonants into four recognisable contours. Because a pure whistle concentrates acoustic energy into a narrow frequency band, it travels up to five times farther than a shout and cuts cleanly through background noise. Researchers have found that listeners' brains actually process Silbo in the same language regions used for spoken words, not the areas reserved for music.\n\nBy the late twentieth century, mobile phones and paved mountain roads nearly pushed Silbo to extinction, leaving only a handful of elderly shepherds who remembered it. Determined not to lose a unique piece of heritage, the island government made Silbo a compulsory subject in every primary and secondary school in 1999. Today, more than twenty thousand residents understand the whistled speech—proof that practical traditions can survive the smartphone era when a community chooses to pass them on.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Which statement accurately describes how Silbo Gomero works?",
+        "options": [
+          "A. It converts spoken Spanish vowels and consonants into whistled pitches and rhythms.",
+          "B. It uses a short list of memorised whistle signals for common farming emergencies.",
+          "C. It has an independent grammar unrelated to any European spoken language.",
+          "D. It is processed mainly by the musical centres of the human brain."
+        ],
+        "answer": "A",
+        "explain": "第二段指出 Silbo 并非独立语法或简单暗号，而是把西班牙语元音和辅音转化为口哨的音高与节奏轮廓，且由大脑语言区处理，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "How did La Gomera prevent Silbo Gomero from dying out?",
+        "options": [
+          "A. By restricting mobile phone towers in rural valleys.",
+          "B. By paying elderly shepherds to record songs for tourists.",
+          "C. By banning paved roads near traditional whistling ridges.",
+          "D. By making it a mandatory school subject across the island."
+        ],
+        "answer": "D",
+        "explain": "第三段指出岛屿政府在 1999 年将 Silbo 设为所有中小学的必修课（compulsory subject），从而使其重获生机，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w7-01",
+    "week": 7,
+    "order": 1,
+    "topic": "Biology & Health",
+    "title": "The Tiny Ecosystem Living Inside Your Gut",
+    "subtitle": "Why trillions of microscopic guests matter to both digestion and mood",
+    "body": "For most of the twentieth century, bacteria had a terrible public reputation: they were viewed purely as invisible enemies to be scrubbed away with soap or wiped out with antibiotics. Today, biologists paint a far richer picture. Inside the human digestive tract live roughly thirty-eight trillion microorganisms—collectively known as the gut microbiome—outnumbering our own human cells. Far from being freeloaders, these microscopic tenants perform vital chemical work that our bodies cannot manage alone.\n\nWhenever we eat beans, oats, onions or leafy greens, much of the tough plant fibre passes untouched through the stomach because human enzymes cannot break it down. Once that fibre reaches the lower intestine, however, beneficial bacteria ferment it into short-chain fatty acids that nourish the gut lining, calm inflammation and help train roughly seventy percent of the body's immune cells. Even more intriguingly, gut microbes manufacture chemical messengers that communicate directly with the brain along the vagus nerve. Although human trials are still at an early stage, early research suggests that an unbalanced microbiome may influence stress levels and sleep quality as well as digestion.\n\nModern lifestyles have not been kind to this inner rainforest. Diets dominated by ultra-processed snacks low in fibre, combined with the overuse of broad-spectrum antibiotics, can sharply reduce bacterial diversity. Yet nutritionists stress that supporting gut health rarely requires expensive probiotic pills sold online. Large population studies consistently point to a simpler recipe: eating a wide variety of whole plants—aiming for twenty to thirty different vegetables, fruits, nuts and whole grains each week—alongside traditional fermented foods such as yoghurt or kimchi.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What role do gut bacteria play when we eat fibre-rich plant foods?",
+        "options": [
+          "A. They block tough fibres from entering the lower intestine.",
+          "B. They break down fibre our enzymes cannot digest into helpful compounds.",
+          "C. They replace the vagus nerve when sending signals to the stomach.",
+          "D. They produce antibiotics that eliminate all other microbes in the gut."
+        ],
+        "answer": "B",
+        "explain": "第二段说明人体酶无法分解植物纤维，有益菌将其发酵为短链脂肪酸，滋养肠壁并训练免疫细胞，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What is the nutritionists' view of expensive probiotic pills in the final paragraph?",
+        "options": [
+          "A. They are the fastest way to recover after taking antibiotics.",
+          "B. They should completely replace yoghurt and kimchi in modern diets.",
+          "C. They are usually unnecessary compared with eating diverse whole plant foods.",
+          "D. They have been proved to cure stress and poor sleep in large trials."
+        ],
+        "answer": "C",
+        "explain": "第三段指出营养学家强调维护肠道健康很少需要昂贵的益生菌药丸，更简单有效的方法是每周摄入多样化的天然植物食物和发酵食品，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w7-02",
+    "week": 7,
+    "order": 2,
+    "topic": "History & Culture",
+    "title": "The Human Computers Behind the First Moon Flights",
+    "subtitle": "How a team of female mathematicians calculated paths into orbit",
+    "body": "Long before the word 'computer' referred to a silicon machine sitting on a desk, it was a job title. During the 1940s and 1950s, aeronautical laboratories in the United States hired hundreds of mathematically gifted women to calculate wing lift, wind-tunnel pressure and spacecraft trajectories by hand using slide rules, pencils and noisy mechanical calculators. At NASA's Langley Research Center in Virginia, one remarkable unit—the West Area Computers—consisted entirely of African-American women who worked in segregated offices yet produced calculations essential to the nation's space race.\n\nAmong them was Katherine Johnson, whose extraordinary grasp of analytic geometry earned her a rare place inside the all-male flight research division. Plotting an orbital flight was unforgiving: a tiny arithmetic slip could send a capsule hundreds of miles off course or leave it burning up on re-entry. When NASA introduced its first room-sized IBM electronic mainframe in 1962 to calculate astronaut John Glenn's historic orbit around Earth, Glenn remained uneasy about trusting a new machine that occasionally glitched. Before climbing aboard the rocket, he famously asked engineers to 'get the girl'—meaning Johnson—to verify the computer's numbers by hand. Only after her figures matched did he declare himself ready to launch.\n\nAs electronic computers took over routine arithmetic in the 1960s, many of these women did not fade away; pioneers such as Dorothy Vaughan taught themselves Fortran and became NASA's first generation of programmers. For decades, their names rarely appeared in official space histories dominated by astronauts and male directors. Rediscovering their story reminds us that giant technological leaps are rarely the work of a single genius, and that brilliance has often been hidden in plain sight.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why did astronaut John Glenn ask for Katherine Johnson before his 1962 flight?",
+        "options": [
+          "A. The IBM electronic computer had broken down completely before launch.",
+          "B. He trusted her manual calculations to double-check the new machine's figures.",
+          "C. She was the only engineer who knew how to operate the rocket's radio.",
+          "D. NASA rules forbade using electronic computers for human spaceflights."
+        ],
+        "answer": "B",
+        "explain": "第二段指出格伦对偶发故障的新型 IBM 大型机不够放心，因此坚持请 Katherine Johnson 手动复核计算机的轨道数据，确认一致后才准备发射，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "How did pioneers like Dorothy Vaughan respond when electronic computers arrived?",
+        "options": [
+          "A. They retired immediately because manual calculations were no longer needed.",
+          "B. They protested against IBM machines being installed at Langley.",
+          "C. They learned programming languages and transitioned into software roles.",
+          "D. They transferred to other laboratories that still used slide rules."
+        ],
+        "answer": "C",
+        "explain": "第三段提到 Dorothy Vaughan 等先驱自学 Fortran，成为 NASA 第一代程序员，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w7-03",
+    "week": 7,
+    "order": 3,
+    "topic": "Energy & Environment",
+    "title": "Storing Sunlight Inside Ordinary Salt",
+    "subtitle": "How desert solar towers keep generating power long after sunset",
+    "body": "Solar panels have become astonishingly cheap over the past fifteen years, yet they suffer from one obvious flaw: they stop generating electricity the moment the sun dips below the horizon—precisely when families switch on lights, cookers and televisions. Giant lithium-ion battery farms can bridge a few hours of evening demand, but storing enough electricity for an entire night remains costly. In arid regions from Morocco to Chile, engineers have revived a surprisingly low-tech partner for solar power: molten salt.\n\nInstead of using flat silicon panels, a concentrated solar power plant surrounds a tall central tower with thousands of computer-controlled mirrors that track the sun across the sky. Every mirror bounces sunlight onto a single receiver at the top of the tower, heating a mixture of sodium and potassium nitrate salts until it melts into a glowing liquid at more than five hundred and fifty degrees Celsius. That super-hot liquid is pumped into heavily insulated tanks—like giant thermos flasks—where it retains its heat with minimal loss for up to fifteen hours. Whenever the grid needs power, even at three in the morning, operators pass the hot salt through water pipes to create high-pressure steam that spins a conventional turbine.\n\nMolten-salt towers are not suitable everywhere. They require intense, direct desert sunshine rather than the diffused light of cloudy northern Europe, and their tall towers cost far more to build than ordinary solar fields. Still, as countries push to replace coal and gas around the clock, thermal storage offers a crucial lesson: storing energy as heat is often far cheaper and longer-lasting than storing it as electricity.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How does a concentrated solar power plant produce electricity at night?",
+        "options": [
+          "A. By using mirrors to reflect moonlight onto silicon panels.",
+          "B. By using stored hot liquid salt to boil water and drive a steam turbine.",
+          "C. By burning solid salt crystals inside a conventional coal furnace.",
+          "D. By charging lithium-ion batteries buried underneath the desert."
+        ],
+        "answer": "B",
+        "explain": "第二段说明保温罐中储存的高温熔融盐在需要发电时通过水管加热产生高压蒸汽，推动传统涡轮机发电，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What limitation of molten-salt solar towers is mentioned in the final paragraph?",
+        "options": [
+          "A. The insulated tanks lose most of their heat within two hours.",
+          "B. Sodium and potassium salts are rarer than lithium.",
+          "C. They are expensive to construct and need strong, direct sunlight.",
+          "D. They cannot connect to national electricity grids during winter."
+        ],
+        "answer": "C",
+        "explain": "第三段指出熔盐塔需要强烈直射的沙漠阳光（不适合多云北欧），且建造成本远高于普通光伏电站，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w8-01",
+    "week": 8,
+    "order": 1,
+    "topic": "Nature & Science",
+    "title": "How Migratory Birds Read the Invisible Planet",
+    "subtitle": "The quantum compass hidden inside a songbird's eye",
+    "body": "Every autumn, millions of tiny European robins and warblers—some weighing no more than a couple of coins—launch themselves into the night sky and fly thousands of kilometres south to Africa. Even more astonishingly, young birds making the journey for the very first time often travel alone without older guides, yet still arrive at the exact wintering grounds their parents used. For generations, naturalists wondered how a brain the size of a pea could navigate across featureless oceans and shifting cloud cover.\n\nPart of the answer involves familiar landmarks: birds learn the patterns of coastlines, the position of the setting sun and the rotation of the night stars. Yet when researchers placed caged robins in darkened rooms and artificially reversed the surrounding magnetic field, the birds promptly hopped in the opposite direction, proving they possess an internal magnetic compass. Recent biophysics experiments point to a special light-sensitive protein called cryptochrome inside the bird's retina. When blue light strikes this protein, it triggers delicate quantum reactions whose behaviour shifts depending on the angle of Earth's magnetic field—meaning birds may literally see magnetic lines overlaid on the sky like a faint, shifting shadow.\n\nThis extraordinary sense, however, turns out to be surprisingly fragile in the modern world. Studies in Germany revealed that weak radio-frequency noise emitted by everyday city electronics can completely scramble a robin's magnetic compass, while bright skyscraper lights lure exhausted night migrants off course. Encouragingly, simple measures —such as dimming office towers during peak migration weeks—have already cut fatal window collisions by more than half in several North American cities.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What did the experiment with caged robins in darkened rooms prove?",
+        "options": [
+          "A. Young robins cannot navigate unless older birds guide them.",
+          "B. Robins rely solely on coastlines and stars to find Africa.",
+          "C. Robins can sense and respond to changes in a magnetic field.",
+          "D. Blue light prevents birds from sleeping during autumn migration."
+        ],
+        "answer": "C",
+        "explain": "第二段指出研究人员人为反转周围磁场后，笼中知更鸟立刻朝相反方向跳跃，证明它们拥有内置地磁罗盘，选 C。"
+      },
+      {
+        "id": "q2",
+        "stem": "What modern threat to migratory birds is highlighted in the third paragraph?",
+        "options": [
+          "A. Electronic radio noise and bright city lights disrupt their navigation.",
+          "B. Wind turbines along coastlines make it impossible to see the stars.",
+          "C. Warmer autumns are shrinking the size of their African wintering grounds.",
+          "D. Aircraft radar forces songbirds to fly during the daytime instead."
+        ],
+        "answer": "A",
+        "explain": "第三段指出城市电子设备发出的微弱射频噪声会干扰地磁罗盘，而高楼强光会诱使夜间迁徙鸟类偏离航线，选 A。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w8-02",
+    "week": 8,
+    "order": 2,
+    "topic": "Economics & Society",
+    "title": "Why Free Public Transport Is Harder Than It Looks",
+    "subtitle": "What real-world experiments in Europe actually revealed",
+    "body": "At first glance, making buses, trams and trains completely free sounds like an unbeatable policy. Commuters save hundreds of euros a year, drivers leave their polluting cars at home, traffic jams vanish and lower-income families gain equal access to jobs and schools. Over the past decade, dozens of European municipalities—including Tallinn in Estonia and the entire nation of Luxembourg—have put this appealing theory to the test by scrapping fares across their networks.\n\nWhen transport economists examined the data a few years later, however, the outcomes proved far more complicated than campaigners had hoped. Passenger numbers certainly rose, especially among students, pensioners and people making short leisure trips. Yet the hoped-for collapse in car traffic barely happened. In Tallinn, researchers discovered that most of the extra bus riders were not former motorists at all; they were people who had previously walked or cycled. Drivers rarely switch to buses simply because the ticket is free if the service still runs infrequently, feels overcrowded or takes twice as long as driving door to door.\n\nThere is also a hidden budget trade-off. Running a city transit network is expensive, and eliminating ticket revenue forces governments to cover the gap through higher taxes or by postponing vital upgrades such as new rail lines and electric buses. Many urban planners therefore argue that keeping modest, affordable fares—while offering free passes to students and low-income residents—delivers a greener result than universal free rides, because the collected money can be reinvested in making public transport fast, frequent and reliable enough to tempt drivers out of their cars.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What unexpected finding emerged from Tallinn's fare-free bus experiment?",
+        "options": [
+          "A. Total passenger numbers dropped because buses became too crowded.",
+          "B. Most new riders were former walkers and cyclists rather than car drivers.",
+          "C. Car traffic fell by more than half within the first twelve months.",
+          "D. Students and pensioners stopped using public transport at weekends."
+        ],
+        "answer": "B",
+        "explain": "第二段明确指出塔林的新增公交乘客大多原本是步行或骑行者，而非放弃开车的司机，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why do many urban planners favour affordable fares over completely free transport?",
+        "options": [
+          "A. Ticket income helps fund faster, more frequent services that actually attract drivers.",
+          "B. Free passes for students and low-income residents are impossible to manage.",
+          "C. Commuters treat buses with less care when they do not pay for tickets.",
+          "D. Electric buses are legally required to be funded solely by passenger fares."
+        ],
+        "answer": "A",
+        "explain": "第三段指出保留适度票价（同时给学生和低收入群体免费）能将收入再投资于提速、加密班次和提升可靠性，从而真正吸引开车族，选 A。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w8-03",
+    "week": 8,
+    "order": 3,
+    "topic": "Art & Music",
+    "title": "Why Stradivarius Violins Still Puzzle Scientists",
+    "subtitle": "Separating three centuries of legend from acoustic reality",
+    "body": "In a small workshop in northern Italy around the year 1700, a craftsman named Antonio Stradivari built violins that now sell for more than fifteen million dollars apiece. For three centuries, concert soloists have insisted that no modern instrument can match the warm, glowing tone of a genuine 'Strad'. Scientists, historians and rival violin makers have proposed dozens of theories to explain the secret: a lost varnish recipe, mineral salts used to preserve the wood against beetles, or unusually dense spruce trees that grew slowly during a cold European climate spell known as the Little Ice Age.\n\nYet when acoustic physicist Claudia Fritz organised a series of strict double-blind listening tests in Paris and Indianapolis, the results stunned the classical music world. World-class soloists wore darkened welding goggles so they could not tell which violin they were holding, and played both three-hundred-year-old Stradivariuses and top-quality modern instruments in front of expert audiences. Not only could listeners fail to tell the old and new violins apart at better than chance level, but both players and audiences slightly preferred the projection and clarity of the modern instruments.\n\nDoes that mean Stradivari's reputation is pure myth? Not quite. Wood scientists still find subtle chemical and structural differences in his aged timber, and every fine violin responds uniquely to the hands of a skilled musician. What the blind tests do prove is how powerfully psychology shapes our ears: when a violinist knows they are holding a priceless masterpiece once played by legends, both performer and audience unconsciously hear a richness that wood and strings alone cannot fully explain.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What happened during Claudia Fritz's double-blind violin tests?",
+        "options": [
+          "A. Expert audiences immediately recognised the warmer tone of the old Italian violins.",
+          "B. Players refused to perform while wearing darkened welding goggles.",
+          "C. Neither players nor listeners reliably identified the Stradivariuses, and modern violins were slightly preferred.",
+          "D. Modern violins sounded louder only in small rooms, not in concert halls."
+        ],
+        "answer": "C",
+        "explain": "第二段说明双盲测试中听众无法以高于随机概率识别新旧小提琴，且演奏者和听众都略微更偏好现代名琴，选 C。"
+      },
+      {
+        "id": "q2",
+        "stem": "What main conclusion does the writer draw in the final paragraph?",
+        "options": [
+          "A. Old violins have no measurable physical differences from modern ones.",
+          "B. Knowledge of an instrument's prestige strongly influences how we perceive its sound.",
+          "C. Antonio Stradivari's varnish recipe has finally been recreated in Paris.",
+          "D. Auction prices for antique instruments are about to collapse."
+        ],
+        "answer": "B",
+        "explain": "第三段总结盲测证明了心理预期对听觉的强大影响：知道自己拿着无价传奇名琴时，演奏者和听众会不自觉听出额外的丰富音色，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w9-01",
+    "week": 9,
+    "order": 1,
+    "topic": "Technology & Cities",
+    "title": "The Hidden Cost of One-Click Delivery",
+    "subtitle": "How next-day parcels are reshaping city streets and warehouses",
+    "body": "Order a phone charger at nine in the evening and a cardboard box can land on your doorstep before breakfast. Over the past decade, ultra-fast online delivery has turned from an expensive luxury into a routine expectation for millions of urban shoppers. On paper, one delivery van dropping off sixty parcels along a single street ought to produce far less pollution than sixty people driving separately to a shopping centre. In practice, however, the race for speed has complicated that tidy equation.\n\nWhen retailers promise same-day or next-morning arrival, vans often leave warehouses half-empty because there is no time to wait for a full load. Worse still, free-return policies encourage shoppers—especially in fashion—to order three sizes of the same coat knowing they will send two straight back. In many European cities, up to a third of online clothing purchases are returned, generating extra van journeys, mountains of single-use packaging and, shockingly, millions of perfectly wearable garments that are destroyed because inspecting and repackaging them costs more than making new ones.\n\nFortunately, cities and logistics firms are testing smarter ways to tame the parcel boom without abandoning convenience altogether. Instead of sending large diesel vans down narrow residential lanes, companies in Amsterdam and Paris increasingly drop bulk loads at neighbourhood 'micro-hubs', where electric cargo bikes complete the final kilometre quietly and cleanly. At the same time, retailers are nudging customers to choose consolidated 'green delivery' days or neighbourhood parcel lockers—small shifts that prove a forty-eight-hour wait can spare city streets an astonishing amount of congestion and waste.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why does ultra-fast delivery often fail to be as green as expected in theory?",
+        "options": [
+          "A. Shoppers still drive to shopping centres to collect their online orders.",
+          "B. Tight deadlines force half-empty vans onto the road and free returns multiply trips and waste.",
+          "C. Cardboard boxes cannot be recycled once they have been left outside.",
+          "D. Delivery drivers refuse to follow routes planned by warehouse computers."
+        ],
+        "answer": "B",
+        "explain": "第二段指出当日/次日达导致货车半空出发，免费退货政策又催生大量退货运输、包装和衣物销毁，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What is the purpose of 'micro-hubs' mentioned in the third paragraph?",
+        "options": [
+          "A. To repair damaged garments before returning them to factories.",
+          "B. To store parcel lockers inside underground train stations.",
+          "C. To let electric cargo bikes handle the last stretch instead of big diesel vans.",
+          "D. To guarantee that every online order arrives within two hours."
+        ],
+        "answer": "C",
+        "explain": "第三段指出大货车先将货物集中卸在社区微枢纽（micro-hubs），再由电动货运自行车安静清洁地完成最后一公里配送，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w9-02",
+    "week": 9,
+    "order": 2,
+    "topic": "Sports & Human Body",
+    "title": "Why Training at High Altitude Boosts Endurance",
+    "subtitle": "How thin mountain air rewires an athlete's bloodstream",
+    "body": "Drive up into the misty highlands of western Kenya or the Rocky Mountains of Colorado at dawn, and you are almost guaranteed to pass groups of elite distance runners and cyclists training along winding roads more than two thousand metres above sea level. At first sight, working out in thin mountain air seems punishing: your lungs burn sooner, your heart races faster and your lap times look noticeably slower than they do at the coast. Yet for endurance athletes preparing for major championships, that temporary discomfort is precisely the point.\n\nAlthough mountain air contains the same percentage of oxygen as air at sea level, the lower atmospheric pressure means fewer oxygen molecules enter the lungs with every breath. Sensing this shortage, the athlete's kidneys release a natural hormone called erythropoietin, or EPO, which signals bone marrow to manufacture extra red blood cells. Over three to four weeks at altitude, the bloodstream becomes measurably richer in oxygen-carrying haemoglobin. When the athlete descends back to sea level for race day, those extra red blood cells act like a temporary legal turbocharger, delivering more oxygen to working muscles for roughly two to three weeks.\n\nThere is, however, a clever catch. Because thin air limits how fast an athlete can run during intense speed workouts, spending every hour on a mountaintop can actually dull top-end muscle power. Sports physiologists therefore developed a strategy called 'live high, train low': athletes sleep and recover at high altitude—or inside low-oxygen altitude tents—to stimulate red blood cell growth, then drive down to lower valleys each afternoon to complete high-speed intervals at full intensity.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How does the human body adapt after several weeks at high altitude?",
+        "options": [
+          "A. The lungs grow physically larger to hold higher atmospheric pressure.",
+          "B. The kidneys trigger extra red blood cell production to carry more oxygen.",
+          "C. Muscle fibres stop needing oxygen during intense sea-level races.",
+          "D. The heart permanently beats faster even after returning to the coast."
+        ],
+        "answer": "B",
+        "explain": "第二段说明低压缺氧促使肾脏分泌 EPO 激素，刺激骨髓制造更多红细胞，提高血液携氧能力，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why do many athletes use the 'live high, train low' strategy?",
+        "options": [
+          "A. Mountain roads are too icy for afternoon speed workouts.",
+          "B. Sleeping in valleys prevents the kidneys from releasing too much EPO.",
+          "C. It combines altitude blood adaptations with full-speed training in denser air.",
+          "D. Altitude tents are banned during the final two weeks before a championship."
+        ],
+        "answer": "C",
+        "explain": "第三段解释高海拔稀薄空气会限制高强度速度训练，因此“高住低练”既能刺激红细胞增长，又能在低海拔保持全速训练强度，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w9-03",
+    "week": 9,
+    "order": 3,
+    "topic": "Ocean & Climate",
+    "title": "Why Kelp Forests Are the Rainforests of the Sea",
+    "subtitle": "How giant underwater seaweed shelters coasts and captures carbon",
+    "body": "Slip beneath the chilly waves off the coast of California, Tasmania or northern Norway, and you enter a cathedral of swaying golden ribbons. Giant kelp—a fast-growing brown seaweed rather than a true land plant—can shoot upward by as much as half a metre in a single day, forming underwater forests taller than a ten-storey building. Tiny gas-filled bladders along each stem keep the fronds floating towards the sunlit surface, creating a shaded canopy that shelters thousands of species of fish, crabs, seals and seabirds.\n\nBeyond supporting marine wildlife, kelp forests perform quiet engineering feats that benefit people living onshore. Dense walls of swaying fronds absorb the punch of incoming ocean swells, reducing coastal erosion during winter storms. Just like tropical rainforests, kelp also pulls carbon dioxide out of seawater as it grows; when storm-torn fronds drift into deep ocean trenches, a share of that carbon is locked away on the seafloor for centuries. Marine biologists estimate that a healthy kelp forest can absorb carbon far faster per square metre than most terrestrial woodlands.\n\nYet these underwater forests are startlingly vulnerable to subtle shifts in the food web. In parts of the Pacific, marine heatwaves combined with the loss of hungry predators such as sea otters and sunflower sea stars have allowed purple sea urchins to multiply unchecked, chewing lush kelp beds down into bare rocky 'urchin barrens'. Encouragingly, kelp bounces back quickly when given half a chance: volunteer divers removing excess urchins and coastal projects reseeding spores have already brought thriving golden forests back within just a few seasons.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What keeps giant kelp stems standing upright toward the sunlit surface?",
+        "options": [
+          "A. Woody trunks anchored deep inside coastal sand.",
+          "B. Small gas-filled bladders attached along the stems.",
+          "C. Upward ocean currents that flow only near Norway and California.",
+          "D. Fish and crabs that weave the fronds together."
+        ],
+        "answer": "B",
+        "explain": "第一段末句说明茎上的微小充气泡囊（Tiny gas-filled bladders）使海带叶片漂向阳光充足的水面，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What caused lush kelp beds in parts of the Pacific to turn into 'urchin barrens'?",
+        "options": [
+          "A. Volunteer divers accidentally damaged the kelp spores.",
+          "B. Winter storms swept all the kelp fronds into deep ocean trenches.",
+          "C. Warmer seas and fewer predators let sea urchins overpopulate and eat the kelp.",
+          "D. Rising carbon dioxide levels poisoned the brown seaweed directly."
+        ],
+        "answer": "C",
+        "explain": "第三段指出海洋热浪加上水獭、向日葵海星等捕食者减少，使紫色海胆不受控繁殖并啃光海带林，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w10-01",
+    "week": 10,
+    "order": 1,
+    "topic": "History & Culture",
+    "title": "How the Printing Press Sparked an Information Crisis",
+    "subtitle": "Why fifteenth-century Europe felt remarkably like the internet age",
+    "body": "We often talk about fake news and information overload as brand-new crises invented by social media. Yet five hundred years ago, Europeans experienced an eerily similar shock after Johannes Gutenberg perfected his movable-type printing press in Mainz around 1450. Before printing, copying a single thick book by hand could take a monastery scribe an entire year, meaning books were rare, expensive and tightly supervised by royal courts and universities. Within five decades of Gutenberg's invention, more than twenty million printed volumes were circulating across the continent.\n\nCheap pamphlets and single-page broadsheets did not spread only astronomy and poetry; they also spread sensational rumours, forged travelogues and furious political insults faster than any ruler could censor them. Scholars complained bitterly of 'the confusing and harmful abundance of books'—almost word for word what critics say about smartphones today. Without reliable indexes or trusted publishers, ordinary readers struggled to tell a careful medical treatise from a quack cure sold at a town fair.\n\nOver time, however, society adapted by inventing new habits and institutions to manage the flood. Printers began adding title pages, tables of contents and page numbers so readers could verify references quickly. Scientific societies introduced peer review to separate solid experiments from wild speculation, and libraries developed systematic catalogues. History suggests that every leap in communication technology begins in chaotic noise—and that learning how to filter truth from rumour is always a cultural skill built after the machine arrives.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why does the writer compare fifteenth-century Europe with the modern internet age?",
+        "options": [
+          "A. Both saw a sudden flood of cheap information that made rumours hard to filter.",
+          "B. Medieval scribes used early computers to copy monastery books faster.",
+          "C. European rulers successfully banned all political pamphlets within five decades.",
+          "D. Readers in the 1450s preferred astronomy and poetry over short broadsheets."
+        ],
+        "answer": "A",
+        "explain": "第一、二段指出印刷术普及后廉价小册子让谣言和虚假信息泛滥，学者抱怨信息过载、读者难以辨别真伪，与当今社交媒体时代惊人相似，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "According to the third paragraph, how did society eventually cope with the explosion of printed books?",
+        "options": [
+          "A. By returning to hand-copied manuscripts supervised by universities.",
+          "B. By limiting the number of pages each printer was allowed to publish.",
+          "C. By closing town fairs where medical treatises were sold.",
+          "D. By creating tools like page numbers, catalogues and peer review to organise and verify knowledge."
+        ],
+        "answer": "D",
+        "explain": "第三段列举了书名页、目录、页码、同行评审（peer review）和图书馆编目等制度与工具，用来整理和核实知识，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w10-02",
+    "week": 10,
+    "order": 2,
+    "topic": "Architecture & Design",
+    "title": "Building Towers Out of Engineered Timber",
+    "subtitle": "Why wood is making an unexpected comeback in modern skylines",
+    "body": "For more than a century, tall buildings have meant two materials: steel and reinforced concrete. Both are remarkably strong, yet they carry an enormous climate footprint. Producing cement and smelting steel together generate roughly fifteen percent of global carbon emissions. Seeking a cleaner alternative, architects in Norway, Austria and Canada have turned back to humanity's oldest building material—wood—re-engineered through modern industrial chemistry into what builders call 'mass timber'.\n\nThe star product is cross-laminated timber, or CLT. Workers stack thin boards of sustainably harvested spruce or pine with each layer rotated ninety degrees to the one beneath, then bond them under intense pressure into massive solid panels. Because the alternating grain cancels out wood's natural tendency to warp or split, a CLT panel rivals concrete in strength while weighing only a fifth as much. That lightness allows smaller foundations and faster, quieter construction: whole timber walls arrive pre-cut from factories and bolt together on site like giant flat-pack furniture.\n\nWhen sceptics hear about eighteen-storey wooden apartment blocks, their immediate fear is fire. Surprisingly, thick mass timber performs far better in a blaze than exposed steel, which can soften and buckle suddenly at high heat. Heavy timber burns slowly and predictably from the outside, forming a protective layer of charcoal that insulates the solid structural core underneath. Better still, every cubic metre of responsibly sourced timber locks away roughly a tonne of carbon dioxide absorbed while the tree was growing—turning city towers from carbon emitters into long-term carbon banks.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What makes cross-laminated timber (CLT) much stronger and more stable than ordinary boards?",
+        "options": [
+          "A. Alternating layers of wood are placed at right angles and pressed together.",
+          "B. Steel rods are melted inside the centre of every spruce board.",
+          "C. Each panel is coated with five layers of reinforced concrete.",
+          "D. Only trees more than two hundred years old are used in production."
+        ],
+        "answer": "A",
+        "explain": "第二段说明 CLT 将木板逐层旋转 90 度交叉叠放并高压粘合，交替木纹抵消了木材天然的翘曲开裂倾向，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why does thick mass timber often resist fire better than exposed steel?",
+        "options": [
+          "A. It is soaked in liquid cement before leaving the factory.",
+          "B. It cannot catch fire at any temperature found in an apartment.",
+          "C. It weighs five times more than concrete, blocking oxygen completely.",
+          "D. Its outer surface chars slowly, forming an insulating layer that protects the core."
+        ],
+        "answer": "D",
+        "explain": "第三段指出厚重工程木材表面缓慢碳化形成保护性炭层，隔热并保护内部承重核心（insulates the solid structural core），选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w10-03",
+    "week": 10,
+    "order": 3,
+    "topic": "Psychology & Learning",
+    "title": "Why Testing Yourself Beats Re-Reading Your Notes",
+    "subtitle": "The surprising memory trap behind highlighting textbooks",
+    "body": "Walk into any university library a week before exams and you will see the same scene at almost every desk: students quietly re-reading neat chapters and sweeping bright yellow highlighters across page after page. It feels productive, calm and reassuring. By the third read-through, every sentence looks comfortably familiar. Yet decades of cognitive psychology research reveal that passive re-reading is one of the least efficient ways to prepare for a test—precisely because that cosy feeling of familiarity tricks the brain.\n\nPsychologists call this mistake the 'illusion of fluency'. Recognising a paragraph on a page is far easier than pulling that same idea out of memory with the book closed. In classic experiments by Henry Roediger and Jeffrey Karpicke, students who studied a short science passage once and then closed it to write down everything they could remember outperformed classmates who spent the exact same time re-reading the text four times—scoring nearly fifty percent higher on a surprise quiz a week later. Even when students struggled and left gaps during their self-test, the effort of trying to retrieve the answer physically strengthened the neural pathways once they checked the right information.\n\nEducators call this 'the testing effect', or active retrieval practice. It feels harder in the moment than sliding a highlighter over tidy notes, which is why so many learners mistakenly assume they are learning less when they quiz themselves. In reality, that mild mental friction is the very signal that durable memory is being built: closing the book, sketching a concept from scratch or explaining a topic aloud to a friend beats re-reading almost every time.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What is the 'illusion of fluency' described in the second paragraph?",
+        "options": [
+          "A. Mistaking the ease of recognising familiar text for actually knowing it from memory.",
+          "B. Believing that yellow highlighters work better than blue or green pens.",
+          "C. Reading a science passage too quickly to notice important details.",
+          "D. Forgetting exam answers because a library is too noisy to concentrate."
+        ],
+        "answer": "A",
+        "explain": "第一、二段指出反复重读带来的熟悉感会欺骗大脑，让人误把“看着眼熟”（recognising）当成“能脱离书本回忆起来”，这就是流畅性错觉，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why do many students wrongly avoid self-testing according to the final paragraph?",
+        "options": [
+          "A. Teachers rarely allow students to close their textbooks in class.",
+          "B. It takes four times longer than highlighting neat notes.",
+          "C. Research has only tested it on short science passages so far.",
+          "D. Because recalling feels harder, they falsely assume they are learning less."
+        ],
+        "answer": "D",
+        "explain": "第三段指出主动回忆当下感觉更吃力（feels harder in the moment），导致许多学习者误以为自己学得更少，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w11-01",
+    "week": 11,
+    "order": 1,
+    "topic": "Food & Agriculture",
+    "title": "The Seed Vault Buried Inside an Arctic Mountain",
+    "subtitle": "Humanity's frozen backup drive for global food crops",
+    "body": "Just over a thousand kilometres from the North Pole, on the icy Norwegian island of Spitsbergen, a stark concrete wedge juts out of a snow-covered mountainside. Behind its heavy steel blast doors, a long tunnel bores one hundred and twenty metres into solid sandstone rock, ending in three cold storage chambers held at minus eighteen degrees Celsius. Inside sit more than one point two million sealed foil packets—not gold bars or secret documents, but duplicate samples of rice, wheat, beans, maize and barley sent from gene banks in almost every country on Earth.\n\nThe Svalbard Global Seed Vault functions like a safety deposit box for humanity's agricultural heritage. Over the past century, industrial farming has focused on a tiny number of high-yielding crop varieties, quietly pushing thousands of traditional regional strains towards extinction. Yet those forgotten local varieties often hold priceless genetic traits—such as resistance to salty soil, scorching heat or newly evolved plant diseases—that future breeders may desperately need as the climate warms. Regional seed banks already store these varieties, but ordinary buildings remain vulnerable to war, floods, power cuts and funding collapses.\n\nSvalbard's remote location and thick surrounding permafrost mean that even if the electricity fails, the chambers will stay frozen for months. Remarkably, the vault has already proved its worth. During the civil war in Syria, researchers from an international agricultural centre in Aleppo could no longer access their local seed collection; in 2015, they became the first institution to withdraw backup packets from Svalbard, regrowing drought-hardy wheat and lentil varieties in Lebanon and Morocco before returning fresh seeds to the Arctic mountain.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why are traditional regional crop varieties worth preserving in the Svalbard vault?",
+        "options": [
+          "A. They may carry genetic defences against heat, disease or poor soil needed in future.",
+          "B. They always produce higher yields than modern industrial crops.",
+          "C. They are the only plants capable of growing in Arctic permafrost.",
+          "D. Supermarkets prefer selling traditional strains at higher prices."
+        ],
+        "answer": "A",
+        "explain": "第二段指出被遗忘的地方传统品种往往携带耐盐碱、耐高温或抗新病害的珍贵基因性状，未来气候变暖时育种学家可能急需它们，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "What happened in 2015 that demonstrated the practical value of the vault?",
+        "options": [
+          "A. A power failure lasted for six months without damaging any foil packets.",
+          "B. Norwegian farmers used Arctic wheat to survive a severe winter storm.",
+          "C. Almost every country on Earth sent its first seed samples to Spitsbergen.",
+          "D. Researchers affected by war in Syria withdrew backup seeds to regrow lost crops."
+        ],
+        "answer": "D",
+        "explain": "第三段提到 2015 年叙利亚内战导致阿勒颇研究人员无法获取本地种子库，他们成为首个从斯瓦尔巴提取备份种子并在黎巴嫩和摩洛哥重新培育的机构，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w11-02",
+    "week": 11,
+    "order": 2,
+    "topic": "Space & Astronomy",
+    "title": "Why Scientists Are Searching for Life Beneath Ice",
+    "subtitle": "The hidden oceans of Jupiter's and Saturn's frozen moons",
+    "body": "For decades, astronomers hunting for life beyond Earth followed a simple rule: look for rocky planets orbiting inside the 'Goldilocks zone', where sunlight is warm enough for liquid water to pool on the surface. That rule naturally focused attention on Mars. Yet robotic spacecraft exploring the outer solar system have overturned that assumption by discovering vast liquid oceans hidden far from the Sun—sealed beneath thick shells of ice on moons such as Jupiter's Europa and Saturn's Enceladus.\n\nHow can water stay liquid hundreds of millions of kilometres away from solar warmth? The answer is tidal heating. As these moons travel along slightly oval orbits around their gigantic parent planets, immense gravitational pulls stretch and squeeze their rocky interiors continuously, just as bending a metal paperclip back and forth makes it warm. That internal friction melts the underside of the ice crust, sustaining global salty oceans that on Europa may hold twice as much water as all of Earth's seas combined. On tiny Enceladus, the Cassini probe even flew straight through towering geysers of water vapour erupting through cracks in the south pole, detecting organic carbon molecules and tiny mineral grains linked to hot seafloor vents.\n\nOn Earth, similar deep-sea hydrothermal vents teem with microbes, tube worms and blind shrimp that thrive in pitch darkness without a single ray of sunlight. Nobody expects to find whales or intelligent beings swimming under Europa's ice, yet even a handful of alien microbes would transform biology forever—proving that life is not a lucky one-off accident on Earth, and vastly widening the list of worlds where it could exist.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What keeps the underground oceans of Europa and Enceladus from freezing solid?",
+        "options": [
+          "A. Constant gravitational stretching from their giant planets heats their interiors.",
+          "B. Sunlight is magnified as it passes through cracks in their ice crusts.",
+          "C. Towering geysers pump warm gas from the surface down to the seafloor.",
+          "D. Thick shells of rock trap heat left over from Mars's orbit."
+        ],
+        "answer": "A",
+        "explain": "第二段解释潮汐加热（tidal heating）：巨行星强大的引力不断拉伸挤压卫星岩石内部产生摩擦热，融化冰壳底部形成液态海洋，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why did the Cassini probe's discovery of seafloor-vent minerals on Enceladus excite biologists?",
+        "options": [
+          "A. It proved that blind shrimp and tube worms already live near Saturn.",
+          "B. It showed that Enceladus holds more liquid water than Europa.",
+          "C. It confirmed that sunlight reaches the bottom of Enceladus's south pole.",
+          "D. Similar vents on Earth support ecosystems that need no sunlight at all."
+        ],
+        "answer": "D",
+        "explain": "第二、三段衔接说明卡西尼号在土卫二羽流中探测到有机物及海底热液喷口矿物，而地球上类似深海热液喷口在完全无光环境下也能孕育生命，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w11-03",
+    "week": 11,
+    "order": 3,
+    "topic": "Language & Communication",
+    "title": "How Sign Languages Evolve Like Spoken Ones",
+    "subtitle": "What a school in Nicaragua taught linguists about the human mind",
+    "body": "People who have never studied linguistics often assume that sign language is universal, or that it is merely a visual code for spelling out spoken English or Chinese with the hands. In reality, there are more than three hundred distinct sign languages around the world—British Sign Language and American Sign Language are so different that users of one cannot easily understand the other—and each possesses its own independent grammar, regional accents, poetry and even slang.\n\nOne of the most extraordinary proofs of how naturally human brains build language happened in Nicaragua in the late 1970s. Before that time, deaf children across the country mostly grew up isolated from one another, using simple homemade gestures with their families. When the government opened the first public school for deaf students in Managua, teachers initially tried to teach lip-reading in Spanish with little success. Out on the playground and on school buses, however, something remarkable began to unfold: the children started combining their personal home signs into a shared pidgin to gossip, joke and tell stories.\n\nWhen a younger wave of four- and five-year-olds joined the school a few years later, linguists watching in amazement saw them transform that loose set of gestures into Nicaraguan Sign Language—a full, fast, grammatically structured language complete with consistent verb rules and spatial markers for who did what to whom. No adult had taught them the grammar; the children's own minds had constructed it organically. The episode gave science a rare front-row seat at the birth of a brand-new language, showing that our instinct for structured communication does not depend on voice or ears at all.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What common misunderstanding about sign languages does the writer correct in the first paragraph?",
+        "options": [
+          "A. That sign language is the same everywhere or just a manual copy of spoken language.",
+          "B. That American and British signers share the exact same regional slang.",
+          "C. That deaf children cannot learn lip-reading in public schools.",
+          "D. That sign languages have fewer than thirty speakers worldwide."
+        ],
+        "answer": "A",
+        "explain": "第一段首句指出外行常误以为手语全球通用或只是口语的手势拼写代码，实际上全球有 300 多种独立手语，各有独立语法，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "What was especially remarkable about the younger deaf children who arrived later at the Managua school?",
+        "options": [
+          "A. They mastered Spanish lip-reading faster than the older students.",
+          "B. They abandoned playground gestures to copy their teachers' signs.",
+          "C. They invented a written alphabet for Nicaraguan Sign Language.",
+          "D. They naturally turned loose gestures into a complete, rule-governed language."
+        ],
+        "answer": "D",
+        "explain": "第三段指出后入学的低龄儿童在没有成人教授语法的情况下，自发将零散手势发展成了具有完整动词和空间语法规则的正式语言，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w12-01",
+    "week": 12,
+    "order": 1,
+    "topic": "Energy & Environment",
+    "title": "Turning Coastal Tides Into Predictable Power",
+    "subtitle": "Why engineers are looking beneath stormy northern seas",
+    "body": "Wind turbines and solar farms have transformed clean electricity, yet both share an uncomfortable weakness: grid operators never know with absolute certainty when the wind will drop or thick cloud will roll in. Around the windswept Orkney Islands off northern Scotland, however, engineers are harvesting a renewable force that can be forecast to the minute a century in advance: the relentless pull of ocean tides driven by the gravity of the Moon and Sun.\n\nInstead of building huge concrete dams across river estuaries—which can disrupt mudflats and migrating fish—modern tidal-stream projects look much like underwater wind turbines anchored to the seabed or suspended beneath floating hulls. Because seawater is more than eight hundred times denser than air, a slow-moving tidal current carries tremendous kinetic energy, allowing relatively compact blades to generate impressive power while spinning gently enough for fish and seals to swim safely past. Better still, because tides peak at different times along different stretches of coastline, linking several sites together can deliver a smooth, rhythmic supply of electricity.\n\nIf tidal power is so predictable, why is it still tiny compared with offshore wind? The ocean is a brutally unforgiving workshop. Salt water corrodes metal joints, barnacles and seaweed cling to blades, and sending maintenance boats into churning currents requires expensive specialised vessels—making tidal electricity several times pricier per unit than wind or solar today. Even so, as blade designs mature and floating platforms simplify repairs at the surface, energy analysts expect tidal streams to become a prized steady partner for coastal grids.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What major advantage does tidal energy have over wind and solar power?",
+        "options": [
+          "A. Its output can be predicted accurately decades ahead of time.",
+          "B. Underwater turbines are much cheaper to repair than rooftop panels.",
+          "C. It can be generated equally well in inland regions far from the sea.",
+          "D. Seawater causes less wear and corrosion than open air."
+        ],
+        "answer": "A",
+        "explain": "第一段对比风光发电的不确定性，强调潮汐受日月引力驱动，甚至可以提前一百年精确到分钟预测，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why can modern tidal-stream turbines produce substantial power with relatively compact, slow-spinning blades?",
+        "options": [
+          "A. Concrete dams funnel rivers through narrow metal pipes.",
+          "B. Seawater is over eight hundred times denser than air, packing huge energy.",
+          "C. Floating hulls spin the blades artificially whenever tides slow down.",
+          "D. Barnacles and seaweed increase the grip of the blades in currents."
+        ],
+        "answer": "B",
+        "explain": "第二段指出海水密度是空气的 800 多倍，因此较慢的潮汐流也蕴含巨大动能，紧凑缓转的叶片即可高效发电，选 B。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w12-02",
+    "week": 12,
+    "order": 2,
+    "topic": "Biology & Health",
+    "title": "Why Animals Rarely Get Lost in the Dark",
+    "subtitle": "How bats, dolphins and even humans can see with sound",
+    "body": "Watch a tiny pipistrelle bat dart through a pitch-black woodland at dusk, weaving between dense twigs while snatching flying moths out of mid-air, and you might assume it has extraordinary night vision. In truth, most bats rely on something far more sophisticated: biological echolocation. Up to two hundred times per second, a hunting bat emits high-pitched ultrasonic clicks far above the range of human hearing, then listens to the faint echoes bouncing back from every leaf, branch and insect wing.\n\nWithin thousandths of a second, the bat's brain calculates an astonishingly detailed three-dimensional picture. The time delay reveals an object's distance, the slight difference in loudness between the left and right ears pinpoints its direction, and tiny shifts in pitch—known as the Doppler effect—tell the bat whether a moth is flying towards or away from it. Dolphins use a strikingly similar sonar system underwater, directing focused beams of clicks through a fatty organ in their forehead to locate buried fish beneath sandy seafloors in muddy water where eyes are useless.\n\nRemarkably, this ability is not restricted to wild animals. A small number of blind humans have trained themselves to navigate unfamiliar streets, detect doorways and even ride bicycles by making crisp tongue clicks and interpreting the subtle echoes. Brain-imaging scans at Durham University showed that when expert human echolocators listen to echoes, the visual cortex at the back of their brain lights up—proving that the human brain is flexible enough to build spatial 'sight' out of sound.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How does a bat tell whether an insect is moving towards it or away from it?",
+        "options": [
+          "A. By comparing the warmth of the insect with the surrounding night air.",
+          "B. By noticing tiny changes in the pitch of the returning echoes.",
+          "C. By switching from ultrasonic clicks to sharp night vision at close range.",
+          "D. By measuring how loudly the moth beats its wings against twigs."
+        ],
+        "answer": "B",
+        "explain": "第二段说明回声中微小的音高变化（多普勒效应）让蝙蝠判断飞蛾是靠近还是远离自己，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What did Durham University brain scans reveal about blind human echolocators?",
+        "options": [
+          "A. Their hearing regions grow twice as large as those of sighted people.",
+          "B. They can only detect large buildings, not smaller doorways or obstacles.",
+          "C. Their brains process sound echoes using the visual cortex.",
+          "D. Human tongue clicks reach the same ultrasonic pitch as bat calls."
+        ],
+        "answer": "C",
+        "explain": "第三段指出杜伦大学的脑部扫描显示，熟练的人类回声定位者听回声时，大脑后部的视觉皮层（visual cortex）会被激活，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w12-03",
+    "week": 12,
+    "order": 3,
+    "topic": "Economics & Society",
+    "title": "The Rise of the Repair Café Movement",
+    "subtitle": "Pushing back against a throwaway culture, one toaster at a time",
+    "body": "If a kettle stops boiling or a zip snaps on a winter coat today, most people sigh, drop the broken item into a bin and order a replacement online within two minutes. Fifty years ago, local high streets were lined with shoe cobblers, seamstresses and radio repair shops; today, cheap mass manufacturing has often made buying brand-new goods cheaper than paying a technician's hourly wage. The result is a mounting crisis of electronic waste—more than sixty million tonnes discarded globally every year, less than a quarter of which is formally recycled.\n\nIn 2009, a former Dutch journalist named Martine Postma decided to challenge that throwaway habit by opening the world's first 'Repair Café' in Amsterdam. The idea was refreshingly simple: once a month, volunteer electricians, carpenters, bicycle mechanics and tailors gather in a community hall with toolboxes and free coffee. Neighbours bring in wobbling lamps, silent blenders and torn backpacks—not to drop them off like a shop, but to sit alongside the volunteer and learn how to diagnose and fix the fault together. Today, more than three thousand Repair Cafés operate across over forty countries.\n\nVolunteers quickly noticed a frustrating pattern, however: many modern gadgets are glued shut, sealed with unusual screws or sold without spare batteries, making repairs deliberately awkward. By logging thousands of failed fixes and sharing the data with lawmakers, the grassroots repair movement helped push through new 'Right to Repair' rules in the European Union and several US states—requiring manufacturers to supply spare parts and repair manuals for years after a product leaves the factory.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How does a Repair Café differ from an ordinary commercial repair shop?",
+        "options": [
+          "A. Visitors sit with volunteers to learn and fix broken items together for free.",
+          "B. It only accepts electronic gadgets bought within the last twelve months.",
+          "C. Customers pay a flat hourly wage to professional factory technicians.",
+          "D. Volunteers trade broken appliances for second-hand replacements."
+        ],
+        "answer": "A",
+        "explain": "第二段强调修复咖啡馆不是把东西丢下就走的商店，而是居民与志愿者坐在一起边喝免费咖啡边共同诊断修理，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "How did Repair Café volunteers help influence 'Right to Repair' laws?",
+        "options": [
+          "A. By designing their own open-source blenders and kettles in Amsterdam.",
+          "B. By boycotting all online retailers that sell inexpensive electronics.",
+          "C. By forcing local high streets to reopen traditional cobbler shops.",
+          "D. By recording repair obstacles in modern products and giving that evidence to lawmakers."
+        ],
+        "answer": "D",
+        "explain": "第三段指出志愿者记录了数千起被胶封或缺少备件导致的维修失败案例，并将数据提交给立法者，推动了欧盟和美国多州“维修权”法规落地，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w13-01",
+    "week": 13,
+    "order": 1,
+    "topic": "Art & Music",
+    "title": "How Cinema Sound Designers Invent Sounds That Never Existed",
+    "subtitle": "Inside the surprising everyday craft of Foley studios",
+    "body": "Next time you watch an action film or a historical drama, close your eyes for thirty seconds and listen carefully: leather boots crunching over frost, the rustle of a wool cloak, a sword sliding from its scabbard or a distant wooden door creaking open. Most audiences naturally assume those crisp noises were captured directly on the film set. In reality, microphones on set are positioned to pick up dialogue clearly, while traffic hum, camera fans and director shouts ruin almost every subtle background noise. Almost all of those vivid everyday sounds are recreated later in a quiet recording room.\n\nThis craft is called Foley artistry, named after Jack Foley, a sound pioneer in early Hollywood who added live footsteps to silent films transitioning into talkies in the late 1920s. Walking into a modern Foley studio feels like visiting an eccentric junk shop: pits filled with gravel, sand and wet mud sit beside racks of vintage shoes, rusty car doors and crates of vegetables. Watching the edited film on a giant screen, artists perform every sound in real time—snapping raw celery stalks to mimic breaking bones, flapping heavy leather gloves for a flock of birds taking flight, or squeezing cornflour inside a leather pouch to produce the crisp squeak of footsteps in fresh snow.\n\nWhy not simply record the real thing? Strangely enough, genuine real-life sounds often sound flat, thin or unconvincing through cinema speakers. A real punch makes a dull thud rather than a dramatic crack, and real snow rarely crunches loudly enough to register emotionally. Great Foley artists are therefore not chasing strict literal accuracy; they are crafting 'hyper-real' textures that make an audience feel the cold, weight and danger of a scene without ever noticing the trick.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "Why are most everyday background sounds NOT taken directly from the original film set?",
+        "options": [
+          "A. On-set microphones focus on speech and background noises are spoiled by crew and ambient noise.",
+          "B. Film actors wear soft slippers on set so cameras do not vibrate.",
+          "C. Modern cinema speakers cannot play sounds recorded outdoors.",
+          "D. Directors forbid recording footsteps until the music score is finished."
+        ],
+        "answer": "A",
+        "explain": "第一段说明片场麦克风主要收对白，而交通噪声、摄影机风扇和导演喊声会毁掉细微环境音，因此需在录音棚重新制作，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "According to the third paragraph, why do Foley artists often prefer celery or cornflour to real-life recordings?",
+        "options": [
+          "A. Recording real snow or birds is illegal in most Hollywood studios.",
+          "B. Vegetables and leather gloves are easier to store than digital sound files.",
+          "C. Real-life sounds often feel too weak through speakers to convey the drama of a scene.",
+          "D. Audiences enjoy guessing which everyday object was used to make each sound."
+        ],
+        "answer": "C",
+        "explain": "第三段指出真实声音通过影院扬声器往往显得平淡单薄，拟音师追求的是更具感染力的“超真实”质感，选 C。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w13-02",
+    "week": 13,
+    "order": 2,
+    "topic": "Technology & Cities",
+    "title": "Sponge Cities: Designing Streets That Drink the Rain",
+    "subtitle": "Replacing concrete drains with parks, wetlands and porous roads",
+    "body": "For over a century, urban engineers followed one basic instinct whenever rain fell on a city: get rid of the water as fast as possible. Streets were paved with smooth, waterproof asphalt, rivers were straightened inside steep concrete walls, and storm water was rushed down underground pipes towards the nearest bay or river. That 'grey infrastructure' worked well for moderate showers, yet as extreme downpours grow more frequent, sealed concrete cities increasingly turn into giant shallow bowls that flash-flood within minutes whenever drains overflow.\n\nOver the past fifteen years, landscape architect Kongjian Yu and planners across China, Denmark and Singapore have championed an alternative philosophy known as the 'sponge city'. Instead of fighting rainwater with ever-bigger underground pipes, a sponge city slows it down, absorbs it where it lands and releases it gently over days. Sidewalks and parking bays are paved with permeable concrete full of tiny pores that let rain sink straight into gravel beds below. Sunken roadside 'rain gardens' planted with deep-rooted native reeds filter oil and litter out of runoff, while large urban wetlands double as scenic public parks during dry months and temporary flood basins during monsoon storms.\n\nThe benefits reach far beyond flood control. Water stored naturally beneath parks recharges local groundwater supplies and keeps city trees green through summer droughts, helping cool overheated neighbourhoods. Critics rightly note that sponge features alone cannot stop catastrophic once-in-a-century deluges, so cities still need well-maintained storm drains underneath. Yet blending green sponges with traditional pipes offers a far more resilient—and far more pleasant—way to live alongside unpredictable weather.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What is the main drawback of traditional 'grey infrastructure' during extreme downpours?",
+        "options": [
+          "A. Waterproof asphalt and concrete force too much water into drains at once, causing flash floods.",
+          "B. Underground pipes absorb oil and litter before rainwater reaches the sea.",
+          "C. Straightened rivers dry up completely during moderate spring showers.",
+          "D. Smooth pavements prevent native reeds from filtering groundwater."
+        ],
+        "answer": "A",
+        "explain": "第一段说明传统不透水沥青和混凝土渠道在强降雨时排水管一旦超载，整座城市就会迅速内涝（flash-flood），选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "What balanced view does the writer present in the final paragraph?",
+        "options": [
+          "A. Sponge cities make underground storm drains completely unnecessary.",
+          "B. Urban wetlands should be closed to the public during dry summer months.",
+          "C. Permeable concrete is too expensive to use in cities outside China.",
+          "D. Green sponge features work best when combined with solid traditional drainage."
+        ],
+        "answer": "D",
+        "explain": "第三段指出海绵设施单靠自身无法阻挡百年一遇特大暴雨，因此仍需维护良好的传统排水管网，两者结合才最具韧性，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w13-03",
+    "week": 13,
+    "order": 3,
+    "topic": "Sports & Human Body",
+    "title": "Why Humans Are Built to Run Long Distances",
+    "subtitle": "How an unremarkable sprinter became nature's endurance champion",
+    "body": "Put a human athlete beside almost any mammal of similar size in a short sprint and the contest is embarrassing. Even the fastest Olympic sprinter tops out at around forty-four kilometres per hour—easily outrun by a domestic house cat, a squirrel or an angry pig, let alone a cheetah or an antelope. Yet stretch the race out to forty kilometres under a hot midday sun, and the tables turn dramatically. Over long distances in warm weather, fit human beings can outlast horses, wolves and almost every four-legged runner on Earth.\n\nEvolutionary biologists such as Daniel Lieberman point to a remarkable toolkit of anatomical traits that make humans endurance specialists. Most mammals cool down by panting, which they cannot do properly while galloping at full speed. Humans, by contrast, lost thick body fur and developed millions of sweat glands across their skin, allowing us to dump excess heat continuously while still running. Beneath the skin, our long spring-like Achilles tendons store and release elastic energy with every stride, our large gluteal muscles stabilise our upright torso, and a special elastic band at the back of the neck—the nuchal ligament, absent in chimpanzees—keeps our head steady so our vision does not bounce wildly.\n\nScientists believe this endurance package evolved roughly two million years ago on the open African savannah, enabling early humans to practise 'persistence hunting': tracking faster prey through midday heat until the animal overheated and could run no further. Today, few of us need to chase dinner across a grassland, yet our bodies still carry that ancient blueprint—which helps explain why prolonged sitting takes such a heavy toll on modern health.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What key cooling advantage allows humans to outrun faster mammals over long distances in heat?",
+        "options": [
+          "A. Humans can pant rapidly while sprinting at forty-four kilometres per hour.",
+          "B. Humans shed heat continuously through millions of sweat glands on mostly hairless skin.",
+          "C. Human Achilles tendons absorb heat from hot savannah ground.",
+          "D. Humans store extra water inside their gluteal muscles before running."
+        ],
+        "answer": "B",
+        "explain": "第二段对比大多数哺乳动物奔跑时无法有效喘气散热，指出人类褪去浓密体毛并拥有数百万汗腺，可在奔跑中持续散热，选 B。"
+      },
+      {
+        "id": "q2",
+        "stem": "What is the role of the nuchal ligament mentioned in the second paragraph?",
+        "options": [
+          "A. It gives chimpanzees greater jumping power in tall trees.",
+          "B. It connects the foot directly to the gluteal muscles.",
+          "C. It allows early humans to see prey clearly in complete darkness.",
+          "D. It stabilises the head during running so vision stays steady."
+        ],
+        "answer": "D",
+        "explain": "第二段末句明确说明颈后项韧带（nuchal ligament）在奔跑时稳住头部，使视线不剧烈晃动，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w14-01",
+    "week": 14,
+    "order": 1,
+    "topic": "Nature & Science",
+    "title": "The Plants That Survive Without Rain for Years",
+    "subtitle": "What 'resurrection plants' could teach farmers about drought",
+    "body": "Hike across a sun-baked rocky slope in southern Africa during the dry season and you may step right past a brittle, greyish-brown clump of twigs that looks completely dead. It has lost more than ninety-five percent of its internal water—a level of dehydration that would kill almost any ordinary houseplant or farm crop in days. Yet pour a single cup of water over those dry leaves, and within twenty-four hours an astonishing transformation unfolds: the curled stems unfurl, bright green chlorophyll floods back, and photosynthesis resumes as if nothing had happened.\n\nBotanists call these hardy survivors 'resurrection plants', and fewer than three hundred flowering species on Earth possess the trick. When drought hits, ordinary crops such as maize suffer fatal cell collapse as water leaves their tissues and cell walls tear apart. Resurrection plants, however, enter a carefully choreographed state of suspended animation. As they dry out, their cells pack themselves with special protective sugars and flexible proteins that turn the cell interior into a stable, glass-like gel, holding delicate membranes safely in place while simultaneously folding their leaves inward to shield them from scorching ultraviolet rays.\n\nInterestingly, genetic studies reveal that ordinary crops already carry many of the same drought-survival genes—they simply switch them on only inside their dry seeds, not in their adult leaves and stems. Plant biologists are now studying how resurrection plants activate those dormant switches across the whole plant. While nobody expects fields of wheat to survive years without rain, borrowing even a fraction of this cellular resilience could help staple crops ride out the fierce multi-week dry spells that increasingly threaten harvests worldwide.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "How do resurrection plants prevent their cells from tearing apart as they dry out?",
+        "options": [
+          "A. They fill their cells with special sugars and proteins that form a protective glass-like gel.",
+          "B. They store ninety-five percent of their water deep inside underground bulbs.",
+          "C. They shed all their leaves immediately and regrow new ones from seeds.",
+          "D. They absorb moisture directly from ultraviolet rays during the dry season."
+        ],
+        "answer": "A",
+        "explain": "第二段说明复活植物在失水时用特殊保护性糖类和柔性蛋白将细胞内部变成稳定的玻璃状凝胶，稳住细胞膜不被撕裂，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "What encouraging discovery have geneticists made about ordinary farm crops?",
+        "options": [
+          "A. Maize and wheat can already survive for years without a single drop of rain.",
+          "B. Ordinary crops contain no protective genes and must be replaced by wild twigs.",
+          "C. Farmers can activate resurrection genes simply by pouring salt water on leaves.",
+          "D. Ordinary crops already possess many similar genes, though currently active only in their seeds."
+        ],
+        "answer": "D",
+        "explain": "第三段首句指出普通农作物其实已携带许多相同的抗旱基因，只是目前仅在干燥种子中开启，而未在成株叶片和茎干中激活，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w14-02",
+    "week": 14,
+    "order": 2,
+    "topic": "History & Culture",
+    "title": "How Ancient Polynesian Navigators Crossed the Open Pacific",
+    "subtitle": "Reading stars, ocean swells and seabirds without a single instrument",
+    "body": "Long before European sailors dared to lose sight of land without magnetic compasses and printed sea charts, Polynesian voyagers were routinely steering double-hulled wooden canoes across thousands of kilometres of open Pacific Ocean—settling islands as far apart as Hawaii, New Zealand and Rapa Nui. For generations, Western historians dismissed these feats as lucky accidents caused by storms blowing fishermen off course. In 1976, however, a traditional Hawaiian canoe called Hōkūleʻa silenced that doubt forever by sailing more than four thousand kilometres from Hawaii to Tahiti using zero modern instruments.\n\nThe secret was 'wayfinding', a rigorous mental science passed down orally through apprenticeships lasting decades. At night, navigators memorised a 'star compass' of more than one hundred and fifty stars, noting the exact points along the horizon where each star rose and set. When clouds hid the sky, they read the ocean itself: distant storms create steady deep-water swells that bounce off unseen islands like ripples rebounding from a rock in a pond. By lying flat inside the hull and feeling the canoe's subtle pitch and roll, a master navigator could sense the direction of land dozens of kilometres away.\n\nDaytime clues completed the picture. Greenish reflections on the underside of low clouds often revealed a shallow coral lagoon over the horizon, while seabirds such as terns and noddies—which fish at sea by day but return to land every evening—acted as living signposts pointing home. Far from wandering by chance, ancient Pacific navigators turned the entire sky and sea into a living map carried entirely inside their heads.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "What did the 1976 voyage of the canoe Hōkūleʻa prove?",
+        "options": [
+          "A. Ancient Pacific islands could be reached deliberately using traditional non-instrument navigation.",
+          "B. Storms were the main reason Polynesian fishermen reached Hawaii and Tahiti.",
+          "C. Double-hulled wooden canoes were faster than modern European ships.",
+          "D. Polynesian navigators secretly used magnetic compasses hidden inside the hull."
+        ],
+        "answer": "A",
+        "explain": "第一段说明 1976 年 Hōkūleʻa 号在零现代仪器下航行四千多公里抵达塔希提，彻底反驳了“被风暴偶然吹去”的偏见，证明传统导航是有意而为之，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "How could a master navigator detect a hidden island when clouds blocked the stars?",
+        "options": [
+          "A. By dropping weighted ropes into the sea to measure water depth.",
+          "B. By listening for waves crashing from hundreds of kilometres away.",
+          "C. By following fish that always swim in straight lines toward coral lagoons.",
+          "D. By feeling how reflected ocean swells subtly moved the canoe."
+        ],
+        "answer": "D",
+        "explain": "第二段指出云层遮星时，领航员平躺在船体内感受远方海浪碰到岛屿反弹回来的涌浪（swells）对船体俯仰摇晃的细微影响，从而判断岛屿方向，选 D。"
+      }
+    ]
+  },
+  {
+    "id": "nf-w14-03",
+    "week": 14,
+    "order": 3,
+    "topic": "Economics & Society",
+    "title": "Why We Value Things More When We Build Them Ourselves",
+    "subtitle": "The psychology of effort behind the 'IKEA effect'",
+    "body": "Spend a Sunday afternoon wrestling with a flat-pack bookshelf, a tiny metal key and thirty confusing screws, and something odd happens once the final wooden panel clicks into place. Even if the shelf leans slightly to the left, you probably feel an unreasonable surge of pride every time you walk past it. Behavioural economists Michael Norton, Daniel Mochon and Dan Ariely gave this quirk a memorable name—the 'IKEA effect' —after discovering that people consistently place a much higher value on objects they have partly assembled themselves.\n\nIn one playful laboratory experiment, researchers asked volunteers to fold simple paper origami frogs and cranes, then invited both the builders and outside observers to bid real money to buy the creations. Outside observers offered only a few cents for the clumsy paper animals. The builders, however, bid nearly five times as much for their own lumpy frogs—valuing them almost as highly as crisp, flawless origami folded by an expert. Crucially, the effect vanished when participants were asked to build an object and then immediately take it apart: effort only creates attachment when it results in a completed creation.\n\nCompanies have quietly used this insight for decades. In the 1950s, instant cake mixes that required only water initially sold poorly until manufacturers changed the recipe so home bakers had to crack in a fresh egg—just enough involvement to make the cake feel genuinely theirs. Beyond marketing, the IKEA effect carries a useful lesson for schools and workplaces alike: people care far more deeply about a project, a classroom rule or a team plan when they have had a genuine hand in shaping it.",
+    "questions": [
+      {
+        "id": "q1",
+        "stem": "In the origami experiment, when did the 'IKEA effect' disappear?",
+        "options": [
+          "A. When volunteers had to dismantle the paper figures they had just folded.",
+          "B. When outside observers praised the expert's origami cranes.",
+          "C. When participants were given more than thirty minutes to finish.",
+          "D. When volunteers were asked to bid with real money instead of points."
+        ],
+        "answer": "A",
+        "explain": "第二段末句指出，当受试者被要求把刚折好的作品立刻拆掉时，这种效应就消失了——只有最终完成的作品才会产生情感溢价，选 A。"
+      },
+      {
+        "id": "q2",
+        "stem": "Why did instant cake mixes sell better in the 1950s after manufacturers asked bakers to add a fresh egg?",
+        "options": [
+          "A. Fresh eggs made the cake mix much cheaper to manufacture in factories.",
+          "B. Adding water alone caused the finished cakes to collapse in the oven.",
+          "C. The small extra step gave home bakers a stronger sense of personal creation.",
+          "D. Shoppers refused to buy any food product that came in a flat cardboard box."
+        ],
+        "answer": "C",
+        "explain": "第三段指出让家庭烘焙者自己打入一颗新鲜鸡蛋，提供了恰到好处的参与感（just enough involvement），让蛋糕感觉真正属于自己，选 C。"
+      }
+    ]
   }
 ]

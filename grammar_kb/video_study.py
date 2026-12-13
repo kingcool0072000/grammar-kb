@@ -129,6 +129,67 @@ SEED_VIDEOS: list[dict] = [
                ("chaos", "混沌"), ("overthrow", "推翻"), ("rule", "统治"),
                ("Mount Olympus", "奥林匹斯山")],
      "hints": "How did the world begin in this story?\nWho were the first gods?\nHow did Zeus become the king of the gods?"},
+    # 2026-12 第二批 10 个 Free School（youtube.com/@freeschool）科普短片（实抓核验）
+    {"vid": "Qd6nLM2QlWw", "title": "Exploring Our Solar System: Planets and Space",
+     "category": "天文", "duration_sec": 715,
+     "vocab": [("solar system", "太阳系"), ("orbit", "绕轨道运行"), ("gravity", "重力，引力"),
+               ("inner planet", "内行星"), ("gas giant", "气态巨行星"), ("asteroid", "小行星"),
+               ("atmosphere", "大气层"), ("dwarf planet", "矮行星")],
+     "hints": "How many planets orbit the Sun, and how are they grouped?\nWhat makes Earth able to support life?\nHow are the outer gas giants different from the rocky inner planets?"},
+    {"vid": "f4ZHdzl6ZWg", "title": "Phases of the Moon",
+     "category": "天文", "duration_sec": 342,
+     "vocab": [("phase", "月相，阶段"), ("crescent", "新月，蛾眉月"), ("waxing", "渐盈的（月相变大）"),
+               ("waning", "渐亏的（月相变小）"), ("gibbous", "盈凸月/亏凸月"), ("reflect", "反射"),
+               ("lunar cycle", "朔望月周期"), ("eclipse", "日食/月食")],
+     "hints": "Why does the Moon seem to change shape every month?\nWhat is the difference between waxing and waning?\nHow long does one full lunar cycle take?"},
+    {"vid": "Fu_8KkQagAk", "title": "5 Characteristics of Living Organisms",
+     "category": "科学", "duration_sec": 285,
+     "vocab": [("organism", "生物体"), ("cell", "细胞"), ("reproduce", "繁殖"),
+               ("respond", "做出反应"), ("environment", "环境"), ("energy", "能量"),
+               ("grow", "生长"), ("non-living", "非生物的")],
+     "hints": "What are the five main characteristics of living things?\nHow do living organisms get and use energy?\nCan you give an example of how a plant or animal responds to its environment?"},
+    {"vid": "qAJ8IF4HI20", "title": "The Steps of the Scientific Method",
+     "category": "科学", "duration_sec": 196,
+     "vocab": [("hypothesis", "假设"), ("experiment", "实验"), ("observe", "观察"),
+               ("variable", "变量"), ("conclusion", "结论"), ("evidence", "证据"),
+               ("analyze", "分析"), ("repeat", "重复验证")],
+     "hints": "What are the main steps of the scientific method in order?\nWhat is a hypothesis, and how do scientists test it?\nWhat should scientists do if the experiment proves their guess wrong?"},
+    {"vid": "kACaok7DRlM", "title": "All About Mammals",
+     "category": "动物", "duration_sec": 182,
+     "vocab": [("mammal", "哺乳动物"), ("warm-blooded", "温血的，恒温的"), ("backbone", "脊椎"),
+               ("fur", "毛皮"), ("nurse", "哺乳"), ("marsupial", "有袋类动物"),
+               ("habitat", "栖息地"), ("breathe", "呼吸")],
+     "hints": "What features do almost all mammals share?\nWhat does it mean to be warm-blooded?\nWhich unusual mammals lay eggs or live in the ocean?"},
+    {"vid": "fey2JshCNng", "title": "Top 10 Fastest Animals in the World",
+     "category": "动物", "duration_sec": 412,
+     "vocab": [("cheetah", "猎豹"), ("accelerate", "加速"), ("stride", "步幅"),
+               ("sprint", "短跑冲刺"), ("peregrine falcon", "游隼"), ("dive", "俯冲"),
+               ("gazelle", "瞪羚"), ("endurance", "耐力")],
+     "hints": "Which animal is the fastest on land, and how fast can it run?\nWhy can't cheetahs keep running at top speed for long?\nWhich other fast runners or flyers surprised you the most?"},
+    {"vid": "ul0O3qYXSRQ", "title": "All About Reindeer or Caribou",
+     "category": "动物", "duration_sec": 332,
+     "vocab": [("reindeer", "驯鹿"), ("caribou", "北美驯鹿"), ("antler", "鹿角"),
+               ("herd", "兽群"), ("migrate", "迁徙"), ("tundra", "苔原，冻土带"),
+               ("hoof", "蹄"), ("lichen", "地衣")],
+     "hints": "What is the difference between reindeer and caribou?\nHow are their hooves and fur adapted to snowy weather?\nWhy do herds travel thousands of kilometres every year?"},
+    {"vid": "jZlral-M38w", "title": "All About Sea Lions",
+     "category": "动物", "duration_sec": 492,
+     "vocab": [("sea lion", "海狮"), ("flipper", "鳍状肢"), ("ear flap", "外耳廓"),
+               ("bark", "吠叫"), ("colony", "群居地"), ("agile", "敏捷的"),
+               ("blubber", "鲸脂，厚脂肪层"), ("coastline", "海岸线")],
+     "hints": "How can you tell a sea lion apart from a true seal?\nHow do sea lions move on land and in the water?\nWhat do sea lions eat, and how do they live together?"},
+    {"vid": "sm7O4R1uN9s", "title": "All About the Mayflower",
+     "category": "历史", "duration_sec": 353,
+     "vocab": [("voyage", "航行"), ("Pilgrim", "朝圣者（五月花号清教徒）"), ("colony", "殖民地"),
+               ("storm", "风暴"), ("cramped", "拥挤的"), ("compact", "契约，协议"),
+               ("settle", "定居"), ("harvest", "丰收")],
+     "hints": "Why did the Pilgrims sail across the Atlantic on the Mayflower?\nWhat was life like on the ship during the long voyage?\nWhat happened during their first winter, and what was the Mayflower Compact?"},
+    {"vid": "TCCP4MCy0Ck", "title": "The Louisiana Purchase",
+     "category": "历史", "duration_sec": 368,
+     "vocab": [("purchase", "购买"), ("territory", "领土"), ("double", "使加倍"),
+               ("negotiate", "谈判"), ("port", "港口"), ("expedition", "探险队"),
+               ("frontier", "边疆"), ("treaty", "条约")],
+     "hints": "Why did the United States want to buy the port of New Orleans from France?\nHow much land did the Louisiana Purchase add to the country?\nWho led the famous expedition to explore the new territory?"},
 ]
 
 
@@ -230,10 +291,10 @@ class VideoStore:
 
     @staticmethod
     def _seed(conn: sqlite3.Connection) -> None:
-        """表首次创建时写入初始 10 个视频（教师清空后不会回种）。"""
+        """表首次创建时写入初始 20 个视频（教师清空后不会回种）。"""
         for i, v in enumerate(SEED_VIDEOS):
             conn.execute(
-                "INSERT INTO video_item (vid, title, category, duration_sec,"
+                "INSERT OR IGNORE INTO video_item (vid, title, category, duration_sec,"
                 " vocab, hints, enabled, ord, created_at)"
                 " VALUES (?,?,?,?,?,?,1,?,?)",
                 (v["vid"], v["title"], v["category"], v["duration_sec"],
@@ -241,6 +302,23 @@ class VideoStore:
                             ensure_ascii=False),
                  v["hints"], i, _now()),
             )
+
+    def seed_missing(self) -> int:
+        """向已有 video_item 表幂等补充 SEED_VIDEOS 中尚未入库的新视频（不覆盖已有行）。"""
+        added = 0
+        with self._connect() as conn:
+            for i, v in enumerate(SEED_VIDEOS):
+                cur = conn.execute(
+                    "INSERT OR IGNORE INTO video_item (vid, title, category, duration_sec,"
+                    " vocab, hints, enabled, ord, created_at)"
+                    " VALUES (?,?,?,?,?,?,1,?,?)",
+                    (v["vid"], v["title"], v["category"], v["duration_sec"],
+                     json.dumps([{"word": w, "gloss": g} for w, g in v["vocab"]],
+                                ensure_ascii=False),
+                     v["hints"], i, _now()),
+                )
+                added += cur.rowcount
+        return added
 
     # ---- 视频清单 ----
 

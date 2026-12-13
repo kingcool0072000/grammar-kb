@@ -147,9 +147,9 @@ def test_nonfiction_plan_gating_and_teacher_crud(league_env):
     hs = _login(c, "malin", "123456")
     ht = _login(c, "teacher", "123456")
 
-    # 教师看到全部 12 篇种子文章
+    # 教师看到全部 42 篇种子文章
     tlst = c.get("/nonfiction/articles", headers=ht).json()["data"]
-    assert tlst["total"] == 12
+    assert tlst["total"] == 42
     aid = tlst["items"][0]["id"]
 
     # 未排课时：学生列表为空，直链 403

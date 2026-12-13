@@ -1,0 +1,365 @@
+{
+  "entries": [],
+  "questions": [
+    {
+      "topic": "一般现在时",
+      "stem": "The science museum ____ at 9:00 a.m. every day except Monday.",
+      "options": [
+        "opens",
+        "opened",
+        "is opening",
+        "has opened"
+      ],
+      "answer": "A",
+      "explain": "① 结构：主谓状简单句，主语 The science museum，缺谓语动词。\n② 锚点：every day except Monday（除周一外每天）是典型的规律性时刻表标志 → 一般现在时。\n③ 约束：主语 The science museum 为第三人称单数，动词 open 需加 s。\n④ 答案：A. opens（B 一般过去时与 every day 冲突；C 现在进行时表此刻动作；D 现在完成时不能与日常规律时间状语连用）。"
+    },
+    {
+      "topic": "一般现在时",
+      "stem": "Our geography teacher told us that the Earth ____ around the Sun.",
+      "options": [
+        "moved",
+        "moves",
+        "was moving",
+        "has moved"
+      ],
+      "answer": "B",
+      "explain": "① 结构：told 后接 that 引导的宾语从句，主句为一般过去时。\n② 锚点：the Earth... around the Sun（地球绕太阳转）属于客观真理 → 宾语从句不受主句过去时限制，恒用一般现在时。\n③ 约束：从句主语 the Earth 为第三人称单数，动词用三单 moves。\n④ 答案：B. moves（A/C 受主句过去时误导而错用过去时态；D 现在完成时不能用于表达恒定科学真理）。"
+    },
+    {
+      "topic": "一般现在时",
+      "stem": "According to the timetable, the high-speed train to Shanghai ____ at 7:15 tomorrow morning.",
+      "options": [
+        "left",
+        "has left",
+        "leaves",
+        "was leaving"
+      ],
+      "answer": "C",
+      "explain": "① 结构：介词短语 According to the timetable 作状语，主句主语为 the high-speed train。\n② 锚点：According to the timetable（按时刻表）+ 列车发车时间 → 时刻表/日程安排表将来用一般现在时。\n③ 约束：主语 the high-speed train 为单数，动词 leave 用三单 leaves。\n④ 答案：C. leaves（A/D 均为过去时态，与 tomorrow morning 矛盾；B 现在完成时不能与具体将来时间连用）。"
+    },
+    {
+      "topic": "现在进行时",
+      "stem": "Be quiet, please! The baby ____ in the next room.",
+      "options": [
+        "sleeps",
+        "slept",
+        "has slept",
+        "is sleeping"
+      ],
+      "answer": "D",
+      "explain": "① 结构：前句祈使句提醒情境，后句主语 The baby，缺谓语动词。\n② 锚点：Be quiet, please!（请安静）提示动作此刻正在发生 → 现在进行时（am/is/are doing）。\n③ 约束：主语 The baby 为单数，助动词用 is，sleep 变为 sleeping。\n④ 答案：D. is sleeping（A 一般现在时表习惯而非此刻；B 一般过去时时间不符；C 现在完成时强调结果而非正在进行）。"
+    },
+    {
+      "topic": "现在进行时",
+      "stem": "— Can I borrow your English notebook?\n— Sorry, I ____ it right now to prepare for tomorrow's test.",
+      "options": [
+        "am using",
+        "used",
+        "use",
+        "have used"
+      ],
+      "answer": "A",
+      "explain": "① 结构：对话答句，主语 I，后接时间状语 right now 与目的状语 to prepare...。\n② 锚点：right now（此刻/现在）+ Sorry 拒绝借出，明确触发现在进行时。\n③ 约束：主语 I 搭配 am，use 去 e 加 ing 为 using。\n④ 答案：A. am using（B 过去时与 right now 冲突；C 一般现在时表经常性动作；D 现在完成时无法说明此刻正占用）。"
+    },
+    {
+      "topic": "现在进行时",
+      "stem": "More and more young people ____ interest in traditional Chinese handicrafts these days.",
+      "options": [
+        "showed",
+        "are showing",
+        "had shown",
+        "will have shown"
+      ],
+      "answer": "B",
+      "explain": "① 结构：主谓宾简单句，主语 More and more young people，宾语 interest。\n② 锚点：these days（近来/这些天）+ More and more（越来越多）表现阶段正在发展的趋势 → 现在进行时。\n③ 约束：主语 young people 为复数，助动词用 are，构成 are showing。\n④ 答案：B. are showing（A 过去时与 these days 冲突；C 过去完成时缺过去参照点；D 将来完成时无将来截止点）。"
+    },
+    {
+      "topic": "一般过去时",
+      "stem": "My cousin ____ to Chengdu two years ago and has worked there ever since.",
+      "options": [
+        "moves",
+        "has moved",
+        "moved",
+        "was moving"
+      ],
+      "answer": "C",
+      "explain": "① 结构：and 连接两个并列谓语，前谓语带时间状语 two years ago，后谓语为现在完成时。\n② 锚点：two years ago（两年前）是明确且已结束的过去时间点 → 一般过去时。\n③ 约束：move 的过去式为 moved，与具体过去时间点精确匹配。\n④ 答案：C. moved（A 一般现在时时间不符；B 现在完成时不可与具体过去时间 ago 连用；D 过去进行时缺过去某一时刻背景）。"
+    },
+    {
+      "topic": "一般过去时",
+      "stem": "— Did you enjoy the school concert last Friday?\n— Yes! The student orchestra ____ brilliantly.",
+      "options": [
+        "performs",
+        "has performed",
+        "is performing",
+        "performed"
+      ],
+      "answer": "D",
+      "explain": "① 结构：对话问答，问句用 Did... last Friday 锁定过去事件，答句主语 The student orchestra。\n② 锚点：上文 last Friday（上周五）+ Did 明确答句描述同一过去事件 → 一般过去时。\n③ 约束：perform 为规则动词，过去式直接加 ed 为 performed。\n④ 答案：D. performed（A/C 均为现在时态，脱离上周五语境；B 现在完成时不能用于已结束的特定过去事件）。"
+    },
+    {
+      "topic": "一般过去时",
+      "stem": "When she was a child, she often ____ hours drawing pictures by the window.",
+      "options": [
+        "spent",
+        "spends",
+        "has spent",
+        "is spending"
+      ],
+      "answer": "A",
+      "explain": "① 结构：When 引导过去时间状语从句，主句含频度副词 often，缺谓语动词。\n② 锚点：When she was a child（当她还是孩子时）锁定过去阶段的习惯 → 一般过去时（不可被 often 误导用现在时）。\n③ 约束：spend 为不规则动词，过去式为 spent。\n④ 答案：A. spent（B 一般现在时忽略了 was a child 的过去背景；C/D 均为现在时态，时态不呼应）。"
+    },
+    {
+      "topic": "过去进行时",
+      "stem": "At 8 o'clock last night, I ____ a documentary about space exploration with my dad.",
+      "options": [
+        "watched",
+        "was watching",
+        "have watched",
+        "watch"
+      ],
+      "answer": "B",
+      "explain": "① 结构：句首时间状语 At 8 o'clock last night，主语 I，宾语 a documentary。\n② 锚点：At 8 o'clock last night（昨晚八点整）是过去精确时刻 → 过去进行时（was/were doing）。\n③ 约束：主语 I 为单数，过去进行时用 was watching。\n④ 答案：B. was watching（A 一般过去时表笼统过去动作，不强调八点整正在进行；C/D 均为现在时态，与 last night 冲突）。"
+    },
+    {
+      "topic": "过去进行时",
+      "stem": "The electricity suddenly went out while my sister ____ her homework on the computer.",
+      "options": [
+        "did",
+        "does",
+        "was doing",
+        "has done"
+      ],
+      "answer": "C",
+      "explain": "① 结构：while 引导时间状语从句，主句 went out 为一般过去时瞬间动作。\n② 锚点：while（当……正在进行时）+ 过去主句 went out → 长背景动作用过去进行时。\n③ 约束：从句主语 my sister 为单数，搭配 was doing。\n④ 答案：C. was doing（A 一般过去时无法体现停电瞬间动作正在持续；B/D 为现在时态，与主句 went out 不一致）。"
+    },
+    {
+      "topic": "过去进行时",
+      "stem": "I called you three times yesterday afternoon, but you didn't answer. What ____ you ____ then?",
+      "options": [
+        "did; do",
+        "have; done",
+        "are; doing",
+        "were; doing"
+      ],
+      "answer": "D",
+      "explain": "① 结构：特殊疑问句，询问昨天下午打电话那个时刻对方正在做什么。\n② 锚点：called yesterday afternoon + then（那时）指向过去特定时刻正在进行的动作 → 过去进行时。\n③ 约束：主语 you 搭配 were，疑问句将 were 提前，构成 What were you doing。\n④ 答案：D. were; doing（A 一般过去时侧重事后事实而非当时正在进行的动作；B/C 均为现在时态，与 yesterday 冲突）。"
+    },
+    {
+      "topic": "现在完成时",
+      "stem": "We ____ in this neighborhood since my parents moved here in 2018.",
+      "options": [
+        "have lived",
+        "lived",
+        "are living",
+        "will live"
+      ],
+      "answer": "A",
+      "explain": "① 结构：since 引导时间状语从句（从句一般过去时 moved），主句主语 We 缺谓语。\n② 锚点：since + 过去时间点（in 2018）是现在完成时核心公式 → have/has done。\n③ 约束：主语 We 为复数，用 have + 过去分词 lived。\n④ 答案：A. have lived（B 一般过去时不能表达从2018延续至今；C 现在进行时不与 since 连用；D 一般将来时时间方向错误）。"
+    },
+    {
+      "topic": "现在完成时",
+      "stem": "— Would you like to see the new sci-fi movie tonight?\n— Thanks, but I ____ it twice already.",
+      "options": [
+        "saw",
+        "have seen",
+        "see",
+        "was seeing"
+      ],
+      "answer": "B",
+      "explain": "① 结构：对话答句，but 表婉拒邀请，句尾有 twice already。\n② 锚点：already（已经）+ twice（两次）强调过去经历对现在“不想再看”的影响 → 现在完成时。\n③ 约束：主语 I 搭配 have，see 的过去分词为 seen。\n④ 答案：B. have seen（A 一般过去时仅陈述过去，不如完成时契合 already 与当下拒绝；C 一般现在时不合语境；D 过去进行时无过去时刻锚点）。"
+    },
+    {
+      "topic": "现在完成时",
+      "stem": "— Where is Mr. Wang? I need to hand in my lab report.\n— He ____ to Beijing for a conference and will be back on Friday.",
+      "options": [
+        "has been",
+        "went",
+        "has gone",
+        "goes"
+      ],
+      "answer": "C",
+      "explain": "① 结构：对话答句，and 连接两个谓语，后半句 will be back on Friday 说明人尚未回来。\n② 锚点：人不在现场且周五才回 → 辨析 has gone to（去了未回）与 has been to（去过已回）。\n③ 约束：主语 He 为第三人称单数，用 has gone。\n④ 答案：C. has gone（A has been 表示去过已回来，与周五才回矛盾；B 一般过去时不强调现在仍不在的结果；D 一般现在时语义不符）。"
+    },
+    {
+      "topic": "现在完成时",
+      "stem": "So far, the volunteers ____ more than 500 trees along the riverbank.",
+      "options": [
+        "planted",
+        "plant",
+        "will plant",
+        "have planted"
+      ],
+      "answer": "D",
+      "explain": "① 结构：句首时间状语 So far，主语 the volunteers，宾语 more than 500 trees。\n② 锚点：So far（到目前为止）统计从过去持续到现在的累计成果 → 现在完成时。\n③ 约束：主语 the volunteers 为复数，助动词用 have，构成 have planted。\n④ 答案：D. have planted（A 一般过去时与 So far 冲突；B 一般现在时表习惯；C 一般将来时与“迄今为止”矛盾）。"
+    },
+    {
+      "topic": "过去完成时",
+      "stem": "By the time we arrived at the station, the last train ____.",
+      "options": [
+        "had left",
+        "has left",
+        "left",
+        "was leaving"
+      ],
+      "answer": "A",
+      "explain": "① 结构：By the time 引导过去时间状语从句（arrived），主句主语 the last train 缺谓语。\n② 锚点：By the time + 一般过去时（到我们到达时）→ 主句动作发生在“过去的过去”，用过去完成时 had done。\n③ 约束：leave 的过去分词为 left，构成 had left。\n④ 答案：A. had left（B 现在完成时锚点在现在，不配 arrived；C 一般过去时无法体现“到达前已离开”；D 过去进行时语义不符）。"
+    },
+    {
+      "topic": "过去完成时",
+      "stem": "She realized she ____ her umbrella on the bus as soon as she stepped into the rain.",
+      "options": [
+        "leaves",
+        "had left",
+        "has left",
+        "would leave"
+      ],
+      "answer": "B",
+      "explain": "① 结构：realized 后接省略 that 的宾语从句，主句 realized 与状语从句 stepped 均为过去时。\n② 锚点：“把伞落在公交车上”明显早于“意识到 realized” → 过去的过去用过去完成时。\n③ 约束：过去完成时统一用 had + 过去分词，leave 的过去分词为 left。\n④ 答案：B. had left（A/C 均为现在时态，违背宾语从句过去呼应；D 过去将来时表“将要落下”，逻辑倒置）。"
+    },
+    {
+      "topic": "过去完成时",
+      "stem": "Before he moved to London last year, David ____ French for six years.",
+      "options": [
+        "learns",
+        "has learned",
+        "had learned",
+        "will learn"
+      ],
+      "answer": "C",
+      "explain": "① 结构：Before 引导时间状语从句（moved... last year），主句含时间段 for six years。\n② 锚点：Before + 过去动作 moved + for six years 表示在去年搬家之前已持续六年 → 过去完成时。\n③ 约束：过去完成时结构为 had + 过去分词 learned。\n④ 答案：C. had learned（A/D 时态与去年搬家冲突；B 现在完成时以“现在”为截止点，而此处截止点是 last year）。"
+    },
+    {
+      "topic": "一般将来时",
+      "stem": "Look at those dark clouds! It ____ very soon, so take an umbrella with you.",
+      "options": [
+        "rains",
+        "rained",
+        "has rained",
+        "is going to rain"
+      ],
+      "answer": "D",
+      "explain": "① 结构：前句感叹提示当前征兆，后句 so 连接结果祈使句，空格缺表将来的谓语。\n② 锚点：Look at those dark clouds!（看那些乌云）+ very soon → 基于眼前明显迹象预测即将发生，用 be going to do。\n③ 约束：主语 It 为单数，搭配 is going to rain。\n④ 答案：D. is going to rain（A 一般现在时不能表单次即将下雨；B 过去时与 very soon 矛盾；C 现在完成时表已经下完）。"
+    },
+    {
+      "topic": "一般将来时",
+      "stem": "There ____ a robot design exhibition in our school hall next Tuesday afternoon.",
+      "options": [
+        "will be",
+        "will have",
+        "is",
+        "was"
+      ],
+      "answer": "A",
+      "explain": "① 结构：There be 存在句型，主语 a robot design exhibition，句尾有将来时间状语。\n② 锚点：next Tuesday afternoon（下周二下午）触发一般将来时；There be 的将来时是 There will be / There is going to be。\n③ 约束：绝不能混用成 There will have，必须用 will be。\n④ 答案：A. will be（B There will have 属典型中式英语语法错误；C/D 非将来时，与 next Tuesday 冲突）。"
+    },
+    {
+      "topic": "一般将来时",
+      "stem": "— I forgot to bring my calculator for the math test!\n— Don't panic. I ____ you mine.",
+      "options": [
+        "lent",
+        "will lend",
+        "have lent",
+        "am lending"
+      ],
+      "answer": "B",
+      "explain": "① 结构：对话回应，说话人听到对方忘带计算器后当场做出决定。\n② 锚点：Don't panic（别慌）体现说话瞬间的临时决定与主动帮忙 → 用 will + 动词原形。\n③ 约束：will 后接动词原形 lend。\n④ 答案：B. will lend（A 过去时与尚未借出矛盾；C 现在完成时表已借完；D 现在进行时不表临时承诺）。"
+    },
+    {
+      "topic": "主将从现",
+      "stem": "We will go hiking in the mountains if it ____ tomorrow.",
+      "options": [
+        "won't rain",
+        "didn't rain",
+        "doesn't rain",
+        "hasn't rained"
+      ],
+      "answer": "C",
+      "explain": "① 结构：if 引导条件状语从句，主句 We will go hiking 为一般将来时。\n② 锚点：if 条件从句遵循「主将从现」铁律 → 从句用一般现在时代替一般将来时。\n③ 约束：从句主语 it 为第三人称单数，一般现在时否定用 doesn't + 动词原形 rain。\n④ 答案：C. doesn't rain（A 误在 if 条件从句中用 will；B 一般过去时与 tomorrow 冲突；D 现在完成时语义不符）。"
+    },
+    {
+      "topic": "主将从现",
+      "stem": "Please text me as soon as you ____ at the airport safely.",
+      "options": [
+        "will arrive",
+        "arrived",
+        "are arriving",
+        "arrive"
+      ],
+      "answer": "D",
+      "explain": "① 结构：主句为祈使句（Please text me，隐含将来），as soon as 引导时间状语从句。\n② 锚点：as soon as（一……就……）+ 主句祈使句 → 触发「主祈从现」，从句用一般现在时。\n③ 约束：从句主语为 you，一般现在时用动词原形 arrive。\n④ 答案：D. arrive（A 时间从句中不能用 will 表将来；B 过去时与尚未到达矛盾；C 现在进行时不如一般现在时符合主祈从现规则）。"
+    },
+    {
+      "topic": "主将从现",
+      "stem": "I won't leave the classroom until I ____ tidying up all the desks.",
+      "options": [
+        "finish",
+        "will finish",
+        "finished",
+        "am finishing"
+      ],
+      "answer": "A",
+      "explain": "① 结构：not...until 引导时间状语从句，主句 won't leave 为一般将来时。\n② 锚点：until 引导的时间状语从句遵循「主将从现」→ 从句用一般现在时表将来。\n③ 约束：从句主语为 I，动词用原形 finish。\n④ 答案：A. finish（B until 从句不可用 will；C 一般过去时与主句 won't leave 冲突；D 现在进行时无此刻正在整理语境）。"
+    },
+    {
+      "topic": "被动语态+时态",
+      "stem": "This ancient stone bridge ____ over 500 years ago and is still in use today.",
+      "options": [
+        "built",
+        "was built",
+        "is built",
+        "has been built"
+      ],
+      "answer": "B",
+      "explain": "① 结构：主语 This ancient stone bridge（桥）是动作 build 的承受者，需用被动语态。\n② 锚点：over 500 years ago（500多年前）锁定一般过去时 → 一般过去时被动 was/were + done。\n③ 约束：主语 bridge 为单数，用 was + build 的过去分词 built。\n④ 答案：B. was built（A 主动语态，桥不能自己建造；C 一般现在时被动与 500 years ago 冲突；D 现在完成时被动不能与 ago 连用）。"
+    },
+    {
+      "topic": "被动语态+时态",
+      "stem": "A new subway line ____ in our city next year to reduce traffic jams.",
+      "options": [
+        "is completed",
+        "was completed",
+        "will be completed",
+        "has completed"
+      ],
+      "answer": "C",
+      "explain": "① 结构：主语 A new subway line（新地铁线）是 complete 的承受者，需用被动语态。\n② 锚点：next year（明年）锁定一般将来时 → 一般将来时被动 will be + done。\n③ 约束：complete 为规则动词，构成 will be completed。\n④ 答案：C. will be completed（A/B 时态与 next year 矛盾；D 主动语态且为现在完成时，双重错误）。"
+    },
+    {
+      "topic": "被动语态+时态",
+      "stem": "Millions of plastic bottles ____ into useful fabrics in this recycling factory every year.",
+      "options": [
+        "turn",
+        "were turned",
+        "will turn",
+        "are turned"
+      ],
+      "answer": "D",
+      "explain": "① 结构：主语 Millions of plastic bottles（塑料瓶）与 turn into 为被动关系。\n② 锚点：every year（每年）表常态工艺流程 → 一般现在时被动 am/is/are + done。\n③ 约束：主语 bottles 为复数，助动词用 are，构成 are turned。\n④ 答案：D. are turned（A/C 为主动语态，塑料瓶无法自行转化；B 一般过去时与 every year 冲突）。"
+    },
+    {
+      "topic": "现在完成进行时",
+      "stem": "You look exhausted! ____ you ____ in the garden all morning?",
+      "options": [
+        "Have; been working",
+        "Did; work",
+        "Are; working",
+        "Had; worked"
+      ],
+      "answer": "A",
+      "explain": "① 结构：前句描述当前结果（You look exhausted），后句为一般疑问句，带时间段 all morning。\n② 锚点：all morning（整整一上午）+ 当下精疲力竭的状态 → 强调从过去持续至今且可能仍在进行的动作，用现在完成进行时。\n③ 约束：主语 you 搭配 Have，疑问句构成 Have you been working。\n④ 答案：A. Have; been working（B 一般过去时无法与当下疲惫的延续过程紧密衔接；C 现在进行时不能配 all morning；D 过去完成时缺过去锚点）。"
+    },
+    {
+      "topic": "现在完成进行时",
+      "stem": "It ____ heavily since early this morning, and the streets are already flooded.",
+      "options": [
+        "rained",
+        "has been raining",
+        "rains",
+        "will rain"
+      ],
+      "answer": "B",
+      "explain": "① 结构：and 连接并列句，前分句带 since early this morning，后分句 the streets are already flooded 为现在状态。\n② 锚点：since early this morning（从今早起一直）+ 持续未停的下雨过程 → 现在完成进行时（have/has been doing）。\n③ 约束：主语 It 为单数，助动词用 has，构成 has been raining。\n④ 答案：B. has been raining（A 一般过去时不可与 since 连用；C 一般现在时表规律；D 一般将来时与已经积水矛盾）。"
+    }
+  ]
+}

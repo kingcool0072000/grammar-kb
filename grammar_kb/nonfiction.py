@@ -111,9 +111,6 @@ class NonFictionStore:
 
     @staticmethod
     def _seed_if_empty(conn: sqlite3.Connection) -> None:
-        n = conn.execute("SELECT COUNT(*) FROM nonfiction_articles").fetchone()[0]
-        if n > 0:
-            return
         p = _seed_path()
         if not p.exists():
             return
