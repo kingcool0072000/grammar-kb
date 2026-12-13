@@ -40,6 +40,7 @@ export function estimateItemMinutes(item) {
     case 'wrong_words': return 8
     case 'micro_listen': return 6
     case 'uoe_drill': return 8
+    case 'fce_think': return 12
     case 'boost': return item.boost?.kind === 'retell' ? 6 : 4
     case 'nce2': return item.text && item.text.startsWith('精听') ? 6 : 8
     case 'nonfiction': return 12
@@ -84,6 +85,10 @@ export function itemHref(item) {
     const sid = extractSpecialId(item, 'set_id', 'uoe:')
     return sid ? `#/uoeDrill?id=${encodeURIComponent(sid)}` : '#/uoeDrill'
   }
+  if (ty === 'fce_think') {
+    const tid = extractSpecialId(item, 'item_id', 'think:')
+    return tid ? `#/fceThink?id=${encodeURIComponent(tid)}` : '#/fceThink'
+  }
   if (ty === 'fce') return '#/fcePapers'
   if (ty === 'reading') return '#/library'
   if (ty === 'video') {
@@ -98,7 +103,7 @@ export function itemHref(item) {
 }
 
 const STRUCTURED_POOL_TYPES = new Set([
-  'micro_listen', 'nce2', 'uoe_drill', 'nonfiction', 'video', 'fce', 'hw_paper', 'lecture', 'paper',
+  'micro_listen', 'nce2', 'uoe_drill', 'fce_think', 'nonfiction', 'video', 'fce', 'hw_paper', 'lecture', 'paper',
 ])
 
 /**
@@ -328,6 +333,7 @@ export function estimateWeeklyPlanMinutes(tasks, vocabCount = 0) {
   structuredMin += (t.nonfiction_ids || []).length * 12
   structuredMin += (t.micro_listen_ids || []).length * 6
   structuredMin += (t.uoe_drill_ids || []).length * 8
+  structuredMin += (t.think_ids || []).length * 12
   structuredMin += (t.fce || []).length * 20
   structuredMin += (t.vocab_papers || []).length * 15
   for (const b of t.boost_items || []) {

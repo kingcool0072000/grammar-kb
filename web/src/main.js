@@ -165,7 +165,7 @@ async function bootstrap() {
         nonfiction: (tasks.nonfiction_ids || []).length > 0,
         microListen: (tasks.micro_listen_ids || []).length > 0,
         uoeDrill: (tasks.uoe_drill_ids || []).length > 0,
-        fceThink: thinkEnabled,
+        fceThink: thinkEnabled || (tasks.think_ids || []).length > 0,
         library: Object.keys(tasks.reading || {}).length > 0,
         videoStudy: (tasks.video_units || []).length > 0 || (tasks.videos || []).length > 0,
         nce2: (tasks.nce2_units || []).length > 0,

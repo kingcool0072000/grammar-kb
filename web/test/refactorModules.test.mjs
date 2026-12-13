@@ -7,6 +7,8 @@ import {
   renderSkillMixHtml,
   renderPreviewDaysHtml,
 } from '../src/views/planEditor/templates.js'
+import { PLAN_ADD_TYPES, appendPlanItem, removePlanItem } from '../src/views/planAdd.js'
+import { itemHref, estimateWeeklyPlanMinutes } from '../src/views/taskBudget.js'
 
 test('顽固词拼写门禁：conquer 模式下 wrong_count>=2 / stage>=2 / 重试必考键盘真拼写', () => {
   const stubborn = { word: 'achieve', gloss: '达到；实现', wrong_count: 2, stage: 0 }
@@ -67,4 +69,16 @@ test('排课编辑器模板模块：hasPlanItems / 听说读写比例与预算 /
   assert.match(pvHtml, /周一/)
   assert.match(pvHtml, /微练习 3 题/)
   assert.match(pvHtml, /这天没有摊到任务/)
+})
+
+test('FCE 口写 · 思维表达可加入/移除周计划、计入预算并生成深链', () => {
+  assert.ok(PLAN_ADD_TYPES.some((t) => t.id === 'fce_think'))
+  let tasks = appendPlanItem({}, { type: 'fce_think', item_id: 'think-l1-01' })
+  assert.deepEqual(tasks.think_ids, ['think-l1-01'])
+  assert.equal(hasPlanItems(tasks), true)
+  assert.equal(itemHref({ type: 'fce_think', key: 'think:think-l1-01', item_id: 'think-l1-01' }), '#/fceThink?id=think-l1-01')
+  assert.equal(estimateWeeklyPlanMinutes(tasks, 0).structuredMin, 12)
+  tasks = removePlanItem(tasks, { type: 'fce_think', item_id: 'think-l1-01' })
+  assert.equal(tasks.think_ids, undefined)
+  assert.equal(hasPlanItems(tasks), false)
 })

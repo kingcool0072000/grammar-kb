@@ -333,10 +333,47 @@ class FceThinkStore:
             )
         return {"user": u, "enabled": bool(enabled), "max_level": lv, "updated_at": now}
 
-    def _check_student_access(self, user: str, role: str, item_level: Optional[int] = None) -> dict:
+    def _assigned_item_ids(self, conn: sqlite3.Connection, user: str) -> set[str]:
+        """该学生在周计划（plan_weeks.tasks_json.think_ids）中被布置的思维表达题目集合。"""
+        out: set[str] = set()
+        try:
+            has = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='plan_weeks'"
+            ).fetchone()
+            if not has:
+                return out
+            rows = conn.execute(
+                "SELECT tasks_json FROM plan_weeks WHERE user = ?", (user,)
+            ).fetchall()
+            for r in rows:
+                try:
+                    t = json.loads(r["tasks_json"] or "{}")
+                except Exception:
+                    continue
+                for tid in t.get("think_ids") or []:
+                    s = str(tid or "").strip()
+                    if s:
+                        out.add(s)
+        except sqlite3.Error:
+            pass
+        return out
+
+    def _check_student_access(
+        self,
+        user: str,
+        role: str,
+        item_level: Optional[int] = None,
+        item_id: Optional[str] = None,
+    ) -> dict:
         if role == "teacher":
             return {"user": user, "enabled": True, "max_level": 5}
         acc = self.get_access(user)
+        with self._conn() as conn:
+            assigned = self._assigned_item_ids(conn, user)
+        if item_id is not None and item_id in assigned:
+            return acc
+        if item_id is None and assigned:
+            return acc
         if not acc["enabled"]:
             raise PermissionError("「FCE 口写 · 思维表达」暂未对你开放，请由老师/家长在备课中心开启")
         if item_level is not None and item_level > acc["max_level"]:
@@ -348,13 +385,26 @@ class FceThinkStore:
     def list_items(self, user: str, role: str = "student", level: Optional[int] = None) -> dict:
         acc = self._check_student_access(user, role)
         with self._conn() as conn:
+            assigned = self._assigned_item_ids(conn, user) if role != "teacher" else set()
             sql = "SELECT * FROM think_items"
             params: list = []
             clauses = []
             if role != "teacher":
                 clauses.append("enabled = 1")
-                clauses.append("level <= ?")
-                params.append(acc["max_level"])
+                if acc["enabled"] and assigned:
+                    marks = ",".join("?" * len(assigned))
+                    clauses.append(f"(level <= ? OR id IN ({marks}))")
+                    params.append(acc["max_level"])
+                    params.extend(sorted(assigned))
+                elif acc["enabled"]:
+                    clauses.append("level <= ?")
+                    params.append(acc["max_level"])
+                elif assigned:
+                    marks = ",".join("?" * len(assigned))
+                    clauses.append(f"id IN ({marks})")
+                    params.extend(sorted(assigned))
+                else:
+                    clauses.append("1 = 0")
             if level is not None:
                 clauses.append("level = ?")
                 params.append(_clamp_level(level))
@@ -398,7 +448,7 @@ class FceThinkStore:
             if role != "teacher":
                 if not it["enabled"]:
                     raise PermissionError("该题已停用")
-                self._check_student_access(user, role, item_level=it["level"])
+                self._check_student_access(user, role, item_level=it["level"], item_id=item_id)
             sub_r = conn.execute(
                 "SELECT id, user, item_id, idea_notes,"
                 " (CASE WHEN length(speak_audio_b64) > 0 THEN 1 ELSE 0 END) AS has_audio,"
@@ -431,7 +481,7 @@ class FceThinkStore:
                 raise ValueError("题目不存在")
             if role != "teacher" and not r["enabled"]:
                 raise PermissionError("该题已停用")
-            self._check_student_access(user, role, item_level=int(r["level"]))
+            self._check_student_access(user, role, item_level=int(r["level"]), item_id=item_id)
 
         raw = (audio_b64 or "").strip()
         if not raw:
@@ -502,7 +552,7 @@ class FceThinkStore:
                 raise ValueError("题目不存在")
             if role != "teacher" and not r["enabled"]:
                 raise PermissionError("该题已停用")
-            self._check_student_access(user, role, item_level=int(r["level"]))
+            self._check_student_access(user, role, item_level=int(r["level"]), item_id=item_id)
 
         text = (essay_text or "").strip()
         if not text:

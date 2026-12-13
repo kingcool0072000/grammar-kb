@@ -278,6 +278,31 @@ class GoalsEditorMixin:
                     ]
         except sqlite3.Error:
             uoe_drills = []
+        # FCE 口写 · 思维表达题库（排入周计划后学生课表可见并可直接打开）
+        fce_think = []
+        try:
+            with self._connect() as conn:
+                has = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='think_items'"
+                ).fetchone()
+                if has:
+                    rows = conn.execute(
+                        "SELECT id, level, topic, mode, ord, title FROM think_items"
+                        " WHERE enabled = 1 ORDER BY level, ord, id"
+                    ).fetchall()
+                    fce_think = [
+                        {
+                            "id": r["id"],
+                            "level": int(r["level"] or 1),
+                            "topic": r["topic"] or "",
+                            "mode": r["mode"] or "opinion",
+                            "ord": int(r["ord"] or 1),
+                            "title": (r["title"] or "")[:80],
+                        }
+                        for r in rows
+                    ]
+        except sqlite3.Error:
+            fce_think = []
         # ---- 目标管理选项源（六类，全部关联备课资产） ----
         goal_assets = self.goal_assets(lectures, fce_parts, books, articles,
                                        user=user)
@@ -289,6 +314,7 @@ class GoalsEditorMixin:
                 "articles": articles, "vocab_mastered": mastered,
                 "videos": videos, "nce2": nce2, "nonfiction": nonfiction,
                 "micro_listen": micro_listen, "uoe_drills": uoe_drills,
+                "fce_think": fce_think,
                 "goal_assets": goal_assets, "goals": goals, "done": done,
                 "vocab_week": self.vocab_week_stats(user, week_start)}
 

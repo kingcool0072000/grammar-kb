@@ -497,6 +497,12 @@ export async function mountFceThink(el, { role = 'student' } = {}) {
     })
   }
 
-  await loadList()
+  const hashQ = (location.hash || '').split('?')[1] || ''
+  const deepId = new URLSearchParams(hashQ).get('id') || ''
+  if (deepId) {
+    await openItem(deepId)
+  } else {
+    await loadList()
+  }
   return cleanup
 }

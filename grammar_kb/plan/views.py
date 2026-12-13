@@ -388,6 +388,22 @@ class ViewsMixin:
                 done_uoe = 0
             dim("", "语用微操", done_uoe, len(uoe_ids))
 
+        think_ids = [str(x).strip() for x in (t.get("think_ids") or []) if str(x).strip()]
+        if think_ids:
+            done_tk = 0
+            try:
+                with self._connect() as conn:
+                    marks = ",".join("?" * len(think_ids))
+                    done_tk = conn.execute(
+                        f"SELECT COUNT(DISTINCT item_id) FROM think_submissions"
+                        f" WHERE user = ? AND item_id IN ({marks})"
+                        f" AND (speak_ts != '' OR essay_ts != '')",
+                        (user, *think_ids),
+                    ).fetchone()[0]
+            except sqlite3.Error:
+                done_tk = 0
+            dim("", "口写思维", done_tk, len(think_ids))
+
         from . import boost as plan_boost
         boost_refs = [plan_boost.item_ref_of(x) for x in (t.get("boost_items") or [])
                       if isinstance(x, dict)]

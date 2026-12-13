@@ -26,6 +26,7 @@ function copyTasks(tasks) {
   if (Array.isArray(t.nonfiction_ids)) t.nonfiction_ids = [...t.nonfiction_ids].map(String)
   if (Array.isArray(t.micro_listen_ids)) t.micro_listen_ids = [...t.micro_listen_ids].map(String)
   if (Array.isArray(t.uoe_drill_ids)) t.uoe_drill_ids = [...t.uoe_drill_ids].map(String)
+  if (Array.isArray(t.think_ids)) t.think_ids = [...t.think_ids].map(String)
   if (Array.isArray(t.article_units)) {
     t.article_units = t.article_units.map((u) => keptMode(
       { ids: (u?.ids || []).map(Number) }, u, true))
@@ -368,6 +369,7 @@ export function completionLine(type, { topicCounts = true, mode = '', count = 0,
   if (type === 'reading') return '怎么算完成：这一周结束前读完选中的章节。之后再读的进度记在后面的周。'
   if (type === 'paper') return '怎么算完成：这一周里在词汇考试登记了这一卷的成绩。过了周日夜里再登记，记在下一周。'
   if (type === 'micro') return '怎么算完成：周一到周日各打一次卡（每天 3 题）。过了北京时间当天不能补，漏打就留着。'
+  if (type === 'fce_think') return '怎么算完成：本周提交该题口语录音或手写短文即算完成（排入周计划自动对学生开放）。'
   return ''
 }
 
@@ -460,6 +462,9 @@ export function appendPlanItem(tasks, item) {
     case 'uoe_drill':
       t.uoe_drill_ids = pushUnique(t.uoe_drill_ids, String(item.set_id), false)
       break
+    case 'fce_think':
+      t.think_ids = pushUnique(t.think_ids, String(item.item_id), false)
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -509,6 +514,9 @@ export function removePlanItem(tasks, item) {
     case 'uoe_drill':
       dropStr(t, 'uoe_drill_ids', String(item.set_id))
       break
+    case 'fce_think':
+      dropStr(t, 'think_ids', String(item.item_id))
+      break
     default:
       throw new Error(`未知计划项：${item.type}`)
   }
@@ -528,6 +536,7 @@ export const PLAN_ADD_TYPES = [
   { id: 'nonfiction', skill: '读', label: 'Non-Fiction', hint: '每周 3 篇 FCE 短文；排入周计划后对学生开放' },
   { id: 'micro_listen', skill: '听', label: '听力微精听', hint: '每周 3~5 段 1~2 分钟真题短音频拆坑；排入周计划后对学生开放' },
   { id: 'uoe_drill', skill: '写/词法', label: '语用微操（搭配/词形）', hint: '固定搭配与词形变形高频微训练；排入周计划后对学生开放' },
+  { id: 'fce_think', skill: '说/写', label: 'FCE 口写 · 思维表达', hint: '先理思路再说再写（一题两练）；排入周计划后自动对学生开放' },
   { id: 'focus_kp', skill: '写/词法', label: '攻坚讲次', hint: '标注本周攻坚讲次：周验收对照，微练习优先出这些讲的题' },
 ]
 

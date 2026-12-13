@@ -70,6 +70,8 @@ export async function openWeekEditor({
   const mlTitles = new Map(microListenList.map((c) => [String(c.id), String(c.title || c.id)]))
   const uoeDrillList = ed.uoe_drills || []
   const uoeTitles = new Map(uoeDrillList.map((u) => [String(u.id), String(u.title || u.id)]))
+  const fceThinkList = ed.fce_think || []
+  const thinkTitles = new Map(fceThinkList.map((x) => [String(x.id), String(x.title || x.id)]))
   const videoTitles = new Map(videos.map((v) => [String(v.vid), String(v.title || v.vid)]))
   const nce2Titles = new Map(nce2Lessons.map((l) => [String(l.id), l.title || ('#' + l.id)]))
   const fceParts = ed.fce_parts || []
@@ -237,6 +239,13 @@ export async function openWeekEditor({
         title: `语用微操 · ${title}`,
       })
     }
+    for (const id of tasks.think_ids || []) {
+      const title = thinkTitles.get(String(id)) || String(id)
+      out.push({
+        key: `think:${id}`, type: 'fce_think', item_id: String(id),
+        title: `FCE 口写 · ${title}`,
+      })
+    }
     return out
   }
 
@@ -267,6 +276,7 @@ export async function openWeekEditor({
     if (type === 'nonfiction') return (tasks.nonfiction_ids || []).map(String).includes(String(value))
     if (type === 'micro_listen') return (tasks.micro_listen_ids || []).map(String).includes(String(value))
     if (type === 'uoe_drill') return (tasks.uoe_drill_ids || []).map(String).includes(String(value))
+    if (type === 'fce_think') return (tasks.think_ids || []).map(String).includes(String(value))
     if (type === 'reading') return Object.prototype.hasOwnProperty.call(tasks.reading || {}, String(value))
     return false
   }
@@ -347,6 +357,18 @@ export async function openWeekEditor({
         learned: doneUoe.has(String(u.id)),
         goalish: !doneUoe.has(String(u.id)),
         mark: doneUoe.has(String(u.id)) ? '已学' : (u.category === 'wordform' ? '词形' : '搭配'),
+      }))
+    }
+    if (type === 'fce_think') {
+      const doneTk = new Set((done.fce_think || []).map(String))
+      return fceThinkList.map((x) => ({
+        value: String(x.id),
+        label: `Lv.${x.level} · ${x.title}`,
+        title: `${x.topic ? `${x.topic} · ` : ''}${x.title}`,
+        taken: takenOf('fce_think', x.id),
+        learned: doneTk.has(String(x.id)),
+        goalish: !doneTk.has(String(x.id)),
+        mark: doneTk.has(String(x.id)) ? '已学' : (x.topic || `Lv.${x.level}`),
       }))
     }
     return []
@@ -744,6 +766,8 @@ export async function openWeekEditor({
       tasks = appendPlanItem(tasks, { type: 'micro_listen', clip_id: value })
     } else if (addType === 'uoe_drill') {
       tasks = appendPlanItem(tasks, { type: 'uoe_drill', set_id: value })
+    } else if (addType === 'fce_think') {
+      tasks = appendPlanItem(tasks, { type: 'fce_think', item_id: value })
     }
     paint()
   }
@@ -773,6 +797,7 @@ export async function openWeekEditor({
     if (row.article_id) item.article_id = row.article_id
     if (row.clip_id) item.clip_id = row.clip_id
     if (row.set_id) item.set_id = row.set_id
+    if (row.item_id) item.item_id = row.item_id
     if (row.book_id != null) item.book_id = row.book_id
     tasks = removePlanItem(tasks, item)
     if (openKey === key) openKey = null

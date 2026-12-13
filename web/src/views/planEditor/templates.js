@@ -15,6 +15,7 @@ export function hasPlanItems(tasks) {
     || (t.nonfiction_ids || []).length
     || (t.micro_listen_ids || []).length
     || (t.uoe_drill_ids || []).length
+    || (t.think_ids || []).length
     || t.vocab_goal != null
     || Object.keys(t.reading || {}).length)
 }
@@ -87,6 +88,7 @@ export function renderSkillMixHtml(list, tasks, vocabCount) {
     if (r.type === 'micro_listen') c.listen += 1
     else if (r.type === 'nce2') { c.listen += 0.5; c.speak += 0.5 }
     else if (r.type === 'video') { c.listen += 0.5; c.speak += 0.5 }
+    else if (r.type === 'fce_think') { c.speak += 0.5; c.write += 0.5 }
     else if (r.type === 'reading' || r.type === 'nonfiction') c.read += 1
     else if (r.type === 'fce') {
       const lb = String(r.label || '').toLowerCase()

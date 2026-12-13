@@ -19,7 +19,7 @@ const TYPE_ICON = {
   lecture: '📚', fce: '🎧', paper: '📝', hw_paper: '🗒', article: '📄',
   reading: '📖', vocab: '🔤', speak: '🎤', wrong_words: '🔤',
   micro_drill: '✏️', video: '🎬', nce2: '🗣', nonfiction: '📰',
-  micro_listen: '🎧', uoe_drill: '🧩', history: '•', plan: '•',
+  micro_listen: '🎧', uoe_drill: '🧩', fce_think: '💬', history: '•', plan: '•',
 }
 
 export async function mountTimetable(el) {

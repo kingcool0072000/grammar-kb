@@ -145,7 +145,7 @@ class GoalsMixin:
                                  "books": [], "hw_papers": [],
                                  "videos": [], "nce2": [],
                                  "nonfiction": [], "micro_listen": [],
-                                 "uoe_drills": []}
+                                 "uoe_drills": [], "fce_think": []}
         # 讲次/作业卷走统一判定内核（成绩 ∪ 专题，按学生过滤）
         done["lectures"] = sorted(self.lecture_done(None, None, user, "lecture"))
         done["hw_papers"] = sorted(self.lecture_done(None, None, user, "hw"))
@@ -196,6 +196,11 @@ class GoalsMixin:
                         "SELECT DISTINCT set_id FROM uoe_drill_attempts"
                         " WHERE user = ?", (user,)):
                         done["uoe_drills"].append(str(r[0]))
+                if "think_submissions" in tabs:
+                    for r in conn.execute(
+                        "SELECT DISTINCT item_id FROM think_submissions"
+                        " WHERE user = ? AND (speak_ts != '' OR essay_ts != '')", (user,)):
+                        done["fce_think"].append(str(r[0]))
         except sqlite3.Error:
             pass
         conn2 = self._lib_connect()
