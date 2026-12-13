@@ -99,6 +99,8 @@ export const api = {
   // 学情聚合（教师端）：user 缺省=教师看板默认学生，month 缺省=北京当前月
   analyticsSummary: (user, month) =>
     req('/analytics/summary', { searchParams: { user, month } }),
+  analyticsReports: (user) =>
+    req('/analytics/reports', { searchParams: user ? { user } : {} }),
   lectures: () => req('/lectures'),
   lecture: (number, format = 'markdown') =>
     req(`/lectures/${number}`, { searchParams: { format } }),

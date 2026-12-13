@@ -1,4 +1,4 @@
-import { escapeHtml, escAttr, todayIso } from '../render.js'
+import { escapeHtml, escAttr, todayIso, renderMd } from '../render.js'
 import { api } from '../api.js'
 
 // 教师版 · 学情分析：实时渲染（替代旧静态快照 public/analytics-report.html，已删除）。
@@ -58,6 +58,19 @@ const ANA_CSS = `
 .ana-report ul.ana-daily { list-style:none; font-size:14px; margin-top:12px; }
 .ana-report ul.ana-daily li { padding:7px 0; border-bottom:1px dashed var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .ana-report ul.ana-daily li:last-child { border-bottom:0; }
+.ana-report .ana-rep-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.ana-report .ana-rep-tab { cursor:pointer; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:12.5px; color:var(--ink); font-family:inherit; }
+.ana-report .ana-rep-tab.active { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:700; }
+.ana-report .ana-md { font-size:14px; line-height:1.75; }
+.ana-report .ana-md h1 { font-size:19px; color:var(--brand-ink); margin:0 0 8px; }
+.ana-report .ana-md h2 { font-size:16px; color:var(--brand-ink); margin:18px 0 6px; padding-top:8px; border-top:1px dashed var(--line); }
+.ana-report .ana-md h3 { font-size:14.5px; color:var(--ink); margin:12px 0 4px; }
+.ana-report .ana-md p { margin:6px 0; }
+.ana-report .ana-md ul, .ana-report .ana-md ol { padding-left:20px; margin:6px 0; }
+.ana-report .ana-md li { margin:3px 0; }
+.ana-report .ana-md blockquote { background:#fdf6e4; border-left:3px solid var(--brand); padding:8px 12px; border-radius:8px; margin:8px 0; font-size:13px; color:var(--ink-soft); }
+.ana-report .ana-md table { margin:10px 0; }
+.ana-report .ana-md code { background:var(--paper); padding:1px 5px; border-radius:4px; font-size:12.5px; }
 .ana-report .gap-dates { color:#b42318; font-weight:700; }
 .ana-report .topic-list { list-style:none; margin-top:8px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:4px 22px; font-size:13.5px; }
 .ana-report .topic-list li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed var(--line); }
@@ -386,9 +399,27 @@ function dailyHtml(daily) {
     <ul class="ana-daily">${gapRows}</ul>`
 }
 
-function reportBody(d) {
+function reportsSectionHtml(reports, activeIdx = 0) {
+  if (!Array.isArray(reports) || !reports.length) return ''
+  const idx = Math.max(0, Math.min(reports.length - 1, activeIdx))
+  const cur = reports[idx]
+  const tabs = reports.length > 1
+    ? `<div class="ana-rep-tabs">${reports.map((r, i) =>
+        `<button type="button" class="ana-rep-tab${i === idx ? ' active' : ''}" data-rep-idx="${i}">${esc(r.title || r.filename)}</button>`
+      ).join('')}</div>`
+    : ''
+  return `<section class="ana-rep-sec">
+    <h2>阶段学情诊断报告</h2>
+    <p class="sub">基于生产库多维度数据的深度学情分析（按时间倒序）。</p>
+    ${tabs}
+    <div class="ana-md">${renderMd(cur.markdown || '')}</div>
+  </section>`
+}
+
+function reportBody(d, reports = [], activeRepIdx = 0) {
   const data = d && typeof d === 'object' ? d : {}
   return [
+    reportsSectionHtml(reports, activeRepIdx),
     flagsHtml(data.flags),
     `<div class="cards">${cardsHtml(data.cards)}</div>`,
     `<section>
@@ -423,6 +454,9 @@ function errorBody(e) {
 export async function mountAnalytics(el, { bare = false, user = '' } = {}) {
   let month = todayIso().slice(0, 7) // 本地时区 YYYY-MM（todayIso 是 YYYY-MM-DD）
   let seq = 0 // 月份快速切换时丢弃过期响应
+  let reports = []
+  let activeRepIdx = 0
+  let lastData = null
 
   function paint(bodyHtml, resolvedName, generatedAt = '') {
     ensureStyles()
@@ -440,6 +474,14 @@ export async function mountAnalytics(el, { bare = false, user = '' } = {}) {
         load()
       })
     }
+    el.querySelectorAll('[data-rep-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRepIdx = Number(btn.dataset.repIdx) || 0
+        if (lastData) {
+          paint(reportBody(lastData, reports, activeRepIdx), lastData.user || user || '学生', lastData.generated_at || '')
+        }
+      })
+    })
   }
 
   async function load() {
@@ -447,7 +489,13 @@ export async function mountAnalytics(el, { bare = false, user = '' } = {}) {
     paint(loadingBody(), user || '学生')
     let data
     try {
-      data = await api.analyticsSummary(user, month)
+      const [sumRes, repRes] = await Promise.all([
+        api.analyticsSummary(user, month),
+        api.analyticsReports(user || 'malin').catch(() => ({ reports: [] })),
+      ])
+      data = sumRes
+      reports = (repRes && Array.isArray(repRes.reports)) ? repRes.reports : []
+      if (activeRepIdx >= reports.length) activeRepIdx = 0
     } catch (e) {
       if (my !== seq) return
       paint(errorBody(e), user || '学生')
@@ -455,7 +503,8 @@ export async function mountAnalytics(el, { bare = false, user = '' } = {}) {
     }
     if (my !== seq) return
     const d = data && typeof data === 'object' ? data : {}
-    paint(reportBody(d), d.user || user || '学生', d.generated_at || '')
+    lastData = d
+    paint(reportBody(d, reports, activeRepIdx), d.user || user || '学生', d.generated_at || '')
   }
 
   await load()

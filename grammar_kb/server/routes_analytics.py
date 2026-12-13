@@ -72,3 +72,28 @@ def register_analytics(app, ctx):
         data = analytics.build_summary(user, m)
         _cache_put(key, data)
         return _ok(data)
+
+    @app.get("/analytics/reports")
+    def analytics_reports(request: "fastapi.Request", user: str = "malin"):
+        """读取仓库 reports/ 下该学生的阶段学情诊断 Markdown 报告（教师）。"""
+        _require_teacher(request)
+        from pathlib import Path
+        u = str(user or "").strip().lower()
+        rep_dir = Path(__file__).resolve().parent.parent.parent / "reports"
+        items = []
+        if rep_dir.is_dir():
+            for p in sorted(rep_dir.glob("*学情*.md"), key=lambda x: x.stat().st_mtime, reverse=True):
+                if u and u not in p.name.lower():
+                    continue
+                try:
+                    md = p.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                first_h1 = next((ln.lstrip("# ").strip() for ln in md.splitlines() if ln.startswith("# ")), p.stem)
+                items.append({
+                    "id": p.stem,
+                    "title": first_h1,
+                    "filename": p.name,
+                    "markdown": md,
+                })
+        return _ok({"user": user, "reports": items})
