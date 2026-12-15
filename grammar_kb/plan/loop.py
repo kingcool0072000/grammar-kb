@@ -68,9 +68,18 @@ def loop_status(user: str, day: str, *, store=None, recite=None,
         rs = recite.review_summary(user)
         due = int(rs.get("due_today") or 0)
         overdue = int(rs.get("overdue") or 0)
+        daily_cap = int(rs.get("daily_review_cap") or 0)
+        reviewed_today = int(rs.get("reviewed_today") or 0)
+        today_remaining = int(rs.get("today_review_remaining") or 0)
+        deferred = int(rs.get("deferred_count") or 0)
+        review_clear = bool(rs.get("today_review_done"))
     else:
         due, overdue = _recite_counts(recite, user, day_iso)
-    review_clear = due + overdue == 0
+        daily_cap = 0
+        reviewed_today = 0
+        today_remaining = due + overdue
+        deferred = 0
+        review_clear = due + overdue == 0
     new_words = _new_word_day(store, user, day_iso)
 
     # ---- 微练习：计划开着则七天都是打卡日 ----
@@ -134,6 +143,8 @@ def loop_status(user: str, day: str, *, store=None, recite=None,
     return {
         "recite": {
             "clear": review_clear, "due": due, "overdue": overdue,
+            "daily_cap": daily_cap, "reviewed_today": reviewed_today,
+            "today_remaining": today_remaining, "deferred": deferred,
             "new_words": new_words,
         },
         "micro": {

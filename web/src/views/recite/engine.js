@@ -48,22 +48,43 @@ export function spellHintFor(word) {
   return `${head}${rest ? ' ' + rest : ''}（共 ${lettersOnly.length || w.length} 字母）`
 }
 
-/**
- * 生成一道题。
- * - 'spell' 顽固词真拼写门禁（艾宾浩斯复习环 mode==='conquer' 下：历史错 ≥2 次、重现题必考，其余 45% 抽考键盘拼写）
- * - 'zh2en' 中译英（看中文释义，翻面自评）
- * - 'en2zh' 英译中（认词）
- * - 'cloze' 拼写挖空（缺字母补全）
- */
-export function makeQuestion(e, { mode = 'flip', isRetry = false } = {}) {
+function canSpellEntry(e) {
   const answer = e.display || e.word
   const meaning = entryMeaning(e)
-  const canSpell = /^[A-Za-z][A-Za-z' -]*$/.test(String(answer || '').trim()) && meaning !== '—'
-  if (
-    mode === 'conquer'
-    && canSpell
-    && (isRetry || Number(e.wrong_count || 0) >= 2 || Number(e.stage || 0) >= 2 || Math.random() < 0.45)
-  ) {
+  return /^[A-Za-z][A-Za-z' -]*$/.test(String(answer || '').trim()) && meaning !== '—'
+}
+
+/**
+ * 生成一道题。
+ * - 'spell' 整词拼写（conquer 复习模式下按 10% 配额抽考最顽固词）
+ * - 'cloze' 缺字母补全（50% 配额，轻负担巩固词形）
+ * - 'zh2en' / 'en2zh' 翻面自评（40% 配额，看义想词 / 看词想义）
+ */
+export function makeQuestion(e, { mode = 'flip', isRetry = false, forceType = null } = {}) {
+  const answer = e.display || e.word
+  const meaning = entryMeaning(e)
+  const canSpell = canSpellEntry(e)
+  let type = forceType
+  if (type === 'spell' && !canSpell) type = 'cloze'
+  if (!type) {
+    const roll = Math.random()
+    if (isRetry) {
+      // 重现题不强制整词拼写，避免拼错一字母陷入死循环；以补全和翻面为主
+      type = roll < 0.6 ? 'cloze' : 'zh2en'
+    } else if (mode === 'conquer' && canSpell) {
+      // 10% 整词拼写 + 50% 缺字母补全 + 40% 翻面自评（中译英/英译中各半）
+      if (roll < 0.1) type = 'spell'
+      else if (roll < 0.6) type = 'cloze'
+      else if (roll < 0.8) type = 'zh2en'
+      else type = 'en2zh'
+    } else {
+      // 新词学习模式不盲打拼写：50% 缺字母补全 + 50% 翻面自评
+      if (roll < 0.5) type = 'cloze'
+      else if (roll < 0.75) type = 'zh2en'
+      else type = 'en2zh'
+    }
+  }
+  if (type === 'spell') {
     return {
       type: 'spell',
       entry: e,
@@ -72,14 +93,54 @@ export function makeQuestion(e, { mode = 'flip', isRetry = false } = {}) {
       spellHint: spellHintFor(answer),
     }
   }
-  const roll = Math.random()
-  if (roll < 0.5) return { type: 'zh2en', entry: e, answer, meaning }
-  if (roll < 0.75) return { type: 'en2zh', entry: e, answer: '', meaning }
-  return { type: 'cloze', entry: e, answer, masked: maskWord(answer), meaning }
+  if (type === 'cloze') {
+    return { type: 'cloze', entry: e, answer, masked: maskWord(answer), meaning }
+  }
+  if (type === 'en2zh') {
+    return { type: 'en2zh', entry: e, answer: '', meaning }
+  }
+  return { type: 'zh2en', entry: e, answer, meaning }
 }
 
-function buildQuiz(pool, size, mode = 'flip') {
-  return shuffle(pool).slice(0, size).map((e) => makeQuestion(e, { mode }))
+/**
+ * 按配额组装本组题目：
+ * - conquer 复习模式：精确控制 40% 翻面自评 + 50% 补全 + 10% 整词拼写（优先抽错次多/高阶段词），
+ *   避免纯随机波动导致一组里扎堆拼写。
+ * - flip 新学模式：50% 补全 + 50% 翻面自评。
+ */
+export function buildQuiz(pool, size, mode = 'flip') {
+  const picked = shuffle(pool).slice(0, size)
+  const n = picked.length
+  if (!n) return []
+  if (mode === 'conquer') {
+    const targetSpell = Math.round(n * 0.1)
+    const spellable = picked
+      .map((e, i) => ({ e, i }))
+      .filter(({ e }) => canSpellEntry(e))
+      .sort((a, b) => (Number(b.e.wrong_count || 0) - Number(a.e.wrong_count || 0))
+        || (Number(b.e.stage || 0) - Number(a.e.stage || 0)))
+    const spellIdx = new Set(spellable.slice(0, targetSpell).map((x) => x.i))
+    const restIdx = shuffle(picked.map((_, i) => i).filter((i) => !spellIdx.has(i)))
+    const flipN = Math.min(restIdx.length, Math.round(n * 0.4))
+    const zhN = Math.ceil(flipN / 2)
+    const types = new Array(n)
+    for (const i of spellIdx) types[i] = 'spell'
+    restIdx.forEach((origIdx, k) => {
+      if (k < zhN) types[origIdx] = 'zh2en'
+      else if (k < flipN) types[origIdx] = 'en2zh'
+      else types[origIdx] = 'cloze'
+    })
+    return shuffle(picked.map((e, i) => makeQuestion(e, { mode, forceType: types[i] })))
+  }
+  const clozeN = Math.round(n * 0.5)
+  const flipN = n - clozeN
+  const zhN = Math.ceil(flipN / 2)
+  const types = [
+    ...Array(clozeN).fill('cloze'),
+    ...Array(zhN).fill('zh2en'),
+    ...Array(Math.max(0, flipN - zhN)).fill('en2zh'),
+  ]
+  return shuffle(picked.map((e, i) => makeQuestion(e, { mode, forceType: types[i] })))
 }
 
 // ---- 判定 ----------------------------------------------------------------- //

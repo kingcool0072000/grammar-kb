@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { makeQuestion, spellHintFor } from '../src/views/recite/engine.js'
+import { buildQuiz, makeQuestion, spellHintFor } from '../src/views/recite/engine.js'
 import { isSpellMatch, spellDiffHtml } from '../src/views/recite/cards.js'
 import {
   hasPlanItems,
@@ -10,25 +10,37 @@ import {
 import { PLAN_ADD_TYPES, appendPlanItem, removePlanItem } from '../src/views/planAdd.js'
 import { itemHref, estimateWeeklyPlanMinutes } from '../src/views/taskBudget.js'
 
-test('顽固词拼写门禁：conquer 模式下 wrong_count>=2 / stage>=2 / 重试必考键盘真拼写', () => {
-  const stubborn = { word: 'achieve', gloss: '达到；实现', wrong_count: 2, stage: 0 }
-  for (let i = 0; i < 10; i++) {
-    const q = makeQuestion(stubborn, { mode: 'conquer' })
-    assert.equal(q.type, 'spell')
-    assert.equal(q.answer, 'achieve')
-    assert.match(q.spellHint, /^a _ _ _ _ _ _（共 7 字母）$/)
+test('复习题型配额：conquer 模式精确按 40% 翻面 / 50% 补全 / 10% 整词，优先抽最顽固词', () => {
+  const pool = Array.from({ length: 10 }, (_, i) => ({
+    word: `word${String.fromCharCode(97 + i)}`,
+    gloss: `释义${i}`,
+    wrong_count: i === 0 ? 5 : 1,
+    stage: i === 0 ? 3 : 0,
+  }))
+  const quiz = buildQuiz(pool, 10, 'conquer')
+  assert.equal(quiz.length, 10)
+  const spells = quiz.filter((q) => q.type === 'spell')
+  const clozes = quiz.filter((q) => q.type === 'cloze')
+  const flips = quiz.filter((q) => q.type === 'zh2en' || q.type === 'en2zh')
+  assert.equal(spells.length, 1) // 10% 整词
+  assert.equal(clozes.length, 5) // 50% 补全
+  assert.equal(flips.length, 4) // 40% 翻面
+  // 10% 整词配额优先给最顽固词
+  assert.equal(spells[0].answer, 'worda')
+  assert.match(spells[0].spellHint, /^w _ _ _ _（共 5 字母）$/)
+
+  // 错词重现不强制整词拼写，避免拼错一字母死循环
+  const retryWord = { word: 'curious', gloss: '好奇的', wrong_count: 3, stage: 2 }
+  for (let i = 0; i < 20; i++) {
+    const rq = makeQuestion(retryWord, { mode: 'conquer', isRetry: true })
+    assert.notEqual(rq.type, 'spell')
+    assert.ok(rq.type === 'cloze' || rq.type === 'zh2en')
   }
 
-  const highStage = { word: 'environment', gloss: '环境', wrong_count: 1, stage: 2 }
-  assert.equal(makeQuestion(highStage, { mode: 'conquer' }).type, 'spell')
-
-  const retryWord = { word: 'curious', gloss: '好奇的', wrong_count: 1, stage: 0 }
-  assert.equal(makeQuestion(retryWord, { mode: 'conquer', isRetry: true }).type, 'spell')
-
-  // 普通新学翻面模式不触发 spell 门禁
-  for (let i = 0; i < 10; i++) {
-    assert.notEqual(makeQuestion(stubborn, { mode: 'flip' }).type, 'spell')
-  }
+  // 普通新学翻面模式不触发 spell 门禁（50% 补全 + 50% 翻面）
+  const flipQuiz = buildQuiz(pool, 10, 'flip')
+  assert.equal(flipQuiz.filter((q) => q.type === 'spell').length, 0)
+  assert.equal(flipQuiz.filter((q) => q.type === 'cloze').length, 5)
 })
 
 test('顽固词拼写门禁：大小写不敏感、兼容英美双拼并输出逐字母 diff', () => {

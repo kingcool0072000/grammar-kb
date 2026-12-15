@@ -235,11 +235,25 @@ function loopCardHtml(loop, poolStep = null) {
   const boost = loop.boost || null  // null=今天不是提升日，整格不渲染
 
   const cells = []
+  const dailyCap = Number(recite.daily_cap) || 0
+  const reviewedToday = Number(recite.reviewed_today) || 0
+  const todayRem = recite.today_remaining != null
+    ? Number(recite.today_remaining)
+    : ((Number(recite.due) || 0) + (Number(recite.overdue) || 0))
+  const deferred = Number(recite.deferred) || 0
   cells.push(recite.clear
-    ? { name: '🔁 今日复习', done: true, state: '到期和逾期已清' }
+    ? {
+        name: '🔁 今日复习',
+        done: true,
+        state: dailyCap > 0 && reviewedToday >= dailyCap
+          ? `今日达标（${reviewedToday}/${dailyCap} 词）`
+          : '到期和逾期已清',
+      }
     : {
         name: '🔁 今日复习',
-        state: `到期 ${Number(recite.due) || 0} · 逾期 ${Number(recite.overdue) || 0}`,
+        state: deferred > 0
+          ? `今日待复 ${todayRem} 词（其余 ${deferred} 词已顺延）`
+          : `到期 ${Number(recite.due) || 0} · 逾期 ${Number(recite.overdue) || 0}`,
         go: 'recite', goText: '去复习',
       })
   const fresh = recite.new_words

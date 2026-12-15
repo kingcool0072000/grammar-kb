@@ -28,7 +28,7 @@ import { mountVocabCalendar } from './recite/calendar.js'
 // 复习摘要到达再补复习环/错题本；全量词条（1MB+）懒加载+模块级缓存，
 // 只在选词池路径上等待。「开始背单词」解禁只等选词池就绪，不等摘要。
 
-const GROUP_SIZES = [20, 30]
+const GROUP_SIZES = [10, 15, 20, 30]
 // 与后端 MAX_UNLOCK_LEVEL 对齐：解锁上限已放开到 L7
 const LEVEL_MAX = 7
 
@@ -104,7 +104,7 @@ export async function mountRecite(el, { vocabPromise, role }) {
     <div id="rc-wrongbook"></div>
   `
 
-  const state = { scope: 'all', size: 20, mode: 'flip' }
+  const state = { scope: 'all', size: 10, mode: 'flip' }
   let reviewSummary = null
   let weekPlan = null
   let levelMode = null
@@ -289,9 +289,9 @@ export async function mountRecite(el, { vocabPromise, role }) {
   }
 
   // 攻克：只背错词本（到期 / 逾期 / 在周期），不掺新词。答对走原有艾宾浩斯节点。
-  async function startConquer(words) {
+  async function startConquer(words, { limit = 15 } = {}) {
     await poolReady // 词条懒加载：开练前确保选词池就绪（首次等待拉取，之后命中缓存立即返回）
-    const ordered = (words || []).filter(Boolean).slice(0, 20)
+    const ordered = (words || []).filter(Boolean).slice(0, limit)
     const entries = shuffle(ordered.map((w) => entryFor(w)))
     if (!entries.length) return
     await hydrateGloss(entries)
@@ -318,11 +318,17 @@ export async function mountRecite(el, { vocabPromise, role }) {
     const totalCq = Number((s.conquered_n && s.conquered_n.total) || 0)
     const cap = s.new_cap
     const used = Number(s.new_used || 0)
+    const revCap = Number(s.daily_review_cap || 0)
+    const reviewedToday = Number(s.reviewed_today || 0)
+    const deferred = Number(s.deferred_count || 0)
+    const revNote = revCap > 0
+      ? ` · 今日复习 ${Math.min(reviewedToday, revCap)}/${revCap}${deferred > 0 ? `（${deferred} 词已自动顺延）` : ''}`
+      : ''
     const capNote = cap == null
       ? ''
       : Number(cap) === 0
-        ? ` · 逾期还没清完，今天先不背新词（已见 ${used}）`
-        : ` · 逾期未清，今日新词 ${used}/${cap}`
+        ? ` · 先完成今日复习目标再背新词（已见 ${used}）`
+        : ` · 今日新词 ${used}/${cap}`
     host.innerHTML = `
       <div class="rc-loop">
         <button type="button" class="rc-loop-card due" id="rc-loop-due" ${due ? '' : 'disabled'}>
@@ -341,15 +347,20 @@ export async function mountRecite(el, { vocabPromise, role }) {
           <small>累计 ${totalCq} 词</small>
         </button>
       </div>
-      <p class="rc-loop-sub">在周期 ${Number(s.in_cycle || 0)} 词${capNote}</p>`
+      <p class="rc-loop-sub">在周期 ${Number(s.in_cycle || 0)} 词${revNote}${capNote}</p>`
     const dueBtn = host.querySelector('#rc-loop-due')
-    if (dueBtn) dueBtn.addEventListener('click', () => startConquer(s.due_words || []))
+    if (dueBtn) dueBtn.addEventListener('click', () => startConquer(s.due_words || [], { limit: 10 }))
     const overBtn = host.querySelector('#rc-loop-over')
-    if (overBtn) overBtn.addEventListener('click', () => startConquer(s.overdue_words || []))
+    if (overBtn) overBtn.addEventListener('click', () => startConquer(s.overdue_words || [], { limit: 10 }))
     const cqBtn = host.querySelector('#rc-loop-cq')
     if (cqBtn) cqBtn.addEventListener('click', () => { location.hash = '/conquered' })
     mountVocabCalendar(el.querySelector('#rc-calendar'), s, {
-      onTodayReview: () => startConquer([...(s.overdue_words || []), ...(s.due_words || [])]),
+      onTodayReview: () => {
+        const list = (s.today_review_words && s.today_review_words.length)
+          ? s.today_review_words
+          : [...(s.due_words || []), ...(s.overdue_words || [])]
+        startConquer(list, { limit: Math.min(10, list.length) || 10 })
+      },
     })
   }
 
@@ -359,8 +370,10 @@ export async function mountRecite(el, { vocabPromise, role }) {
     sessionStorage.removeItem('gkb-recite-review')
     const words = jump === 'overdue'
       ? (reviewSummary.overdue_words || [])
-      : (reviewSummary.due_words || [])
-    if (words.length) startConquer(words)
+      : (reviewSummary.today_review_words && reviewSummary.today_review_words.length
+        ? reviewSummary.today_review_words
+        : (reviewSummary.due_words || []))
+    if (words.length) startConquer(words, { limit: 10 })
   }
 
   // 完成一组后重拉云端进度并刷新看板（单词词状态已由上报更新）
@@ -393,33 +406,66 @@ export async function mountRecite(el, { vocabPromise, role }) {
       ? `本周有 ${papers.length} 份单词考试，线下做，做完由老师登记。`
       : ''
     const dueNow = due + over
-    const batch = Math.min(30, inCycle)
-    const action = sunday
-      ? `<button type="button" class="btn-primary" id="rc-today-main" ${batch ? '' : 'disabled'}>清一档错词${batch ? `（${batch}）` : ''}</button>`
-      : (dueNow
-        ? `<button type="button" class="btn-primary" id="rc-today-main">先复习到期和逾期（${Math.min(20, dueNow)}）</button>`
-        : '')
-    // 说明/统计/空态文案已按需求撤掉（数字仍看下方四层循环看板）；
-    // 没考试提醒也没有可清动作时整卡不渲染
-    if (!examText && !action) {
+    const revCap = Number(s && s.daily_review_cap) || 15
+    const reviewedToday = Number(s && s.reviewed_today) || 0
+    const todayRem = s && s.today_review_remaining != null
+      ? Number(s.today_review_remaining)
+      : Math.min(revCap, dueNow)
+    const todayDone = Boolean(s && s.today_review_done)
+    const deferred = Number(s && s.deferred_count) || 0
+    const batch = Math.min(15, inCycle)
+    let action = ''
+    let statusNote = ''
+    if (sunday) {
+      action = `<button type="button" class="btn-primary" id="rc-today-main" ${batch ? '' : 'disabled'}>清一档错词${batch ? `（${batch} 词）` : ''}</button>`
+    } else if (todayRem > 0) {
+      const lightN = Math.min(10, todayRem)
+      statusNote = `今日复习封顶 ${revCap} 词（已完成 ${reviewedToday}/${revCap}）${deferred > 0 ? `，其余 ${deferred} 词已自动顺延到后面几天` : ''}。`
+      action = todayRem > 10
+        ? `<button type="button" class="btn-primary" id="rc-today-light">轻装复习 ${lightN} 词</button>
+           <button type="button" class="btn-primary ghost" id="rc-today-main">一次清完今日（${todayRem} 词）</button>`
+        : `<button type="button" class="btn-primary" id="rc-today-main">完成今日复习（${todayRem} 词）</button>`
+    } else if (todayDone && reviewedToday > 0) {
+      statusNote = `🎉 今日复习目标已达标（已完成 ${reviewedToday} 词）${deferred > 0 ? `，其余 ${deferred} 词已自动顺延` : ''}。`
+      if (deferred > 0) {
+        action = `<button type="button" class="btn-primary ghost" id="rc-today-extra">还有余力，再练 ${Math.min(10, deferred)} 词</button>`
+      }
+    }
+    if (!examText && !action && !statusNote) {
       host.innerHTML = ''
       return
     }
     host.innerHTML = `
       <section class="rc-today">
         ${examText ? `<p class="reading-hint">${escapeHtml(examText)}</p>` : ''}
+        ${statusNote ? `<p class="reading-hint">${escapeHtml(statusNote)}</p>` : ''}
         ${action ? `<div class="chip-row" style="margin-top:8px">${action}</div>` : ''}
       </section>`
+    const todayWords = () => (
+      (s && s.today_review_words && s.today_review_words.length)
+        ? s.today_review_words
+        : [...((s && s.due_words) || []), ...((s && s.overdue_words) || [])]
+    )
+    const lightBtn = host.querySelector('#rc-today-light')
+    if (lightBtn && s) {
+      lightBtn.addEventListener('click', () => startConquer(todayWords(), { limit: 10 }))
+    }
     const main = host.querySelector('#rc-today-main')
     if (main && s) {
       main.addEventListener('click', () => {
         if (sunday) {
           const first = [...(s.due_words || []), ...(s.overdue_words || [])]
           const rest = (s.conquer_pool || []).filter((w) => !first.includes(w))
-          startConquer([...first, ...rest].slice(0, 30))
+          startConquer([...first, ...rest], { limit: 15 })
           return
         }
-        startConquer([...(s.due_words || []), ...(s.overdue_words || [])])
+        startConquer(todayWords(), { limit: todayRem || 15 })
+      })
+    }
+    const extraBtn = host.querySelector('#rc-today-extra')
+    if (extraBtn && s) {
+      extraBtn.addEventListener('click', () => {
+        startConquer([...(s.due_words || []), ...(s.overdue_words || [])], { limit: 10 })
       })
     }
     if (startBtn) {
@@ -504,14 +550,14 @@ export async function mountRecite(el, { vocabPromise, role }) {
         </section>`
       return
     }
-    const practiceN = Math.min(20, dueNow)
-    const drillN = Math.min(20, inCycle)
+    const practiceN = Math.min(10, dueNow)
+    const drillN = Math.min(10, inCycle)
     host.innerHTML = `
       <section class="fce-group">
         <div class="fce-group-title">📕 错题本 · 艾宾浩斯复习（在记 ${inCycle} 词 · 今日到期 <b class="rc-due-n">${dueNow}</b>）</div>
-        <p class="reading-hint">今天到期 ${due} · 逾期 ${over}${conqueredN ? ` · 已攻克 ${conqueredN}` : ''}。点下面直接开练，不再展开错词列表。</p>
+        <p class="reading-hint">今天到期 ${due} · 逾期 ${over}${conqueredN ? ` · 已攻克 ${conqueredN}` : ''}。每次轻装练 10 词，题型为 40% 翻面 + 50% 补全 + 10% 整词拼写。</p>
         <div class="chip-row" style="margin-top:10px">
-          ${dueNow ? `<button class="btn-primary" id="rc-wb-due">复习今日到期（${practiceN} 词）</button>` : ''}
+          ${dueNow ? `<button class="btn-primary" id="rc-wb-due">轻装复习到期（${practiceN} 词）</button>` : ''}
           ${inCycle ? `<button class="btn-primary ghost" id="rc-wb-drill">全部错词轮一遍（${drillN} 词）</button>` : ''}
           ${conqueredN ? `<button class="chip" id="rc-wb-cq">✅ 已攻克题本（${conqueredN} 词）›</button>` : ''}
         </div>
@@ -520,10 +566,10 @@ export async function mountRecite(el, { vocabPromise, role }) {
     if (cqBtn) cqBtn.addEventListener('click', () => { location.hash = '/conquered' })
     const dueBtn = host.querySelector('#rc-wb-due')
     if (dueBtn) dueBtn.addEventListener('click', () => {
-      startConquer([...(s.due_words || []), ...(s.overdue_words || [])])
+      startConquer([...(s.due_words || []), ...(s.overdue_words || [])], { limit: 10 })
     })
     const drill = host.querySelector('#rc-wb-drill')
-    if (drill) drill.addEventListener('click', () => startConquer(s.conquer_pool || []))
+    if (drill) drill.addEventListener('click', () => startConquer(s.conquer_pool || [], { limit: 10 }))
   }
 
   el.querySelectorAll('.chip-row').forEach((row) => {

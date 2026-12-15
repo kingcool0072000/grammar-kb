@@ -749,3 +749,74 @@ def test_calendar_14d_review_and_new_word_plan(recite_env):
     after_next = next_ws + timedelta(days=7)
     if after_next.isoformat() in by_date:
         assert by_date[after_next.isoformat()]["new_words"] is None
+
+
+def test_daily_review_cap_and_peak_shaving(recite_env):
+    """每日复习上限 15 词 + 自动削峰顺延：做满 15 词即达标、解锁新词并清今日闭环。"""
+    from grammar_kb.plan.loop import loop_status
+    from grammar_kb.recite import DAILY_REVIEW_CAP
+
+    assert DAILY_REVIEW_CAP == 15
+    c = _client(recite_env)
+    h = _login(c, "malin", "123456")
+    today_d = today_cn()
+    yesterday = (today_d - timedelta(days=1)).isoformat()
+
+    # 造 35 个逾期错词（模拟早起复习雪崩）
+    words = [f"pile{i:02d}" for i in range(35)]
+    _submit(c, h, [{"word": w, "correct": False} for w in words])
+    for w in words:
+        _set_next(recite_env, w, yesterday)
+
+    s0 = _summary(c, h)
+    assert s0["overdue"] == 35
+    assert s0["daily_review_cap"] == 15
+    assert s0["reviewed_today"] == 0
+    assert s0["today_review_remaining"] == 15
+    assert s0["today_review_done"] is False
+    assert s0["deferred_count"] == 20
+    assert len(s0["today_review_words"]) == 15
+    # 14 天日历自动削峰：今天 15、明天 15、后天 5
+    cal = s0["calendar_14d"]
+    assert cal[0]["review"] == 15 and cal[0]["deferred"] == 20
+    assert cal[1]["review"] == 15
+    assert cal[2]["review"] == 5
+    assert cal[3]["review"] == 0
+    # 还没复习前，逾期 >= 20 仍先拦新词
+    assert s0["new_cap"] == 0
+
+    # 完成今日 15 词复习（分两批：先 10 词，再 5 词）
+    _submit(
+        c, h,
+        [{"word": w, "correct": True} for w in words[:10]],
+        mode="conquer", scope="wrongbook",
+    )
+    s1 = _summary(c, h)
+    assert s1["reviewed_today"] == 10
+    assert s1["today_review_remaining"] == 5
+    assert s1["today_review_done"] is False
+    assert s1["deferred_count"] == 20  # 剩余 25 词，今日再做 5 词，顺延 20 词
+
+    _submit(
+        c, h,
+        [{"word": w, "correct": True} for w in words[10:15]],
+        mode="conquer", scope="wrongbook",
+    )
+    s2 = _summary(c, h)
+    assert s2["reviewed_today"] == 15
+    assert s2["today_review_remaining"] == 0
+    assert s2["today_review_done"] is True
+    assert s2["deferred_count"] == 20
+    # 今日复习已达标，新词不再被顺延的逾期堆锁死为 0
+    assert s2["new_cap"] == 20
+
+    # 今日闭环状态也同步算「今日复习已完成」
+    from grammar_kb.plan.store import PlanStore
+    from grammar_kb.recite import ReciteStore
+    db = str(recite_env / "fce.db")
+    st = loop_status("malin", today_d.isoformat(), store=PlanStore(db), recite=ReciteStore(db))
+    assert st["recite"]["clear"] is True
+    assert st["recite"]["daily_cap"] == 15
+    assert st["recite"]["reviewed_today"] == 15
+    assert st["recite"]["today_remaining"] == 0
+    assert st["recite"]["deferred"] == 20

@@ -152,29 +152,34 @@ export function buildDailyCandidates({ weekPool = [], loop = null, microCheckins
     })
   }
 
-  // 1) 当日到期/逾期复习（来自 today.loop.recite）
+  // 1) 当日到期/逾期复习（来自 today.loop.recite，按每日封顶口径展示）
   const recite = loop && loop.recite
   if (recite) {
     const due = Number(recite.due || 0)
     const overdue = Number(recite.overdue || 0)
     const totalDue = due + overdue
+    const todayRem = recite.today_remaining != null ? Number(recite.today_remaining) : totalDue
+    const deferred = Number(recite.deferred || 0)
     if (recite.clear) {
       push({
         key: 'daily:vocab_review',
         type: 'vocab_review',
         text: '今日到期词汇复习',
-        count: totalDue,
+        count: todayRem,
         minutes: 8,
         daily: true,
         done: true,
         reviewMode: overdue > 0 ? 'overdue' : 'due',
       })
-    } else if (totalDue > 0) {
+    } else if (todayRem > 0 || totalDue > 0) {
+      const showN = todayRem > 0 ? todayRem : totalDue
       push({
         key: 'daily:vocab_review',
         type: 'vocab_review',
-        text: `到期词汇复习（${totalDue} 词）`,
-        count: totalDue,
+        text: deferred > 0
+          ? `今日词汇复习（${showN} 词 · 其余已顺延）`
+          : `到期词汇复习（${showN} 词）`,
+        count: showN,
         daily: true,
         done: false,
         reviewMode: overdue > 0 ? 'overdue' : 'due',

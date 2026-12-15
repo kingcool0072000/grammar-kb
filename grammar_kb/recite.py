@@ -35,6 +35,9 @@ REVIEW_SCOPE = "wrongbook"
 CONQUER_MODE = "conquer"
 # 逾期 > 0 时，当天「首次见到」的新词上限。环境变量 RECITE_NEW_WORD_CAP 可覆盖。
 NEW_WORD_CAP = 20
+# 每日复习目标上限（词）：防逾期雪崩把孩子压垮。做满即算今日复习达标，
+# 超出部分在 14 天日历与今日任务中自动顺延削峰。环境变量 RECITE_DAILY_REVIEW_CAP 可覆盖（0=不封顶）。
+DAILY_REVIEW_CAP = 15
 # 教师告警：在周期达到此数、有逾期未清、近 N 日既无攻克也无节点推进、但有背词会话
 ALERT_IN_CYCLE = 50
 ALERT_QUIET_DAYS = 14
@@ -154,6 +157,14 @@ def new_word_base() -> int:
     if raw.isdigit():
         return max(0, min(int(raw), 500))
     return NEW_WORD_CAP
+
+
+def daily_review_cap() -> int:
+    """每日复习目标上限（默认 15，0=不封顶）。RECITE_DAILY_REVIEW_CAP 可覆盖。"""
+    raw = os.environ.get("RECITE_DAILY_REVIEW_CAP", "").strip()
+    if raw.isdigit():
+        return max(0, min(int(raw), 200))
+    return DAILY_REVIEW_CAP
 
 
 def effective_new_cap(overdue: int, base: int) -> Optional[int]:
@@ -899,8 +910,38 @@ class ReciteStore:
                 _cn_day_of(x.get("last_review_at") or ""), today, ALERT_QUIET_DAYS,
             )
         )
-        cap = effective_new_cap(len(overdue), new_word_base())
-        # 未来 14 天（含今天）艾宾浩斯复习日程：今天汇总到期+逾期，其余日按 next_review 统计
+        with self._connect() as conn:
+            new_used = self._count_new_used_conn(conn, user, today)
+            sessions_n = conn.execute(
+                "SELECT COUNT(*) FROM recite_sessions WHERE user = ?", (user,),
+            ).fetchone()[0]
+            reviewed_today = conn.execute(
+                "SELECT COUNT(*) FROM recite_review WHERE user = ?"
+                " AND (due_touch = ? OR conquered_at = ?)",
+                (user, today, today),
+            ).fetchone()[0]
+            activity = self._recent_activity(conn, user)
+
+        rev_cap = daily_review_cap()
+        raw_due = len(due) + len(overdue)
+        if rev_cap > 0:
+            rem_budget = max(0, rev_cap - int(reviewed_today or 0))
+            today_remaining = min(raw_due, rem_budget)
+            today_done = raw_due == 0 or int(reviewed_today or 0) >= rev_cap
+        else:
+            today_remaining = raw_due
+            today_done = raw_due == 0
+        deferred_count = max(0, raw_due - today_remaining)
+        prioritized_due = [x["word"] for x in due] + [x["word"] for x in overdue]
+        today_review_words = prioritized_due[:today_remaining]
+
+        base_new = new_word_base()
+        cap = effective_new_cap(len(overdue), base_new)
+        # 今日已达标完成复习上限时，不再因为顺延的逾期堆把新词锁死为 0
+        if cap == 0 and rev_cap > 0 and int(reviewed_today or 0) >= rev_cap:
+            cap = base_new
+
+        # 未来 14 天（含今天）艾宾浩斯复习日程：自动削峰顺延，单日不超过 rev_cap
         due_by_day: dict[str, int] = {}
         for x in in_cycle:
             nr = x.get("next_review") or ""
@@ -911,32 +952,45 @@ class ReciteStore:
         except ValueError:
             start_d = today_cn()
         calendar_14d: list[dict] = []
+        carry = 0
         for offset in range(14):
             d = start_d + timedelta(days=offset)
             di = d.isoformat()
             rev_due = due_by_day.get(di, 0)
             rev_over = len(overdue) if offset == 0 else 0
+            if offset == 0:
+                shown = today_remaining
+                carry = deferred_count
+            else:
+                load = rev_due + carry
+                if rev_cap > 0 and load > rev_cap:
+                    shown = rev_cap
+                    carry = load - rev_cap
+                else:
+                    shown = load
+                    carry = 0
             calendar_14d.append({
                 "date": di,
                 "weekday": d.weekday(),  # 0=周一 .. 6=周日
                 "is_today": offset == 0,
-                "review": rev_due + rev_over,
+                "review": shown,
                 "review_due": rev_due,
                 "overdue": rev_over,
+                "deferred": deferred_count if offset == 0 else 0,
                 "new_words": None,
             })
-        with self._connect() as conn:
-            new_used = self._count_new_used_conn(conn, user, today)
-            sessions_n = conn.execute(
-                "SELECT COUNT(*) FROM recite_sessions WHERE user = ?", (user,),
-            ).fetchone()[0]
-            activity = self._recent_activity(conn, user)
         return {
             "user": user,
             "today": today,
             "due_today": len(due),
             "overdue": len(overdue),
             "in_cycle": len(in_cycle),
+            "daily_review_cap": rev_cap,
+            "reviewed_today": int(reviewed_today or 0),
+            "today_review_remaining": today_remaining,
+            "today_review_done": today_done,
+            "deferred_count": deferred_count,
+            "today_review_words": today_review_words,
             "conquered_n": {"d7": d7, "total": len(conquered)},
             "activity": activity,
             "due_words": [x["word"] for x in due],

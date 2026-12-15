@@ -27,6 +27,7 @@ export function vocabCalendarHtml(summary, { title = '📅 近两周背词与复
     const rev = Number(d.review) || 0
     const over = Number(d.overdue) || 0
     const due = Number(d.review_due) || 0
+    const deferred = Number(d.deferred) || 0
     const nw = d.new_words == null ? null : Number(d.new_words)
     const wd = WEEK_CN[Number(d.weekday)] || ''
     const isToday = !!d.is_today
@@ -34,9 +35,11 @@ export function vocabCalendarHtml(summary, { title = '📅 近两周背词与复
     const canClick = clickableToday && isToday && rev > 0
     const tag = canClick ? 'button' : 'div'
     const attrs = canClick ? ' type="button" data-cal-today="1"' : ''
-    const revTitle = isToday && over > 0
-      ? `今日到期 ${due} 词 + 逾期 ${over} 词（点击开始复习）`
-      : (rev > 0 ? `艾宾浩斯到期复习 ${rev} 词` : '当日无到期复习词')
+    const revTitle = isToday && deferred > 0
+      ? `今日目标复习 ${rev} 词（另有 ${deferred} 词已自动顺延到后面几天，点击开始复习）`
+      : (isToday && over > 0
+        ? `今日到期 ${due} 词 + 逾期 ${over} 词（点击开始复习）`
+        : (rev > 0 ? `艾宾浩斯到期复习 ${rev} 词` : '当日无到期复习词'))
     const nwTitle = nw == null ? '该周尚未配置背词目标' : `计划新背 ${nw} 词`
     const cls = [
       'rc-cal-cell',
